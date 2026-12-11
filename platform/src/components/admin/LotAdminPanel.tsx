@@ -574,7 +574,7 @@ export default function LotAdminPanel({
             onClick={startLot}
             disabled={busy !== null}
             data-testid="lot-start"
-            className="rounded-xl bg-wing-orange px-6 py-2.5 font-bold text-white hover:bg-wing-red disabled:opacity-50"
+            className="rounded-xl bg-wing-orange px-6 py-2.5 font-bold text-white hover:bg-gold-deep disabled:opacity-50"
           >
             {busy === "start" ? "…" : `Start Lotul ${lot.number}`}
           </button>

@@ -88,7 +88,7 @@ export default function BuyNowPanel({
               onClick={buy}
               disabled={busy}
               data-testid="buy-confirm"
-              className="flex-1 rounded-xl bg-wing-orange py-3 font-bold text-white hover:bg-wing-red disabled:opacity-50"
+              className="flex-1 rounded-xl bg-wing-orange py-3 font-bold text-white hover:bg-gold-deep disabled:opacity-50"
             >
               {t("buyNow")}
             </button>
@@ -105,7 +105,7 @@ export default function BuyNowPanel({
         <button
           onClick={() => setConfirming(true)}
           data-testid="buy-now"
-          className="mt-4 w-full rounded-xl bg-wing-orange py-3 font-bold text-white transition-colors hover:bg-wing-red"
+          className="mt-4 w-full rounded-xl bg-wing-orange py-3 font-bold text-white transition-colors hover:bg-gold-deep"
         >
           {t("buyNow")}
         </button>

@@ -54,14 +54,14 @@ export default function AuctionRequestForm() {
 
   if (done) {
     return (
-      <p className="rounded-xl bg-white/15 p-4 text-sm font-semibold" data-testid="organize-done">
+      <p className="rounded-xl border border-line-blue bg-white p-4 text-sm font-semibold" data-testid="organize-done">
         {t("organizeDone")}
       </p>
     );
   }
 
   const input =
-    "mt-1 w-full rounded-xl border border-white/25 bg-white/10 px-3 py-2.5 text-sm text-white outline-none placeholder:text-white/50 focus:border-white";
+    "mt-1 w-full rounded-xl border border-line-blue bg-white px-3 py-2.5 text-sm text-ink outline-none placeholder:text-ink/40 focus:border-wing-blue";
 
   if (!open) {
     return (
@@ -69,7 +69,7 @@ export default function AuctionRequestForm() {
         type="button"
         onClick={() => setOpen(true)}
         data-testid="organize-open"
-        className="rounded-xl bg-wing-orange px-7 py-3.5 font-bold text-white transition-colors hover:bg-wing-red"
+        className="rounded-xl bg-wing-orange px-7 py-3.5 font-bold text-white shadow-sm transition-colors hover:bg-gold-deep"
       >
         {t("organizeCta")} →
       </button>
@@ -86,8 +86,8 @@ export default function AuctionRequestForm() {
           ["place", t("organizePlace"), "text", "organize-place"],
         ] as const
       ).map(([key, label, type, testid]) => (
-        <label key={key} className="block text-sm font-medium text-white/90">
-          {label} <span className="font-bold text-wing-yellow">*</span>
+        <label key={key} className="block text-sm font-medium text-ink">
+          {label} <span className="font-bold text-wing-red">*</span>
           <input
             type={type}
             required
@@ -97,16 +97,16 @@ export default function AuctionRequestForm() {
             className={input}
           />
           {fields[key] && (
-            <span className="mt-1 block text-xs text-wing-yellow">{fields[key]}</span>
+            <span className="mt-1 block text-xs text-wing-red">{fields[key]}</span>
           )}
         </label>
       ))}
-      {error && <p className="text-sm text-wing-yellow">{error}</p>}
+      {error && <p className="text-sm text-wing-red">{error}</p>}
       <button
         type="submit"
         disabled={busy}
         data-testid="organize-submit"
-        className="w-full rounded-xl bg-wing-orange px-5 py-3 font-bold text-white transition-colors hover:bg-wing-red disabled:opacity-50"
+        className="w-full rounded-xl bg-wing-orange px-5 py-3 font-bold text-white transition-colors hover:bg-gold-deep disabled:opacity-50"
       >
         {busy ? "…" : t("organizeCta")}
       </button>

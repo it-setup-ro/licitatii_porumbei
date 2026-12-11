@@ -128,13 +128,13 @@ export default function AdminNav({ counts }: { counts: AdminCounts }) {
     <>
       {/* ── Telefon: un singur rând, plus panoul cu secțiuni ── */}
       <div className="relative mb-6 lg:hidden" ref={boxRef}>
-        <div className="flex items-center gap-2 rounded-2xl border border-ink/10 bg-white p-1.5">
+        <div className="flex items-center gap-2 rounded-2xl border border-line-blue bg-white p-1.5">
           {current.href !== HOME.href && (
             <Link
               href="/admin"
               aria-label="Înapoi la panou"
               data-testid="admin-back"
-              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-ink/60 hover:bg-ink/5 hover:text-ink"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-ink/60 hover:bg-sky-soft hover:text-ink"
             >
               <IconBack />
             </Link>
@@ -227,7 +227,7 @@ function Row({
       data-testid={`admin-link-${item.href.split("/").pop()}`}
       className={`flex items-center gap-3 rounded-xl px-3 transition-colors ${
         desktop ? "py-2.5 text-sm" : "py-3 text-[15px]"
-      } ${active ? "bg-ink font-semibold text-ivory" : "font-medium hover:bg-ink/5"}`}
+      } ${active ? "bg-ink font-semibold text-ivory" : "font-medium hover:bg-sky-soft"}`}
     >
       <span className={active ? "text-ivory/80" : "text-ink/40"}>{item.icon}</span>
       <span className="min-w-0 flex-1 truncate">{item.label}</span>

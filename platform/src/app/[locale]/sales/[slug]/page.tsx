@@ -266,7 +266,7 @@ export default async function SalePage({
                   moreLabel={t("readFullStory")}
                   lessLabel={t("readLess")}
                   testid="breeder-story"
-                  buttonClassName="mt-3 inline-block rounded-xl bg-wing-orange px-5 py-2.5 font-display text-sm font-bold uppercase tracking-wide text-white hover:bg-wing-red"
+                  buttonClassName="mt-3 inline-block rounded-xl bg-wing-orange px-5 py-2.5 font-display text-sm font-bold uppercase tracking-wide text-white hover:bg-gold-deep"
                 >
                   <RichText text={story} />
                 </ExpandableText>

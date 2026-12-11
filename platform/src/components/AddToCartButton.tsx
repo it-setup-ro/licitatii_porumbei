@@ -63,7 +63,7 @@ export default function AddToCartButton({
         disabled={busy}
         data-testid="add-to-cart"
         className={`rounded-xl px-5 py-2.5 font-bold text-white transition-colors disabled:opacity-50 ${
-          done ? "bg-green-600" : "bg-wing-orange hover:bg-wing-red"
+          done ? "bg-green-600" : "bg-wing-orange hover:bg-gold-deep"
         } ${compact ? "w-full" : ""}`}
       >
         {done ? `✓ ${t("added")}` : t("addToCart")}

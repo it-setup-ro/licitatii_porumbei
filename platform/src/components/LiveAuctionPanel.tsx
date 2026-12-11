@@ -412,7 +412,7 @@ export default function LiveAuctionPanel(props: Props) {
               onClick={submitBid}
               disabled={submitting}
               data-testid="bid-submit"
-              className="mt-3 w-full rounded-xl bg-wing-orange px-6 py-3.5 font-display text-lg font-bold uppercase tracking-wide text-white shadow-sm transition-colors hover:bg-wing-red disabled:opacity-50"
+              className="mt-3 w-full rounded-xl bg-wing-orange px-6 py-3.5 font-display text-lg font-bold uppercase tracking-wide text-white shadow-sm transition-colors hover:bg-gold-deep disabled:opacity-50"
             >
               {submitting ? "…" : t("placeBid")}
             </button>
@@ -468,7 +468,7 @@ export default function LiveAuctionPanel(props: Props) {
           <a
             href={`/${locale}/login`}
             data-testid="login-to-bid"
-            className="mt-5 block rounded-xl bg-wing-orange px-6 py-3.5 text-center font-display text-lg font-bold uppercase tracking-wide text-white hover:bg-wing-red"
+            className="mt-5 block rounded-xl bg-wing-orange px-6 py-3.5 text-center font-display text-lg font-bold uppercase tracking-wide text-white hover:bg-gold-deep"
           >
             {t("loginToBid")}
           </a>

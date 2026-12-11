@@ -284,7 +284,7 @@ export default async function HomePage({
               <Link
                 href="/auctions"
                 data-testid="hero-cta"
-                className="inline-flex min-w-[16rem] items-center justify-center rounded-full bg-wing-orange px-7 py-3.5 font-bold text-white shadow-lg transition-colors hover:bg-wing-red"
+                className="inline-flex min-w-[16rem] items-center justify-center rounded-full bg-wing-orange px-7 py-3.5 font-bold text-white shadow-lg transition-colors hover:bg-gold-deep"
               >
                 {t("heroCta")} →
               </Link>
@@ -293,7 +293,7 @@ export default async function HomePage({
                 data-testid="hero-about"
                 /* aceeasi latime minima ca butonul de langa el: clientul le vrea
                    la fel de mari, iar „Despre noi" e un text scurt */
-                className="inline-flex min-w-[16rem] items-center justify-center rounded-full bg-white/95 px-7 py-3.5 font-bold text-ink transition-colors hover:bg-white"
+                className="inline-flex min-w-[16rem] items-center justify-center rounded-full border border-wing-blue/40 bg-white/95 px-7 py-3.5 font-bold text-ink transition-colors hover:bg-white"
               >
                 {t("heroAbout")}
               </Link>
@@ -331,13 +331,14 @@ export default async function HomePage({
           ].map(([title, sub, icon]) => (
             <li
               key={String(title)}
-              className="rounded-2xl bg-white px-2 py-4 text-center shadow-sm ring-1 ring-ink/5"
+              className="rounded-2xl bg-white px-2 py-4 text-center shadow-sm ring-1 ring-line-blue"
             >
-              <span className="mx-auto mb-2 flex h-9 w-9 items-center justify-center text-wing-blue">
+              {/* pictograme aurii, cerute in document pentru casetele de servicii */}
+              <span className="mx-auto mb-2 flex h-9 w-9 items-center justify-center text-wing-orange">
                 {icon}
               </span>
               <p className="text-sm font-bold leading-tight">{title}</p>
-              <p className="mt-0.5 text-xs text-ink/60">{sub}</p>
+              <p className="mt-0.5 text-xs text-ink-soft">{sub}</p>
             </li>
           ))}
         </ul>
@@ -526,9 +527,14 @@ export default async function HomePage({
         <div className="mx-auto grid max-w-6xl gap-6 px-4 py-12 lg:grid-cols-2">
           {/* Cardul cerut de client, ca pe voiajor.net: crescătorul lasă datele
               și îl sună administratorul. */}
-          <div className="rounded-2xl bg-ink p-6 text-white sm:p-8" data-testid="organize-card">
+          {/* Clientul: cardul sa fie „luminos, premium", pe degrade bleu —
+              nu bleumarin inchis, ca pana acum. */}
+          <div
+            className="rounded-2xl border border-line-blue bg-gradient-to-br from-sky-soft to-sky-deep p-6 text-ink sm:p-8"
+            data-testid="organize-card"
+          >
             <h2 className="font-display text-2xl font-bold sm:text-3xl">{t("organizeTitle")}</h2>
-            <p className="mt-2 max-w-xl text-white/80">{t("organizeText", { site: settings.siteName })}</p>
+            <p className="mt-2 max-w-xl text-ink-soft">{t("organizeText", { site: settings.siteName })}</p>
             <div className="mt-5 max-w-md">
               <AuctionRequestForm />
             </div>
