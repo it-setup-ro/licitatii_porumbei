@@ -36,7 +36,7 @@ export default function LanguageSwitcher({
         className={`rounded px-2 py-1.5 font-medium outline-none focus:ring-2 focus:ring-wing-blue ${
           dark
             ? "border border-ivory/20 bg-ink text-xs text-ivory hover:border-ivory/50"
-            : "border border-ink/15 bg-white text-sm text-ink hover:border-ink/40"
+            : "border border-line-blue bg-white text-sm text-ink hover:border-wing-blue"
         }`}
       >
         {SELECTOR_ORDER.map((l) => (

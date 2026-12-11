@@ -75,14 +75,14 @@ export default function AccountMenu({
       <div className="flex items-center gap-2 text-sm font-medium">
         <Link
           href="/login"
-          className="rounded-full px-3 py-1.5 transition-colors hover:bg-ink/5"
+          className="rounded-full border border-wing-blue px-3.5 py-1.5 text-ink transition-colors hover:bg-sky-soft"
           data-testid="nav-login"
         >
           {t("login")}
         </Link>
         <Link
           href="/register"
-          className="rounded-full bg-ink px-4 py-1.5 text-ivory transition-colors hover:bg-ink/85"
+          className="rounded-full bg-wing-orange px-4 py-1.5 font-semibold text-white shadow-sm transition-colors hover:bg-gold-deep"
           data-testid="nav-register"
         >
           {t("register")}

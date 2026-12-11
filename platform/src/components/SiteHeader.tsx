@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { Link, useRouter } from "@/i18n/navigation";
+import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import LogoMark from "./LogoMark";
 import AccountMenu from "./AccountMenu";
 import { pick } from "@/lib/locales";
@@ -31,12 +31,64 @@ type NavItem = {
   href: string;
   label: string;
   testid: string;
+  /** semnul desenat în fața etichetei (vezi `SEMNE_MENIU`) */
+  icon?: keyof typeof SEMNE_MENIU;
   /** prezenta lor face intrarea sa se comporte ca dropdown */
   children?: SubItem[];
   submenuTestid?: string;
   /** latime dropdown pe calculator */
   wide?: boolean;
 };
+
+/**
+ * Semnele din meniu, cerute de client („Pictograme recomandate: Acasă —
+ * house, Articole — newspaper…"). Desenate aici, cu linii simple, ca să nu
+ * aducem o bibliotecă întreagă de pictograme pentru șapte semne.
+ */
+const SEMNE_MENIU = {
+  acasa: ["M3 10.5 12 3l9 7.5", "M5 9.5V21h14V9.5", "M10 21v-6h4v6"],
+  articole: [
+    "M3 5h12v15H4a1 1 0 0 1-1-1z",
+    "M15 9h5v9a2 2 0 0 1-2 2h-3",
+    "M6 9h6M6 13h6M6 17h4",
+  ],
+  cupa: [
+    "M7 4h10v4a5 5 0 0 1-10 0z",
+    "M7 5H4v1.5A3.5 3.5 0 0 0 7.5 10",
+    "M17 5h3v1.5A3.5 3.5 0 0 1 16.5 10",
+    "M12 13v4M8.5 20h7",
+  ],
+  oameni: [
+    "M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7",
+    "M2.5 20c0-3.3 2.9-5.5 6.5-5.5s6.5 2.2 6.5 5.5",
+    "M17 5.2a3.2 3.2 0 0 1 0 6.1",
+    "M18.5 14.4c2 .7 3 2.3 3 5.6",
+  ],
+  ciocanel: ["M12.5 3.5 8 8l4.5 4.5L17 8z", "m10.2 10.2-6 6", "M3 21h9"],
+  eticheta: ["M3 3h8l10 10-8 8L3 11z", "M7.5 7.5h.01"],
+  sacosa: ["M6 7h12l1 13H5z", "M9 10V6a3 3 0 0 1 6 0v4"],
+} as const;
+
+function SemnMeniu({ name }: { name: keyof typeof SEMNE_MENIU }) {
+  return (
+    <svg
+      width="17"
+      height="17"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.9"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className="shrink-0"
+    >
+      {SEMNE_MENIU[name].map((d) => (
+        <path key={d} d={d} />
+      ))}
+    </svg>
+  );
+}
 
 /** Linkuri catre site-uri externe (submeniul Concursuri), venite din DB. */
 export type ExternalNavLink = {
@@ -76,6 +128,7 @@ export default function SiteHeader({
   const [openLinkGroup, setOpenLinkGroup] = useState<string | null>(null);
   const navRef = useRef<HTMLUListElement>(null);
   const router = useRouter();
+  const pathname = usePathname();
 
   // închide submeniul deschis la clic în afara navigației
   useEffect(() => {
@@ -124,27 +177,45 @@ export default function SiteHeader({
     Despre noi și Contact au rămas doar în subsol — sunt suficiente acolo.
   */
   const items: NavItem[] = [
-    { href: "/", label: t("home"), testid: "nav-home" },
-    { href: "/articles", label: t("articles"), testid: "nav-articles" },
+    { href: "/", label: t("home"), testid: "nav-home", icon: "acasa" },
+    { href: "/articles", label: t("articles"), testid: "nav-articles", icon: "articole" },
     {
       href: "/contests",
       label: t("contests"),
       testid: "nav-contests",
+      icon: "cupa",
       // continutul e randat separat (sunt linkuri externe, nu interne)
       children: [],
       submenuTestid: "contests-submenu",
       wide: true,
     },
-    { href: "/sellers", label: t("breeders"), testid: "nav-community" },
-    { href: "/auctions", label: t("auctions"), testid: "nav-auctions" },
-    { href: "/fixed-price", label: t("fixedPrice"), testid: "nav-fixed" },
-    { href: "/products", label: t("products"), testid: "nav-products" },
+    { href: "/sellers", label: t("breeders"), testid: "nav-community", icon: "oameni" },
+    { href: "/auctions", label: t("auctions"), testid: "nav-auctions", icon: "ciocanel" },
+    { href: "/fixed-price", label: t("fixedPrice"), testid: "nav-fixed", icon: "eticheta" },
+    { href: "/products", label: t("products"), testid: "nav-products", icon: "sacosa" },
   ];
+
+  /**
+   * Pagina pe care stă omul se vede în meniu: crem pentru restul, auriu
+   * pentru Licitații — exact cum cere clientul („Pentru categoria Licitații:
+   * se poate folosi un fundal auriu"). Fără asta, meniul alb nu spune unde ești.
+   */
+  const aici = (item: NavItem) =>
+    item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
+
+  const clasaMeniu = (item: NavItem) => {
+    const baza =
+      "flex items-center gap-2 whitespace-nowrap rounded-[10px] px-2.5 py-2 transition-colors";
+    if (!aici(item)) return `${baza} text-ink hover:bg-sky-soft hover:text-wing-blue`;
+    return item.testid === "nav-auctions"
+      ? `${baza} bg-wing-orange font-semibold text-white`
+      : `${baza} bg-gold-soft font-semibold text-ink`;
+  };
 
   const isContests = (item: NavItem) => item.testid === "nav-contests";
 
   return (
-    <header className="sticky top-0 z-40 border-b border-ink/10 bg-ivory/95 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-line-blue bg-white/95 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-2.5">
         <Link href="/" className="flex items-center gap-2" data-testid="logo-home">
           <LogoMark size={38} alt={siteName} />
@@ -281,10 +352,10 @@ export default function SiteHeader({
       </div>
 
       {/* Navigația principală — desktop */}
-      <nav className="hidden border-t border-ink/10 lg:block" data-testid="main-nav">
+      <nav className="hidden border-t border-line-blue bg-white lg:block" data-testid="main-nav">
         <ul
           ref={navRef}
-          className="mx-auto flex max-w-6xl items-center gap-1 px-4 text-sm font-medium"
+          className="mx-auto flex max-w-6xl items-center gap-1 px-4 py-1 text-sm font-medium"
         >
           {items.map((item) =>
             item.children ? (
@@ -293,8 +364,9 @@ export default function SiteHeader({
                   onClick={() => setOpenMenu((v) => (v === item.testid ? null : item.testid))}
                   data-testid={item.testid}
                   aria-expanded={openMenu === item.testid}
-                  className="flex items-center gap-1 whitespace-nowrap px-2.5 py-2.5 transition-colors hover:text-wing-orange"
+                  className={clasaMeniu(item)}
                 >
+                  {item.icon && <SemnMeniu name={item.icon} />}
                   {item.label}
                   <Chevron open={openMenu === item.testid} />
                 </button>
@@ -373,8 +445,9 @@ export default function SiteHeader({
                 <Link
                   href={item.href}
                   data-testid={item.testid}
-                  className="block whitespace-nowrap px-2.5 py-2.5 transition-colors hover:text-wing-orange"
+                  className={clasaMeniu(item)}
                 >
+                  {item.icon && <SemnMeniu name={item.icon} />}
                   {item.label}
                 </Link>
               </li>
@@ -562,13 +635,13 @@ function SearchBox({
         placeholder={placeholder}
         aria-label={placeholder}
         data-testid={testid}
-        className="w-full rounded-full border border-ink/15 bg-white py-2 ps-4 pe-10 text-sm outline-none transition-colors focus:border-wing-blue"
+        className="w-full rounded-full border border-line-blue bg-white py-2 ps-4 pe-10 text-sm outline-none transition-colors focus:border-wing-blue"
       />
       <button
         type="submit"
         aria-label={placeholder}
         data-testid={`${testid}-submit`}
-        className="absolute end-1 top-1/2 -translate-y-1/2 rounded-full p-2 text-ink/50 hover:text-wing-blue"
+        className="absolute end-1 top-1/2 -translate-y-1/2 rounded-full p-2 text-wing-blue/70 hover:text-wing-blue"
       >
         <svg
           width="16"
