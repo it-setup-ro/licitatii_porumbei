@@ -42,7 +42,7 @@ export default function NewsletterForm() {
 
   if (done) {
     return (
-      <p className="rounded-xl bg-white/10 p-4 text-sm text-ivory" data-testid="newsletter-done">
+      <p className="rounded-xl border border-line-blue bg-white p-4 text-sm text-ink" data-testid="newsletter-done">
         ✓ {t("newsletterDone")}
       </p>
     );
@@ -50,10 +50,10 @@ export default function NewsletterForm() {
 
   return (
     <form onSubmit={submit} className="max-w-xl" data-testid="newsletter-form">
-      <h2 className="font-display text-sm font-bold uppercase tracking-wider text-wing-yellow">
+      <h2 className="font-display text-sm font-bold uppercase tracking-wider text-wing-orange">
         {t("newsletterTitle")}
       </h2>
-      <p className="mt-2 text-sm text-ivory/70">{t("newsletterIntro")}</p>
+      <p className="mt-2 text-sm text-ink-soft">{t("newsletterIntro")}</p>
 
       <div className="mt-3 flex flex-wrap gap-2">
         <input
@@ -64,19 +64,19 @@ export default function NewsletterForm() {
           placeholder={t("newsletterPlaceholder")}
           aria-label={t("newsletterPlaceholder")}
           data-testid="newsletter-email"
-          className="min-w-0 flex-1 rounded-full border border-white/20 bg-white/10 px-4 py-2.5 text-sm text-ivory outline-none placeholder:text-ivory/40 focus:border-wing-yellow"
+          className="min-w-0 flex-1 rounded-full border border-line-blue bg-white px-4 py-2.5 text-sm text-ink outline-none placeholder:text-ink/40 focus:border-wing-blue"
         />
         <button
           type="submit"
           disabled={busy || !consent}
           data-testid="newsletter-submit"
-          className="rounded-full bg-wing-orange px-6 py-2.5 text-sm font-bold text-white transition-colors hover:bg-wing-red disabled:cursor-not-allowed disabled:opacity-40"
+          className="rounded-full bg-wing-orange px-6 py-2.5 text-sm font-bold text-white transition-colors hover:bg-gold-deep disabled:cursor-not-allowed disabled:opacity-40"
         >
           {t("newsletterCta")}
         </button>
       </div>
 
-      <label className="mt-3 flex items-start gap-2 text-xs leading-relaxed text-ivory/70">
+      <label className="mt-3 flex items-start gap-2 text-xs leading-relaxed text-ink-soft">
         <input
           type="checkbox"
           checked={consent}
@@ -86,14 +86,14 @@ export default function NewsletterForm() {
         />
         <span>
           {t("newsletterConsent")}{" "}
-          <Link href="/info/alte-info" className="underline hover:text-ivory">
+          <Link href="/info/alte-info" className="underline hover:text-wing-blue">
             {t("privacy")}
           </Link>
         </span>
       </label>
 
       {error && (
-        <p className="mt-2 text-sm text-wing-yellow" data-testid="newsletter-error">
+        <p className="mt-2 text-sm text-wing-red" data-testid="newsletter-error">
           {error}
         </p>
       )}
