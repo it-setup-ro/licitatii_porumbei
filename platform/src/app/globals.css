@@ -8,26 +8,40 @@
 
   Numele culorilor au ramas aceleasi (ink, ivory, wing-*), ca sa nu schimbam
   o mie de clase prin tot site-ul — s-au schimbat doar valorile.
+
+  Decembrie 2026 — valorile exacte cerute de client (modificari.docx,
+  capitolul prima pagina): bleu deschis, alb, bleumarin, auriu. Documentul
+  avea sase seturi de albastru/auriu, usor diferite de la capitol la capitol;
+  Daniel: „mergi pe variantele din prima pagina, pastram tema peste tot”.
 */
 :root {
   /* bleumarin — textul si suprafetele „grele" */
-  --ink: #10243f;
+  --ink: #0d3b66;
+  /* textul secundar: descrieri, randul de sub titlu */
+  --ink-soft: #526b89;
   /* fundalul paginii: alb, cu o urma de albastru ca sa nu fie clinic */
-  --ivory: #f7fafd;
-  /* suprafata secundara (campuri, randuri alternate) */
-  --ivory-soft: #eef4fa;
+  --ivory: #f7fbff;
+  /* suprafata secundara (campuri, randuri alternate, sectiuni bleu) */
+  --ivory-soft: #eaf6ff;
   /* albastru de cer — actiunile si zonele importante */
-  --wing-blue: #1d6fc0;
+  --wing-blue: #1477b8;
   /* auriu deschis, pentru fundaluri de accent */
   --wing-yellow: #e8b33a;
   /* auriu profund — pretul si butonul principal; contrast bun pe alb */
-  --wing-orange: #b8860b;
+  --wing-orange: #c99527;
+  /* auriul apasat — hover-ul butoanelor aurii */
+  --gold-deep: #b47d16;
+  /* crem deschis — categoria aleasa din meniu, fundalul cronometrului */
+  --gold-soft: #fff1ce;
   /* rosu, doar pentru alerte si semnul „live" */
   --wing-red: #c0341d;
   /* albastru deschis — banda cu insignele de sub poza de pe prima pagina.
      Clientul: „sub poza de fundal este o banda albastru inchis, se doreste o
      banda albastru deschis... insignele sa fie mai vizibile". */
-  --sky-soft: #d8e8f8;
+  --sky-soft: #ddf0ff;
+  /* capatul degradeului bleu (bara de sus) si conturul fin al cardurilor */
+  --sky-deep: #bfe4ff;
+  --line-blue: #b7d9f2;
   /* cele doua culori de evidentiere din editor care nu existau in paleta:
      un portocaliu adevarat (--wing-orange e auriu profund) si un verde.
      Clientul le vrea pentru masculi/femele si pentru accente in text. */
@@ -41,6 +55,7 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
   --color-ivory: var(--ivory);
   --color-ivory-soft: var(--ivory-soft);
   --color-wing-blue: var(--wing-blue);
@@ -48,6 +63,10 @@
   --color-wing-orange: var(--wing-orange);
   --color-wing-red: var(--wing-red);
   --color-sky-soft: var(--sky-soft);
+  --color-sky-deep: var(--sky-deep);
+  --color-line-blue: var(--line-blue);
+  --color-gold-deep: var(--gold-deep);
+  --color-gold-soft: var(--gold-soft);
   --color-mark-orange: var(--mark-orange);
   --color-mark-green: var(--mark-green);
   --font-sans: var(--font-body);
