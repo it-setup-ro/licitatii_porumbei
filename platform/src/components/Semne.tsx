@@ -47,6 +47,9 @@ export const SEMNE = {
     "M7.5 18.5a1.8 1.8 0 1 1-3.6 0 1.8 1.8 0 0 1 3.6 0",
     "M19.6 18.5a1.8 1.8 0 1 1-3.6 0 1.8 1.8 0 0 1 3.6 0",
   ],
+  /* magazinul: comutatorul Grilă / Listă de deasupra produselor */
+  grila: ["M4 4h7v7H4z", "M13 4h7v7h-7z", "M4 13h7v7H4z", "M13 13h7v7h-7z"],
+  lista: ["M4 6h3v3H4z", "M4 15h3v3H4z", "M10 7.5h10", "M10 16.5h10"],
 } as const;
 
 export type NumeSemn = keyof typeof SEMNE;
