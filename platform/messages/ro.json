@@ -220,7 +220,13 @@
     "boxMinutes": "minute",
     "boxSeconds": "secunde",
     "bidRaisedCeiling": "Ți-ai ridicat plafonul la {max}. Prețul rămâne {price} — urcă doar cât e nevoie ca să-i întreci pe ceilalți.",
-    "emptyCategory": "Momentan nu există licitații în această categorie."
+    "emptyCategory": "Momentan nu există licitații în această categorie.",
+    "endedOn": "S-a încheiat: {when}",
+    "endsOn": "Se încheie: {when}",
+    "startsOn": "Începe: {when}",
+    "closedAuction": "Licitație încheiată",
+    "finalPrice": "Preț final / adjudecat",
+    "breederLabel": "Crescător"
   },
   "pigeon": {
     "ring": "Serie inel",
@@ -251,7 +257,9 @@
     "pedigreeScan": "Pedigree",
     "openPedigree": "Deschide pedigree-ul (PDF)",
     "about": "Despre porumbel",
-    "traits": "Fișa porumbelului"
+    "traits": "Fișa porumbelului",
+    "origin": "Proveniență",
+    "sportResults": "Rezultate sportive"
   },
   "auth": {
     "loginTitle": "Autentificare",

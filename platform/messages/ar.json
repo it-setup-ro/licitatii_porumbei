@@ -220,7 +220,13 @@
     "boxMinutes": "دقائق",
     "boxSeconds": "ثوانٍ",
     "bidRaisedCeiling": "لقد رفعت حدّك الأقصى إلى {max}. يبقى السعر {price} — فهو لا يرتفع إلا بالقدر اللازم للتغلب على الآخرين.",
-    "emptyCategory": "لا توجد مزادات في هذه الفئة حاليًا."
+    "emptyCategory": "لا توجد مزادات في هذه الفئة حاليًا.",
+    "endedOn": "انتهى: {when}",
+    "endsOn": "ينتهي: {when}",
+    "startsOn": "يبدأ: {when}",
+    "closedAuction": "انتهى المزاد",
+    "finalPrice": "السعر النهائي / سعر البيع",
+    "breederLabel": "المربّي"
   },
   "pigeon": {
     "ring": "رقم الحلقة",
@@ -251,7 +257,9 @@
     "pedigreeScan": "شهادة النسب",
     "openPedigree": "فتح شهادة النسب (PDF)",
     "about": "عن الحمامة",
-    "traits": "تقييم الحمامة"
+    "traits": "تقييم الحمامة",
+    "origin": "الأصل",
+    "sportResults": "نتائج السباقات"
   },
   "auth": {
     "loginTitle": "تسجيل الدخول",

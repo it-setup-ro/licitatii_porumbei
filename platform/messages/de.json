@@ -220,7 +220,13 @@
     "boxMinutes": "Minuten",
     "boxSeconds": "Sekunden",
     "bidRaisedCeiling": "Sie haben Ihr Höchstgebot auf {max} erhöht. Der Preis bleibt {price} — er steigt nur so weit, wie nötig ist, um die anderen zu überbieten.",
-    "emptyCategory": "Derzeit gibt es keine Auktionen in dieser Kategorie."
+    "emptyCategory": "Derzeit gibt es keine Auktionen in dieser Kategorie.",
+    "endedOn": "Beendet: {when}",
+    "endsOn": "Endet: {when}",
+    "startsOn": "Beginnt: {when}",
+    "closedAuction": "Auktion beendet",
+    "finalPrice": "Endpreis / Zuschlagspreis",
+    "breederLabel": "Züchter"
   },
   "pigeon": {
     "ring": "Ringnummer",
@@ -251,7 +257,9 @@
     "pedigreeScan": "Abstammung",
     "openPedigree": "Abstammung öffnen (PDF)",
     "about": "Über die Taube",
-    "traits": "Beurteilung der Taube"
+    "traits": "Beurteilung der Taube",
+    "origin": "Herkunft",
+    "sportResults": "Preisflugergebnisse"
   },
   "auth": {
     "loginTitle": "Anmelden",

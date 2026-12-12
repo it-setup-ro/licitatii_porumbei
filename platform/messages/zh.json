@@ -220,7 +220,13 @@
     "boxMinutes": "分钟",
     "boxSeconds": "秒",
     "bidRaisedCeiling": "您已将最高出价提高到 {max}。价格仍为 {price} — 它只会上涨到足以超过其他人所需的程度。",
-    "emptyCategory": "此类别暂无拍卖。"
+    "emptyCategory": "此类别暂无拍卖。",
+    "endedOn": "已结拍：{when}",
+    "endsOn": "结拍：{when}",
+    "startsOn": "开拍：{when}",
+    "closedAuction": "拍卖已结束",
+    "finalPrice": "最终价 / 成交价",
+    "breederLabel": "鸽舍"
   },
   "pigeon": {
     "ring": "足环号",
@@ -251,7 +257,9 @@
     "pedigreeScan": "血统书",
     "openPedigree": "打开血统书（PDF）",
     "about": "关于这羽鸽子",
-    "traits": "鸽子鉴评"
+    "traits": "鸽子鉴评",
+    "origin": "血统来源",
+    "sportResults": "比赛成绩"
   },
   "auth": {
     "loginTitle": "登录",

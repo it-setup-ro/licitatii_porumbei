@@ -220,7 +220,13 @@
     "boxMinutes": "minutes",
     "boxSeconds": "secondes",
     "bidRaisedCeiling": "Vous avez relevé votre plafond à {max}. Le prix reste {price} — il ne monte que ce qu’il faut pour dépasser les autres.",
-    "emptyCategory": "Aucune enchère dans cette catégorie pour le moment."
+    "emptyCategory": "Aucune enchère dans cette catégorie pour le moment.",
+    "endedOn": "Clôturée : {when}",
+    "endsOn": "Se termine : {when}",
+    "startsOn": "Commence : {when}",
+    "closedAuction": "Enchère clôturée",
+    "finalPrice": "Prix final / d’adjudication",
+    "breederLabel": "Éleveur"
   },
   "pigeon": {
     "ring": "Numéro de bague",
@@ -251,7 +257,9 @@
     "pedigreeScan": "Pedigree",
     "openPedigree": "Ouvrir le pedigree (PDF)",
     "about": "À propos du pigeon",
-    "traits": "Fiche d’évaluation du pigeon"
+    "traits": "Fiche d’évaluation du pigeon",
+    "origin": "Origine",
+    "sportResults": "Palmarès"
   },
   "auth": {
     "loginTitle": "Connexion",

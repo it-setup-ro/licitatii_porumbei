@@ -220,7 +220,13 @@
     "boxMinutes": "min",
     "boxSeconds": "sek.",
     "bidRaisedCeiling": "Podniosłeś swój limit do {max}. Cena pozostaje {price} — rośnie tylko tyle, ile potrzeba, aby przebić innych.",
-    "emptyCategory": "Obecnie brak aukcji w tej kategorii."
+    "emptyCategory": "Obecnie brak aukcji w tej kategorii.",
+    "endedOn": "Zakończona: {when}",
+    "endsOn": "Koniec: {when}",
+    "startsOn": "Start: {when}",
+    "closedAuction": "Aukcja zakończona",
+    "finalPrice": "Cena końcowa / wylicytowana",
+    "breederLabel": "Hodowla"
   },
   "pigeon": {
     "ring": "Numer obrączki",
@@ -251,7 +257,9 @@
     "pedigreeScan": "Rodowód",
     "openPedigree": "Otwórz rodowód (PDF)",
     "about": "O gołębiu",
-    "traits": "Ocena gołębia"
+    "traits": "Ocena gołębia",
+    "origin": "Pochodzenie",
+    "sportResults": "Wyniki lotów"
   },
   "auth": {
     "loginTitle": "Logowanie",

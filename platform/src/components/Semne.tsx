@@ -38,6 +38,15 @@ export const SEMNE = {
   ],
   ceas: ["M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18", "M12 7v5l3 2"],
   bifa: ["M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18", "m8 12 3 3 5-6"],
+  /* pagina porumbelului: data din banda de sus, fisa, transportul */
+  calendar: ["M4 6h16v15H4z", "M4 10h16", "M8 3v4M16 3v4"],
+  info: ["M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18", "M12 11v5", "M12 7.6h.01"],
+  camion: [
+    "M2 6h11v10H2z",
+    "M13 9h4l3 3.5V16h-7z",
+    "M7.5 18.5a1.8 1.8 0 1 1-3.6 0 1.8 1.8 0 0 1 3.6 0",
+    "M19.6 18.5a1.8 1.8 0 1 1-3.6 0 1.8 1.8 0 0 1 3.6 0",
+  ],
 } as const;
 
 export type NumeSemn = keyof typeof SEMNE;

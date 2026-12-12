@@ -60,7 +60,7 @@ export default function LotGallery({
       {/* ── File ── */}
       {tabs.length > 1 && (
         <div
-          className="mb-3 flex gap-1 rounded-xl bg-ivory-soft p-1"
+          className="mb-3 flex gap-2"
           role="tablist"
           data-testid="gallery-tabs"
         >
@@ -71,13 +71,17 @@ export default function LotGallery({
               aria-selected={tab === tb.key}
               onClick={() => switchTo(tb.key)}
               data-testid={`gallery-tab-${tb.key.toLowerCase()}`}
-              className={`flex-1 rounded-lg px-3 py-2.5 text-sm font-bold transition-colors ${
-                tab === tb.key ? "bg-ink text-white shadow-sm" : "text-ink/60 hover:text-ink"
+              /* Clientul: fila activa — fundal albastru, text alb si o linie
+                 aurie discreta; cea inactiva — fundal alb, text bleumarin. */
+              className={`flex-1 rounded-xl px-3 py-2.5 text-sm font-bold transition-colors ${
+                tab === tb.key
+                  ? "border-b-4 border-wing-orange bg-ink text-white shadow-sm"
+                  : "border border-line-blue bg-white text-ink hover:bg-sky-soft"
               }`}
             >
               {tb.label}
               {tb.count !== undefined && tb.count > 1 && (
-                <span className={tab === tb.key ? "text-white/60" : "text-ink/40"}> ({tb.count})</span>
+                <span className={tab === tb.key ? "text-white/60" : "text-ink-soft"}> ({tb.count})</span>
               )}
             </button>
           ))}
@@ -85,7 +89,7 @@ export default function LotGallery({
       )}
 
       {/* ── Cadrul mare ── */}
-      <div className="overflow-hidden rounded-2xl border border-ink/10 bg-white">
+      <div className="overflow-hidden rounded-2xl border border-line-blue bg-white shadow-sm">
         {tab === "PEDIGREE" && pedigreeUrl ? (
           pedigreeIsPdf ? (
             <div className="p-4">
@@ -94,7 +98,7 @@ export default function LotGallery({
                 target="_blank"
                 rel="noopener noreferrer"
                 data-testid="pedigree-open"
-                className="inline-block rounded-xl border border-ink/20 px-5 py-3 text-sm font-semibold text-wing-blue hover:border-wing-blue"
+                className="inline-block rounded-xl border border-line-blue px-5 py-3 text-sm font-semibold text-wing-blue hover:border-wing-blue"
               >
                 📄 {labels.openPedigree}
               </a>
@@ -102,7 +106,7 @@ export default function LotGallery({
               <iframe
                 src={pedigreeUrl}
                 title={`${labels.pedigree} ${alt}`}
-                className="mt-3 hidden h-[70vh] w-full rounded-xl border border-ink/10 sm:block"
+                className="mt-3 hidden h-[70vh] w-full rounded-xl border border-line-blue sm:block"
               />
             </div>
           ) : (
@@ -160,7 +164,7 @@ export default function LotGallery({
               aria-current={i === active}
               data-testid="lot-thumb"
               className={`relative h-16 w-20 shrink-0 overflow-hidden rounded-lg border-2 ${
-                i === active ? "border-wing-blue" : "border-ink/10"
+                i === active ? "border-wing-orange" : "border-line-blue"
               }`}
             >
               {m.type === "VIDEO" ? (

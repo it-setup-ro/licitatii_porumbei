@@ -220,7 +220,13 @@
     "boxMinutes": "minutes",
     "boxSeconds": "seconds",
     "bidRaisedCeiling": "You raised your maximum to {max}. The price stays {price} — it only rises as much as needed to beat the others.",
-    "emptyCategory": "There are no auctions in this category right now."
+    "emptyCategory": "There are no auctions in this category right now.",
+    "endedOn": "Ended: {when}",
+    "endsOn": "Ends: {when}",
+    "startsOn": "Starts: {when}",
+    "closedAuction": "Auction ended",
+    "finalPrice": "Final / winning price",
+    "breederLabel": "Breeder"
   },
   "pigeon": {
     "ring": "Ring number",
@@ -251,7 +257,9 @@
     "pedigreeScan": "Pedigree",
     "openPedigree": "Open the pedigree (PDF)",
     "about": "About the pigeon",
-    "traits": "Pigeon assessment"
+    "traits": "Pigeon assessment",
+    "origin": "Origin",
+    "sportResults": "Race results"
   },
   "auth": {
     "loginTitle": "Log in",

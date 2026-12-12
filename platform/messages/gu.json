@@ -220,7 +220,13 @@
     "boxMinutes": "મિનિટ",
     "boxSeconds": "સેકન્ડ",
     "bidRaisedCeiling": "આપે આપની મહત્તમ મર્યાદા {max} કરી છે. કિંમત {price} જ રહે છે — તે ફક્ત બીજાઓથી આગળ નીકળવા માટે જરૂરી હોય તેટલી જ વધે છે.",
-    "emptyCategory": "આ શ્રેણીમાં હાલ કોઈ હરાજી નથી."
+    "emptyCategory": "આ શ્રેણીમાં હાલ કોઈ હરાજી નથી.",
+    "endedOn": "સમાપ્ત: {when}",
+    "endsOn": "સમાપ્તિ: {when}",
+    "startsOn": "શરૂઆત: {when}",
+    "closedAuction": "હરાજી સમાપ્ત",
+    "finalPrice": "અંતિમ / વિજેતા કિંમત",
+    "breederLabel": "બ્રીડર"
   },
   "pigeon": {
     "ring": "રિંગ નંબર",
@@ -251,7 +257,9 @@
     "pedigreeScan": "વંશાવળી (પેડિગ્રી)",
     "openPedigree": "વંશાવળી ખોલો (PDF)",
     "about": "કબૂતર વિશે",
-    "traits": "કબૂતરનું મૂલ્યાંકન"
+    "traits": "કબૂતરનું મૂલ્યાંકન",
+    "origin": "ઉત્પત્તિ",
+    "sportResults": "રેસના પરિણામો"
   },
   "auth": {
     "loginTitle": "લૉગ ઇન",

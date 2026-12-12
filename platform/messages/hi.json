@@ -220,7 +220,13 @@
     "boxMinutes": "मिनट",
     "boxSeconds": "सेकंड",
     "bidRaisedCeiling": "आपने अपनी अधिकतम सीमा {max} कर दी है। कीमत {price} ही रहती है — यह सिर्फ़ उतनी ही बढ़ती है जितनी दूसरों से आगे निकलने के लिए ज़रूरी है।",
-    "emptyCategory": "इस श्रेणी में अभी कोई नीलामी नहीं है।"
+    "emptyCategory": "इस श्रेणी में अभी कोई नीलामी नहीं है।",
+    "endedOn": "समाप्त: {when}",
+    "endsOn": "समाप्ति: {when}",
+    "startsOn": "शुरुआत: {when}",
+    "closedAuction": "नीलामी समाप्त",
+    "finalPrice": "अंतिम / विजेता मूल्य",
+    "breederLabel": "ब्रीडर"
   },
   "pigeon": {
     "ring": "रिंग नंबर",
@@ -251,7 +257,9 @@
     "pedigreeScan": "वंशावली (पेडिग्री)",
     "openPedigree": "वंशावली खोलें (PDF)",
     "about": "कबूतर के बारे में",
-    "traits": "कबूतर का मूल्यांकन"
+    "traits": "कबूतर का मूल्यांकन",
+    "origin": "उत्पत्ति",
+    "sportResults": "रेस परिणाम"
   },
   "auth": {
     "loginTitle": "लॉग इन",

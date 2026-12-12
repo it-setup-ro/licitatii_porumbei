@@ -220,7 +220,13 @@
     "boxMinutes": "minutos",
     "boxSeconds": "segundos",
     "bidRaisedCeiling": "Has subido tu máximo a {max}. El precio se mantiene en {price} — solo sube lo necesario para superar a los demás.",
-    "emptyCategory": "Ahora mismo no hay subastas en esta categoría."
+    "emptyCategory": "Ahora mismo no hay subastas en esta categoría.",
+    "endedOn": "Cerrada: {when}",
+    "endsOn": "Termina: {when}",
+    "startsOn": "Empieza: {when}",
+    "closedAuction": "Subasta cerrada",
+    "finalPrice": "Precio final / de adjudicación",
+    "breederLabel": "Criador"
   },
   "pigeon": {
     "ring": "Número de anilla",
@@ -251,7 +257,9 @@
     "pedigreeScan": "Pedigrí",
     "openPedigree": "Abrir el pedigrí (PDF)",
     "about": "Sobre la paloma",
-    "traits": "Valoración de la paloma"
+    "traits": "Valoración de la paloma",
+    "origin": "Procedencia",
+    "sportResults": "Resultados en concursos"
   },
   "auth": {
     "loginTitle": "Iniciar sesión",

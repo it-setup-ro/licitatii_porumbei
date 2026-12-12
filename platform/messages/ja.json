@@ -220,7 +220,13 @@
     "boxMinutes": "分",
     "boxSeconds": "秒",
     "bidRaisedCeiling": "上限額を {max} に引き上げました。価格は {price} のままです — 他の方を上回るのに必要な分だけ上がります。",
-    "emptyCategory": "このカテゴリーには現在オークションがありません。"
+    "emptyCategory": "このカテゴリーには現在オークションがありません。",
+    "endedOn": "終了: {when}",
+    "endsOn": "終了予定: {when}",
+    "startsOn": "開始: {when}",
+    "closedAuction": "オークション終了",
+    "finalPrice": "最終価格 / 落札価格",
+    "breederLabel": "ブリーダー"
   },
   "pigeon": {
     "ring": "足環番号",
@@ -251,7 +257,9 @@
     "pedigreeScan": "血統書",
     "openPedigree": "血統書を開く（PDF）",
     "about": "この鳩について",
-    "traits": "鳩の評価"
+    "traits": "鳩の評価",
+    "origin": "血統の由来",
+    "sportResults": "レース成績"
   },
   "auth": {
     "loginTitle": "ログイン",

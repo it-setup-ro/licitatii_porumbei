@@ -244,7 +244,7 @@ export default function LiveAuctionPanel(props: Props) {
   return (
     <div
       key={shake > 0 ? `shake-${shake}` : "panel"}
-      className={`overflow-hidden rounded-2xl border border-ink/10 bg-white shadow-sm ${
+      className={`overflow-hidden rounded-2xl border border-line-blue bg-white shadow-sm ${
         shake > 0 ? "outbid-shake" : ""
       }`}
       data-testid="bid-panel"
@@ -270,15 +270,23 @@ export default function LiveAuctionPanel(props: Props) {
 
       <div className="p-5">
         {/* ── Pretul, cu cati oameni sunt pe el ── */}
-        <p className="text-xs uppercase tracking-wide text-ink/50">
-          {bidCount > 0 ? t("currentBid") : t("startPrice")}
+        {/* Clientul, pentru o licitatie incheiata: „Pret final / adjudecat",
+            cu valoarea mare, pe auriu. Cat timp e live ramane „Oferta curenta". */}
+        <p className="text-xs uppercase tracking-wide text-ink-soft">
+          {status === "CLOSED"
+            ? t("finalPrice")
+            : bidCount > 0
+              ? t("currentBid")
+              : t("startPrice")}
         </p>
         <p
           key={`price-${flash}`}
           data-testid="current-price"
           className={`font-display text-4xl font-bold text-wing-orange ${
-            flash > 0 ? "price-flash" : ""
-          }`}
+            status === "CLOSED"
+              ? "mt-1 rounded-xl border border-wing-orange bg-gold-soft px-4 py-2"
+              : ""
+          } ${flash > 0 ? "price-flash" : ""}`}
         >
           {fmt(bidCount > 0 || status === "CLOSED" ? priceCents : props.startPriceCents)}
         </p>
@@ -293,7 +301,7 @@ export default function LiveAuctionPanel(props: Props) {
           </p>
         ) : null}
 
-        <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-ink/70">
+        <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-ink-soft">
           <span data-testid="bidder-count" className="flex items-center gap-1.5">
             <IconPeople />
             {t("biddersCount", { count: bidderCount })}
@@ -320,8 +328,8 @@ export default function LiveAuctionPanel(props: Props) {
 
         {/* ── Cat mai e ── */}
         {status === "LIVE" && (
-          <div className="mt-4 rounded-xl bg-ivory-soft px-4 py-3">
-            <p className="text-xs uppercase tracking-wide text-ink/50">{t("endsIn")}</p>
+          <div className="mt-4 rounded-xl border border-line-blue bg-sky-soft px-4 py-3">
+            <p className="text-xs uppercase tracking-wide text-ink-soft">{t("endsIn")}</p>
             <Countdown
               target={endsAt}
               zeroLabel={t("closingNow")}

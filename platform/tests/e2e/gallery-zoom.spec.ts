@@ -16,15 +16,17 @@ async function deschideLot(page: import("@playwright/test").Page, nume = "Fulger
 }
 
 test.describe("Antetul lotului", () => {
-  test("arată seria, anul și sexul, pe un rând", async ({ page }) => {
+  test("arată seria și sexul în banderola de sus", async ({ page }) => {
     await deschideLot(page);
     const antet = page.getByTestId("lot-ring");
     await expect(antet).toContainText("RO 2023 445566");
     await expect(page.getByTestId("lot-sex")).toHaveText("♂ Mascul");
 
-    // sunt deasupra numelui, nu pierdute mai jos în pagină
+    /* Pe macheta clientului seria stă în banderolă, în dreapta numelui, nu
+       deasupra lui: verificăm că e tot sus, înaintea pozei. */
     const y = async (id: string) => (await page.getByTestId(id).boundingBox())!.y;
-    expect(await y("lot-ring")).toBeLessThan(await y("lot-title"));
+    expect(await y("lot-ring")).toBeLessThan(await y("lot-gallery"));
+    await expect(page.getByTestId("lot-status")).toBeVisible();
   });
 
   test("se traduc în engleză", async ({ page }) => {
@@ -33,10 +35,12 @@ test.describe("Antetul lotului", () => {
     await expect(page.getByTestId("lot-sex")).toHaveText("♂ Cock");
   });
 
-  test("nu se mai repetă în fișa de dedesubt", async ({ page }) => {
+  /* Macheta cere sexul si in fisa „Despre porumbel"; anul nasterii ramane
+     doar sub „Toate detaliile". */
+  test("sexul apare și în fișă, anul nașterii nu", async ({ page }) => {
     await deschideLot(page);
     await expect(page.getByTestId("fact-year")).toHaveCount(0);
-    await expect(page.getByTestId("fact-sex")).toHaveCount(0);
+    await expect(page.getByTestId("fact-sex")).toContainText("Mascul");
   });
 });
 

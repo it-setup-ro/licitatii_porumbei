@@ -220,7 +220,13 @@
     "boxMinutes": "dakika",
     "boxSeconds": "sekunde",
     "bidRaisedCeiling": "Umepandisha kikomo chako hadi {max}. Bei inasalia {price} — inapanda tu kiasi kinachohitajika kuwashinda wengine.",
-    "emptyCategory": "Hakuna minada katika kategoria hii kwa sasa."
+    "emptyCategory": "Hakuna minada katika kategoria hii kwa sasa.",
+    "endedOn": "Umeisha: {when}",
+    "endsOn": "Unaisha: {when}",
+    "startsOn": "Unaanza: {when}",
+    "closedAuction": "Mnada umeisha",
+    "finalPrice": "Bei ya mwisho / iliyouzwa",
+    "breederLabel": "Mfugaji"
   },
   "pigeon": {
     "ring": "Nambari ya pete",
@@ -251,7 +257,9 @@
     "pedigreeScan": "Ukoo (pedigree)",
     "openPedigree": "Fungua ukoo (PDF)",
     "about": "Kuhusu njiwa",
-    "traits": "Tathmini ya njiwa"
+    "traits": "Tathmini ya njiwa",
+    "origin": "Asili",
+    "sportResults": "Matokeo ya mashindano"
   },
   "auth": {
     "loginTitle": "Ingia",
