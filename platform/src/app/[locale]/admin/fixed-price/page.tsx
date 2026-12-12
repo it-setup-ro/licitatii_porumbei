@@ -4,6 +4,8 @@ import { formatMoney } from "@/lib/money";
 import AuctionVisibility from "@/components/admin/AuctionVisibility";
 import { platformFormat } from "@/lib/platform-time";
 
+import AdminHeader from "@/components/admin/AdminHeader";
+
 export const dynamic = "force-dynamic";
 
 /**
@@ -54,15 +56,15 @@ export default async function AdminFixedPricePage({
 
   return (
     <div>
-      <h1 className="font-display text-3xl font-bold">Preț fix</h1>
-      <p className="mt-1 max-w-3xl text-sm text-ink/60">
+      <AdminHeader title="Preț fix" />
+      <p className="mt-1 max-w-3xl text-sm text-ink-soft">
         Porumbeii de cumpărat direct, fără licitație. „Ascunde de pe site” îi scoate din listele
         publice și din căutare, dar rămân aici. „Șterge” merge doar cât n-au comandă: un porumbel
         cumpărat rămâne, ca să nu dispară urma vânzării.
       </p>
 
       {auctions.length === 0 ? (
-        <p className="mt-6 text-ink/50" data-testid="no-fixed">
+        <p className="mt-6 text-ink-soft" data-testid="no-fixed">
           Niciun porumbel la preț fix.
         </p>
       ) : (
@@ -72,7 +74,7 @@ export default async function AdminFixedPricePage({
               key={a.id}
               data-testid="fixed-row"
               className={`flex flex-wrap items-center gap-4 rounded-2xl border bg-white p-4 ${
-                a.hiddenAt ? "border-wing-orange/40 opacity-70" : "border-ink/10"
+                a.hiddenAt ? "border-wing-orange/40 opacity-70" : "border-line-blue"
               }`}
             >
               <div className="h-16 w-20 shrink-0 overflow-hidden rounded-xl bg-ivory-soft">
@@ -93,11 +95,11 @@ export default async function AdminFixedPricePage({
                 >
                   {a.pigeon.name}
                 </a>
-                <p className="text-ink/60">
+                <p className="text-ink-soft">
                   {a.pigeon.ringNumber}
                   {a.pigeon.offeredBy ? ` · oferit de ${a.pigeon.offeredBy}` : ""}
                 </p>
-                <p className="mt-1 text-xs uppercase tracking-wide text-ink/50">
+                <p className="mt-1 text-xs uppercase tracking-wide text-ink-soft">
                   {STARE[a.status] ?? a.status} · {formatMoney(a.startPriceCents, a.currency, "ro")}
                   {a.order ? " · are comandă" : ""}
                   {a._count.bids > 0 ? ` · ${a._count.bids} oferte` : ""}

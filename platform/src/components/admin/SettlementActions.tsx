@@ -49,14 +49,14 @@ export default function SettlementActions({
         onClick={settle}
         disabled={!canSettle || busy}
         data-testid="settlement-settle"
-        className="rounded-xl bg-ink px-4 py-2.5 text-sm font-bold text-ivory hover:bg-wing-orange disabled:opacity-40"
+        className="rounded-xl bg-wing-orange px-4 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-gold-deep disabled:opacity-40"
       >
         ✓ Marchează decontat
       </button>
       <a
         href={exportHref}
         data-testid="settlement-export"
-        className="rounded-xl border border-ink/20 px-4 py-2.5 text-sm font-semibold hover:border-wing-blue"
+        className="rounded-xl border border-line-blue px-4 py-2.5 text-sm font-semibold hover:border-wing-blue"
       >
         ⬇ Descarcă Excel
       </a>

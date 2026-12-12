@@ -69,21 +69,21 @@ export default function BidLimitField({
           onChange={(e) => setVal(e.target.value)}
           placeholder={`implicit ${bani(implicitCents)}`}
           data-testid="bid-limit-input"
-          className="w-40 rounded-xl border border-ink/15 px-3 py-1.5 outline-none focus:border-wing-blue"
+          className="w-40 rounded-xl border border-line-blue px-3 py-1.5 outline-none focus:border-wing-blue"
         />
-        <span className="text-ink/60">{currency === "RON" ? "lei" : currency}</span>
+        <span className="text-ink-soft">{currency === "RON" ? "lei" : currency}</span>
         <button
           type="button"
           onClick={salveaza}
           disabled={busy}
           data-testid="bid-limit-save"
-          className="rounded-xl bg-ink px-4 py-1.5 font-bold text-ivory hover:bg-wing-orange disabled:opacity-50"
+          className="rounded-xl bg-wing-orange px-4 py-1.5 font-bold text-white shadow-sm hover:bg-gold-deep disabled:opacity-50"
         >
           {busy ? "…" : "Salvează"}
         </button>
-        {mesaj && <span className="text-ink/60" data-testid="bid-limit-msg">{mesaj}</span>}
+        {mesaj && <span className="text-ink-soft" data-testid="bid-limit-msg">{mesaj}</span>}
       </div>
-      <p className="mt-1 text-xs text-ink/50">
+      <p className="mt-1 text-xs text-ink-soft">
         {aCumparat ? (
           <>A cumpărat deja: licitează fără limită, orice scrie aici.</>
         ) : (

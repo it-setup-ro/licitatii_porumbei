@@ -54,9 +54,9 @@ export default function FxRateCard({
   const day = bnrDate ? new Date(`${bnrDate}T12:00:00Z`).toLocaleDateString("ro-RO") : null;
 
   return (
-    <section id="curs" className="mb-8 scroll-mt-24 rounded-2xl border border-ink/10 bg-white p-6" data-testid="fx-card">
+    <section id="curs" className="mb-8 scroll-mt-24 rounded-2xl border border-line-blue bg-white p-6" data-testid="fx-card">
       <h2 className="font-display text-xl font-bold">Curs valutar (lei / €)</h2>
-      <p className="mt-1 text-sm text-ink/60">
+      <p className="mt-1 text-sm text-ink-soft">
         Lângă fiecare preț apare echivalentul în cealaltă monedă, iar în formulare căsuțele de lei
         și de euro se completează una din cealaltă. Cursul BNR se ia automat în fiecare zi; îl poți
         înlocui cu unul scris de tine.
@@ -64,20 +64,20 @@ export default function FxRateCard({
 
       <dl className="mt-4 grid gap-3 text-sm sm:grid-cols-2">
         <div className="rounded-xl bg-ivory-soft p-3">
-          <dt className="text-xs uppercase tracking-wide text-ink/50">Cursul folosit acum</dt>
+          <dt className="text-xs uppercase tracking-wide text-ink-soft">Cursul folosit acum</dt>
           <dd className="mt-1 text-lg font-bold" data-testid="fx-current">
             {current > 0 ? `1 € = ${formatRate(current, "ro")} lei` : "—"}
           </dd>
-          <dd className="text-xs text-ink/60" data-testid="fx-mode">
+          <dd className="text-xs text-ink-soft" data-testid="fx-mode">
             {manualActive ? "scris de administrator" : "de la BNR"}
           </dd>
         </div>
         <div className="rounded-xl bg-ivory-soft p-3">
-          <dt className="text-xs uppercase tracking-wide text-ink/50">Ultimul curs BNR</dt>
+          <dt className="text-xs uppercase tracking-wide text-ink-soft">Ultimul curs BNR</dt>
           <dd className="mt-1 text-lg font-bold" data-testid="fx-bnr">
             {bnrRate > 0 ? `1 € = ${formatRate(bnrRate, "ro")} lei` : "încă nepreluat"}
           </dd>
-          {day && <dd className="text-xs text-ink/60">din {day}</dd>}
+          {day && <dd className="text-xs text-ink-soft">din {day}</dd>}
         </div>
       </dl>
 
@@ -91,7 +91,7 @@ export default function FxRateCard({
             value={rate}
             onChange={(e) => setRate(e.target.value)}
             data-testid="fx-manual-input"
-            className="mt-1 block w-40 rounded-xl border border-ink/20 bg-ivory-soft px-3 py-2 outline-none focus:border-wing-blue"
+            className="mt-1 block w-40 rounded-xl border border-line-blue bg-ivory-soft px-3 py-2 outline-none focus:border-wing-blue"
           />
         </label>
         <button
@@ -105,7 +105,7 @@ export default function FxRateCard({
             )
           }
           data-testid="fx-manual-save"
-          className="rounded-xl bg-ink px-4 py-2.5 text-sm font-bold text-ivory hover:bg-wing-orange disabled:opacity-50"
+          className="rounded-xl bg-wing-orange px-4 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-gold-deep disabled:opacity-50"
         >
           Folosește cursul manual
         </button>
@@ -115,7 +115,7 @@ export default function FxRateCard({
             disabled={busy !== null}
             onClick={() => send("bnr", { action: "BNR" }, "Se folosește din nou cursul BNR.")}
             data-testid="fx-back-bnr"
-            className="rounded-xl border border-ink/20 px-4 py-2.5 text-sm font-semibold hover:border-wing-blue disabled:opacity-50"
+            className="rounded-xl border border-line-blue px-4 py-2.5 text-sm font-semibold hover:border-wing-blue disabled:opacity-50"
           >
             Revino la cursul BNR
           </button>
@@ -125,7 +125,7 @@ export default function FxRateCard({
           disabled={busy !== null}
           onClick={() => send("refresh", { action: "REFRESH" }, "Cursul BNR a fost actualizat.")}
           data-testid="fx-refresh"
-          className="rounded-xl border border-ink/20 px-4 py-2.5 text-sm font-semibold hover:border-wing-blue disabled:opacity-50"
+          className="rounded-xl border border-line-blue px-4 py-2.5 text-sm font-semibold hover:border-wing-blue disabled:opacity-50"
         >
           Ia cursul BNR acum
         </button>

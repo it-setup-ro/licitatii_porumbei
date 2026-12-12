@@ -35,13 +35,13 @@ export default async function SettlementSection({
   };
 
   return (
-    <section className="mt-8 rounded-2xl border border-ink/10 bg-white p-6" data-testid="settlement">
+    <section className="mt-8 rounded-2xl border border-line-blue bg-white p-6" data-testid="settlement">
       <h2 className="font-display text-xl font-bold">Decont — {title}</h2>
-      {subtitle && <p className="mt-1 text-sm text-ink/60">{subtitle}</p>}
+      {subtitle && <p className="mt-1 text-sm text-ink-soft">{subtitle}</p>}
 
       <dl className="mt-4 grid gap-3 sm:grid-cols-3">
         <div className="rounded-xl bg-ivory-soft p-3">
-          <dt className="text-xs uppercase tracking-wide text-ink/50">
+          <dt className="text-xs uppercase tracking-wide text-ink-soft">
             Total vândut — plătiți, nedecontați ({summary.due.count})
           </dt>
           <dd className="mt-1 text-lg font-bold" data-testid="settlement-total">
@@ -49,13 +49,13 @@ export default async function SettlementSection({
           </dd>
         </div>
         <div className="rounded-xl bg-ivory-soft p-3">
-          <dt className="text-xs uppercase tracking-wide text-ink/50">Comision</dt>
+          <dt className="text-xs uppercase tracking-wide text-ink-soft">Comision</dt>
           <dd className="mt-1 text-lg font-bold" data-testid="settlement-commission">
             {fmt(summary.due.commissionCents)}
           </dd>
         </div>
         <div className="rounded-xl bg-wing-blue/10 p-3">
-          <dt className="text-xs uppercase tracking-wide text-ink/60">De plătit crescătorului</dt>
+          <dt className="text-xs uppercase tracking-wide text-ink-soft">De plătit crescătorului</dt>
           <dd className="mt-1 text-xl font-bold text-wing-blue" data-testid="settlement-payout">
             {fmt(summary.due.payoutCents)}
           </dd>
@@ -68,7 +68,7 @@ export default async function SettlementSection({
           : `Încă neplătiți (nu intră în decont): ${unpaid.length} — ${fmt(summary.unpaid.totalCents)}`}
       </p>
       {unpaid.length > 0 && (
-        <ul className="mt-1 list-disc ps-5 text-sm text-ink/60">
+        <ul className="mt-1 list-disc ps-5 text-sm text-ink-soft">
           {unpaid.map((o) => (
             <li key={o.id}>
               {name(o)} — {fmt(o.amountCents)} — {o.buyer.nickname ?? o.buyer.name}
@@ -86,8 +86,8 @@ export default async function SettlementSection({
       />
 
       {settlements.length > 0 && (
-        <div className="mt-5 border-t border-ink/10 pt-4">
-          <h3 className="text-xs font-bold uppercase tracking-wide text-ink/50">Deconturi făcute</h3>
+        <div className="mt-5 border-t border-line-blue pt-4">
+          <h3 className="text-xs font-bold uppercase tracking-wide text-ink-soft">Deconturi făcute</h3>
           <ul className="mt-2 space-y-1 text-sm">
             {settlements.map((s) => (
               <li key={s.id} data-testid="settlement-history-row">

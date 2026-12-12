@@ -120,7 +120,7 @@ export default function RichEditor({
       title={s.titlu}
       onClick={() => aplica(s)}
       data-testid={`${testid}-buton-${s.eticheta.toLowerCase().replace(/[^a-z]/g, "")}`}
-      className={`rounded-lg border border-ink/15 bg-white px-2.5 py-1.5 text-xs font-semibold hover:border-wing-blue ${s.clasa ?? ""}`}
+      className={`rounded-lg border border-line-blue bg-white px-2.5 py-1.5 text-xs font-semibold hover:border-wing-blue ${s.clasa ?? ""}`}
     >
       {s.eticheta}
     </button>
@@ -128,7 +128,7 @@ export default function RichEditor({
 
   return (
     <div className={className} data-testid={`${testid}-editor`}>
-      <div className="flex flex-wrap items-center gap-1.5 rounded-t-xl border border-b-0 border-ink/15 bg-ivory-soft px-2 py-2">
+      <div className="flex flex-wrap items-center gap-1.5 rounded-t-xl border border-b-0 border-line-blue bg-ivory-soft px-2 py-2">
         {SEMNE.map(buton)}
         <span className="mx-1 h-5 w-px bg-ink/15" aria-hidden="true" />
         {CULORI_BUTOANE.map(buton)}
@@ -136,7 +136,7 @@ export default function RichEditor({
           type="button"
           onClick={() => setPrevizualizare((v) => !v)}
           data-testid={`${testid}-vezi`}
-          className="ms-auto rounded-lg border border-ink/15 bg-white px-2.5 py-1.5 text-xs font-semibold hover:border-wing-blue"
+          className="ms-auto rounded-lg border border-line-blue bg-white px-2.5 py-1.5 text-xs font-semibold hover:border-wing-blue"
         >
           {previzualizare ? "Înapoi la scris" : "Vezi cum arată"}
         </button>
@@ -144,7 +144,7 @@ export default function RichEditor({
 
       {previzualizare ? (
         <div
-          className="min-h-[8rem] rounded-b-xl border border-ink/15 bg-white px-4 py-3"
+          className="min-h-[8rem] rounded-b-xl border border-line-blue bg-white px-4 py-3"
           data-testid={`${testid}-previzualizare`}
         >
           {value.trim() ? (
@@ -164,11 +164,11 @@ export default function RichEditor({
           aria-describedby={idAjutor}
           onChange={(e) => onChange(e.target.value)}
           data-testid={testid}
-          className="w-full resize-y rounded-b-xl border border-ink/15 px-4 py-3 text-base leading-relaxed outline-none focus:border-wing-blue"
+          className="w-full resize-y rounded-b-xl border border-line-blue px-4 py-3 text-base leading-relaxed outline-none focus:border-wing-blue"
         />
       )}
 
-      <p id={idAjutor} className="mt-1 text-xs text-ink/50">
+      <p id={idAjutor} className="mt-1 text-xs text-ink-soft">
         Selectează textul și apasă un buton. Rând gol = paragraf nou.
       </p>
     </div>

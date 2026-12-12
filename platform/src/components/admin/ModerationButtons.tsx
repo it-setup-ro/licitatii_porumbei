@@ -44,7 +44,7 @@ export default function ModerationButtons({
           onChange={(e) => setReason(e.target.value)}
           placeholder={t("rejectReason")}
           data-testid="mod-reason"
-          className="w-full rounded-lg border border-ink/20 px-3 py-2 text-sm outline-none focus:border-wing-blue sm:w-48"
+          className="w-full rounded-lg border border-line-blue px-3 py-2 text-sm outline-none focus:border-wing-blue sm:w-48"
         />
       )}
       <button

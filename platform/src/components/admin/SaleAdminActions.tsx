@@ -25,7 +25,7 @@ export default function SaleAdminActions({
   const [eroare, setEroare] = useState<string | null>(null);
 
   const buton =
-    "rounded-xl border border-ink/20 px-4 py-2 text-sm font-semibold hover:border-wing-blue disabled:opacity-50";
+    "rounded-xl border border-line-blue px-4 py-2 text-sm font-semibold hover:border-wing-blue disabled:opacity-50";
 
   const arhiveaza = async () => {
     setBusy("arch");

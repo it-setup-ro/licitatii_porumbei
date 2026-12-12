@@ -36,12 +36,12 @@ export default function ResendEmailButton({ emailId }: { emailId: string }) {
         onClick={trimite}
         disabled={busy}
         data-testid="email-resend"
-        className="rounded-lg border border-ink/20 px-3 py-1.5 text-xs font-semibold hover:border-wing-blue disabled:opacity-50"
+        className="rounded-lg border border-line-blue px-3 py-1.5 text-xs font-semibold hover:border-wing-blue disabled:opacity-50"
       >
         {busy ? "…" : "Trimite din nou"}
       </button>
       {rezultat && (
-        <span className="text-xs text-ink/60" data-testid="email-resend-result">
+        <span className="text-xs text-ink-soft" data-testid="email-resend-result">
           {rezultat}
         </span>
       )}

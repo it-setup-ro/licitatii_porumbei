@@ -1,6 +1,8 @@
 import { setRequestLocale } from "next-intl/server";
 import { prisma } from "@/lib/db";
 import RecordEditor from "@/components/admin/RecordEditor";
+
+import AdminHeader from "@/components/admin/AdminHeader";
 
 export const dynamic = "force-dynamic";
 
@@ -31,7 +33,7 @@ export default async function AdminContentPage({
 
   return (
     <div>
-      <h1 className="font-display mb-6 text-3xl font-bold">Pagini de conținut</h1>
+      <AdminHeader title="Pagini de conținut" />
 
       <div className="mb-6 flex flex-wrap gap-2">
         {pages.map((p) => (
@@ -42,7 +44,7 @@ export default async function AdminContentPage({
             className={`rounded-full px-4 py-1.5 text-sm font-semibold ${
               active?.slug === p.slug
                 ? "bg-ink text-ivory"
-                : "border border-ink/15 bg-white hover:border-ink/40"
+                : "border border-line-blue bg-white hover:border-ink/40"
             }`}
           >
             {LABELS[p.slug] ?? p.slug}

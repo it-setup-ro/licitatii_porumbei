@@ -95,7 +95,7 @@ export default function ArticleComposer({
           {published && (
             <a
               href={`/ro/articles/${savedSlug}`}
-              className="rounded-xl bg-ink px-6 py-3 font-bold text-ivory hover:bg-wing-orange"
+              className="rounded-xl bg-wing-orange px-6 py-3 font-bold text-white shadow-sm hover:bg-gold-deep"
               data-testid="composer-view"
             >
               Vezi articolul
@@ -103,7 +103,7 @@ export default function ArticleComposer({
           )}
           <a
             href="?new=1#editor"
-            className="rounded-xl border border-ink/20 px-6 py-3 font-semibold hover:border-ink/40"
+            className="rounded-xl border border-line-blue px-6 py-3 font-semibold hover:border-ink/40"
             data-testid="composer-again"
           >
             Scrie altul
@@ -119,7 +119,7 @@ export default function ArticleComposer({
     <form
       id="editor"
       onSubmit={publish}
-      className="scroll-mt-24 overflow-hidden rounded-2xl border border-ink/10 bg-white"
+      className="scroll-mt-24 overflow-hidden rounded-2xl border border-line-blue bg-white"
       data-testid="article-composer"
     >
       <input
@@ -128,7 +128,7 @@ export default function ArticleComposer({
         data-testid="composer-title"
         placeholder="Titlul articolului"
         maxLength={200}
-        className="w-full border-b border-ink/10 px-4 py-4 font-display text-xl font-bold outline-none placeholder:font-sans placeholder:text-base placeholder:font-normal placeholder:text-ink/35 focus:bg-ivory-soft"
+        className="w-full border-b border-line-blue px-4 py-4 font-display text-xl font-bold outline-none placeholder:font-sans placeholder:text-base placeholder:font-normal placeholder:text-ink/35 focus:bg-ivory-soft"
       />
 
       {/* Butoanele scriu semnele in locul omului, iar „Vezi cum arata"
@@ -142,11 +142,11 @@ export default function ArticleComposer({
         className="px-4 pt-3"
       />
 
-      <div className="border-t border-ink/10 px-4 py-4">
+      <div className="border-t border-line-blue px-4 py-4">
         <MediaPicker value={media} onChange={setMedia} maxFiles={10} />
       </div>
 
-      <div className="flex flex-wrap items-center gap-2 border-t border-ink/10 bg-ivory-soft px-3 py-3">
+      <div className="flex flex-wrap items-center gap-2 border-t border-line-blue bg-ivory-soft px-3 py-3">
         {breeders.length > 0 && (
           <label className="flex items-center gap-2 rounded-xl px-3 py-2.5 text-sm font-medium">
             Crescătorul:
@@ -154,7 +154,7 @@ export default function ArticleComposer({
               value={breederId}
               onChange={(e) => setBreederId(e.target.value)}
               data-testid="composer-breeder"
-              className="rounded-xl border border-ink/20 bg-ivory-soft px-3 py-2 text-sm outline-none focus:border-wing-blue"
+              className="rounded-xl border border-line-blue bg-ivory-soft px-3 py-2 text-sm outline-none focus:border-wing-blue"
             >
               <option value="">— articol general —</option>
               {breeders.map((b) => (
@@ -181,14 +181,14 @@ export default function ArticleComposer({
           type="submit"
           disabled={!canPublish}
           data-testid="composer-submit"
-          className="ms-auto rounded-xl bg-ink px-7 py-2.5 font-bold text-ivory transition-colors hover:bg-wing-orange disabled:opacity-40"
+          className="ms-auto rounded-xl bg-wing-orange px-7 py-2.5 font-bold text-white shadow-sm transition-colors hover:bg-gold-deep disabled:opacity-40"
         >
           {busy ? "…" : articleId ? "Salvează" : published ? "Publică" : "Salvează ciorna"}
         </button>
       </div>
 
       {/* Traducere engleză — opțională, ascunsă implicit */}
-      <div className="border-t border-ink/10 px-4 py-3">
+      <div className="border-t border-line-blue px-4 py-3">
         {showEn ? (
           <div className="space-y-3">
             <div className="flex items-center justify-between">
@@ -196,7 +196,7 @@ export default function ArticleComposer({
               <button
                 type="button"
                 onClick={() => setShowEn(false)}
-                className="rounded-lg px-3 py-1.5 text-sm text-ink/60 hover:bg-ink/5"
+                className="rounded-lg px-3 py-1.5 text-sm text-ink-soft hover:bg-ink/5"
               >
                 Ascunde
               </button>
@@ -206,7 +206,7 @@ export default function ArticleComposer({
               onChange={(e) => setTitleEn(e.target.value)}
               data-testid="composer-title-en"
               placeholder="Title in English"
-              className="w-full rounded-xl border border-ink/20 bg-ivory-soft px-4 py-2.5 text-sm outline-none focus:border-wing-blue"
+              className="w-full rounded-xl border border-line-blue bg-ivory-soft px-4 py-2.5 text-sm outline-none focus:border-wing-blue"
             />
             <RichEditor
               value={bodyEn}

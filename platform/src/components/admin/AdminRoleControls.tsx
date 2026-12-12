@@ -35,7 +35,7 @@ export default function AdminRoleControls() {
   return (
     <form onSubmit={submit} className="rounded-2xl border border-dashed border-ink/25 bg-white p-5" data-testid="admin-grant-form">
       <h2 className="font-display text-xl font-bold">Adaugă un administrator</h2>
-      <p className="mt-1 text-sm text-ink/60">
+      <p className="mt-1 text-sm text-ink-soft">
         Omul își face întâi cont pe site, obișnuit. Apoi scrii aici adresa lui de e-mail.
       </p>
       <div className="mt-4 flex flex-wrap gap-2">
@@ -47,14 +47,14 @@ export default function AdminRoleControls() {
           placeholder="adresa@exemplu.ro"
           data-testid="admin-grant-email"
           className={`min-w-0 flex-1 rounded-xl border bg-ivory-soft px-4 py-2.5 text-sm outline-none focus:border-wing-blue ${
-            error ? "border-wing-red" : "border-ink/20"
+            error ? "border-wing-red" : "border-line-blue"
           }`}
         />
         <button
           type="submit"
           disabled={busy}
           data-testid="admin-grant-submit"
-          className="rounded-xl bg-ink px-5 py-2.5 text-sm font-bold text-ivory hover:bg-wing-orange disabled:opacity-50"
+          className="rounded-xl bg-wing-orange px-5 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-gold-deep disabled:opacity-50"
         >
           Dă drepturi de administrator
         </button>

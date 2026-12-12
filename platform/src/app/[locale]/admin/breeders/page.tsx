@@ -4,6 +4,8 @@ import RecordEditor, { type FieldDef } from "@/components/admin/RecordEditor";
 import RowActions from "@/components/admin/RowActions";
 import BreederAccountForm from "@/components/admin/BreederAccountForm";
 
+import AdminHeader from "@/components/admin/AdminHeader";
+
 export const dynamic = "force-dynamic";
 
 const FIELDS: FieldDef[] = [
@@ -86,34 +88,33 @@ export default async function AdminBreedersPage({
 
   return (
     <div>
-      <div className="mb-2 flex items-center justify-between">
-        <h1 className="font-display text-3xl font-bold">Crescători</h1>
+      <AdminHeader title="Crescători">
         <a
           href="?new=1#editor"
           data-testid="breeder-new"
-          className="rounded-xl bg-ink px-5 py-2 text-sm font-bold text-ivory hover:bg-wing-orange"
+          className="rounded-xl bg-wing-orange px-5 py-2 text-sm font-bold text-white shadow-sm hover:bg-gold-deep"
         >
           + Crescător nou
         </a>
-      </div>
-      <p className="mb-6 max-w-3xl text-sm text-ink/60">
+      </AdminHeader>
+      <p className="mb-6 max-w-3xl text-sm text-ink-soft">
         Profilurile celor care vând. Fișa o completezi tu, apoi le faci licitația din{" "}
-        <em>Licitații pe loturi</em>. Cu <strong>„Fă-i cont"</strong> crescătorul primește pe
+        <em>Licitații pe loturi</em>. Cu <strong>„Fă-i cont”</strong> crescătorul primește pe
         e-mail un link prin care își pune parola: după aceea își vede singur licitațiile,
         vânzările și decontul, și își poate ține la zi fișa.
       </p>
 
       {breeders.length > 0 && (
-        <div className="mb-8 overflow-x-auto rounded-2xl border border-ink/10 bg-white">
+        <div className="mb-8 overflow-x-auto rounded-2xl border border-line-blue bg-white">
           <table className="w-full min-w-[32rem] text-sm" data-testid="admin-breeders-table">
             <tbody>
               {breeders.map((b) => (
-                <tr key={b.id} className="border-b border-ink/5 last:border-0">
+                <tr key={b.id} className="border-b border-line-blue/60 odd:bg-sky-soft/40 last:border-0">
                   <td className="px-4 py-2.5 font-semibold">{b.name}</td>
-                  <td className="px-4 py-2.5 text-ink/60">
+                  <td className="px-4 py-2.5 text-ink-soft">
                     {[b.city, b.country].filter(Boolean).join(", ")}
                   </td>
-                  <td className="px-4 py-2.5 text-ink/60">
+                  <td className="px-4 py-2.5 text-ink-soft">
                     {b._count.sales === 1 ? "1 licitație" : `${b._count.sales} licitații`}
                   </td>
                   <td className="px-4 py-2.5">

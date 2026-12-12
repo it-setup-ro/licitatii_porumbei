@@ -24,12 +24,12 @@ type Destinatar = {
   lastError: string | null;
 };
 
-const caseta = "rounded-2xl border border-ink/10 bg-white p-5";
+const caseta = "rounded-2xl border border-line-blue bg-white p-5";
 const buton =
-  "rounded-xl border border-ink/20 px-4 py-2 text-sm font-semibold hover:border-wing-blue disabled:opacity-50";
+  "rounded-xl border border-line-blue px-4 py-2 text-sm font-semibold hover:border-wing-blue disabled:opacity-50";
 const butonMic =
-  "rounded-lg border border-ink/20 px-2.5 py-1.5 text-xs font-semibold hover:border-wing-blue disabled:opacity-50";
-const camp = "w-full rounded-xl border border-ink/20 px-3 py-2 text-sm";
+  "rounded-lg border border-line-blue px-2.5 py-1.5 text-xs font-semibold hover:border-wing-blue disabled:opacity-50";
+const camp = "w-full rounded-xl border border-line-blue px-3 py-2 text-sm";
 
 export default function AlertsPanel({
   botName,
@@ -196,7 +196,7 @@ export default function AlertsPanel({
           </div>
         )}
 
-        <div className="mt-4 border-t border-ink/10 pt-4">
+        <div className="mt-4 border-t border-line-blue pt-4">
           <p className="text-sm font-semibold">Adaugă pe cineva pe Telegram</p>
           <ol className="mt-2 list-decimal space-y-1 ps-5 text-sm text-ink/70">
             <li>Scrii mai jos cine e (ex. „Ionuț” sau „Grup No.1 &amp; Best”) și apeși „Fă un link”.</li>
@@ -205,7 +205,7 @@ export default function AlertsPanel({
           </ol>
           <div className="mt-3 flex flex-wrap items-end gap-3">
             <label className="min-w-[14rem] flex-1">
-              <span className="text-xs font-bold uppercase tracking-wide text-ink/50">Cine e</span>
+              <span className="text-xs font-bold uppercase tracking-wide text-ink-soft">Cine e</span>
               <input
                 className={camp}
                 value={telegramNou}
@@ -236,7 +236,7 @@ export default function AlertsPanel({
                   Telegram și scrie codul.
                 </p>
               )}
-              <p className="mt-1 text-ink/60">Codul: {invitatie.code}</p>
+              <p className="mt-1 text-ink-soft">Codul: {invitatie.code}</p>
             </div>
           )}
         </div>
@@ -251,7 +251,7 @@ export default function AlertsPanel({
         </p>
         <div className="mt-3 flex flex-wrap items-end gap-3">
           <label className="min-w-[10rem] flex-1">
-            <span className="text-xs font-bold uppercase tracking-wide text-ink/50">Cine e</span>
+            <span className="text-xs font-bold uppercase tracking-wide text-ink-soft">Cine e</span>
             <input
               className={camp}
               value={emailNou.label}
@@ -261,7 +261,7 @@ export default function AlertsPanel({
             />
           </label>
           <label className="min-w-[14rem] flex-1">
-            <span className="text-xs font-bold uppercase tracking-wide text-ink/50">Adresa</span>
+            <span className="text-xs font-bold uppercase tracking-wide text-ink-soft">Adresa</span>
             <input
               className={camp}
               value={emailNou.email}
@@ -286,22 +286,22 @@ export default function AlertsPanel({
       <section className={caseta}>
         <h2 className="font-display text-xl font-bold">Cine primește anunțurile</h2>
         {recipients.length === 0 ? (
-          <p className="mt-3 text-ink/60" data-testid="alerts-empty">
+          <p className="mt-3 text-ink-soft" data-testid="alerts-empty">
             Deocamdată nimeni. Anunțurile nu pleacă nicăieri.
           </p>
         ) : (
           <div className="mt-4 space-y-4">
             {recipients.map((d) => (
-              <div key={d.id} className="rounded-xl border border-ink/10 p-4" data-testid="alerts-row">
+              <div key={d.id} className="rounded-xl border border-line-blue p-4" data-testid="alerts-row">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="min-w-0">
                     <p className="font-semibold">
                       {d.label}{" "}
-                      <span className="text-xs font-normal uppercase tracking-wide text-ink/50">
+                      <span className="text-xs font-normal uppercase tracking-wide text-ink-soft">
                         {d.kind === "EMAIL" ? "e-mail" : "Telegram"}
                       </span>
                     </p>
-                    <p className="text-sm text-ink/60">
+                    <p className="text-sm text-ink-soft">
                       {d.kind === "EMAIL"
                         ? d.email
                         : d.linked
@@ -370,7 +370,7 @@ export default function AlertsPanel({
           </div>
         )}
         {!siteUrl && (
-          <p className="mt-4 text-sm text-ink/60">
+          <p className="mt-4 text-sm text-ink-soft">
             Sfat: pune pe server <code className="rounded bg-ink/5 px-1">SITE_URL=http://adresa-site</code>{" "}
             ca anunțurile să conțină linkuri apăsabile, nu doar calea din site.
           </p>

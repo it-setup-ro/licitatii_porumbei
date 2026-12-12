@@ -4,6 +4,8 @@ import { formatMoney } from "@/lib/money";
 import ShopOrderActions from "@/components/admin/ShopOrderActions";
 import { platformFormat } from "@/lib/platform-time";
 
+import AdminHeader from "@/components/admin/AdminHeader";
+
 export const dynamic = "force-dynamic";
 
 /**
@@ -80,15 +82,15 @@ export default async function AdminShopOrdersPage({
 
   return (
     <div>
-      <h1 className="font-display text-3xl font-bold">Comenzi magazin</h1>
-      <p className="mt-1 max-w-3xl text-sm text-ink/60">
+      <AdminHeader title="Comenzi magazin" />
+      <p className="mt-1 max-w-3xl text-sm text-ink-soft">
         Comenzile de produse, cu adresa de livrare. Plata se face în afara site-ului, ca la
         porumbei: marchezi aici când ai încasat și când ai expediat. La anulare, produsele se întorc
         în stoc.
       </p>
 
       <div className="mt-6 flex flex-wrap items-center gap-3">
-        <div className="flex flex-wrap gap-1 rounded-full border border-ink/15 p-1">
+        <div className="flex flex-wrap gap-1 rounded-full border border-line-blue p-1">
           {TABS.map((t) => (
             <a
               key={t.key}
@@ -110,11 +112,11 @@ export default async function AdminShopOrdersPage({
             defaultValue={q}
             placeholder="nume, telefon, adresă, e-mail"
             data-testid="shop-search"
-            className="rounded-xl border border-ink/20 bg-ivory-soft px-3 py-2 text-sm outline-none focus:border-wing-blue"
+            className="rounded-xl border border-line-blue bg-ivory-soft px-3 py-2 text-sm outline-none focus:border-wing-blue"
           />
           <button
             type="submit"
-            className="rounded-xl border border-ink/20 px-4 py-2 text-sm font-semibold hover:border-wing-blue"
+            className="rounded-xl border border-line-blue px-4 py-2 text-sm font-semibold hover:border-wing-blue"
           >
             Caută
           </button>
@@ -122,7 +124,7 @@ export default async function AdminShopOrdersPage({
       </div>
 
       {orders.length === 0 ? (
-        <p className="mt-6 text-ink/50" data-testid="no-shop-orders">
+        <p className="mt-6 text-ink-soft" data-testid="no-shop-orders">
           Nicio comandă aici.
         </p>
       ) : (
@@ -131,13 +133,13 @@ export default async function AdminShopOrdersPage({
             <div
               key={o.id}
               data-testid="shop-order-row"
-              className="rounded-2xl border border-ink/10 bg-white p-5"
+              className="rounded-2xl border border-line-blue bg-white p-5"
             >
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div className="min-w-0 text-sm">
                   <p className="font-display text-lg font-bold">
                     {o.shippingName}
-                    <span className="ms-2 text-xs font-bold uppercase tracking-wide text-ink/50">
+                    <span className="ms-2 text-xs font-bold uppercase tracking-wide text-ink-soft">
                       {STATUS_LABEL[o.status] ?? o.status}
                     </span>
                   </p>
@@ -145,8 +147,8 @@ export default async function AdminShopOrdersPage({
                     ☎ {o.shippingPhone} · ✉ {o.buyer.email}
                   </p>
                   <p className="mt-1 text-ink/70">⌂ {o.shippingAddress}</p>
-                  {o.note && <p className="mt-1 text-ink/60">Mențiune: {o.note}</p>}
-                  <p className="mt-1 text-xs text-ink/50">
+                  {o.note && <p className="mt-1 text-ink-soft">Mențiune: {o.note}</p>}
+                  <p className="mt-1 text-xs text-ink-soft">
                     {dateFmt.format(o.createdAt)}
                     {o.paidAt ? ` · plătită ${dateFmt.format(o.paidAt)}` : ""}
                   </p>
@@ -156,14 +158,14 @@ export default async function AdminShopOrdersPage({
                     {formatMoney(o.totalCents, o.currency, "ro")}
                   </p>
                   {o.shippingCents > 0 && (
-                    <p className="text-xs text-ink/50">
+                    <p className="text-xs text-ink-soft">
                       din care transport {formatMoney(o.shippingCents, o.currency, "ro")}
                     </p>
                   )}
                 </div>
               </div>
 
-              <ul className="mt-3 border-t border-ink/10 pt-3 text-sm text-ink/70">
+              <ul className="mt-3 border-t border-line-blue pt-3 text-sm text-ink/70">
                 {o.items.map((it) => (
                   <li key={it.id} data-testid="shop-order-item">
                     {it.quantity} × {it.nameSnapshot} — {formatMoney(it.priceCents * it.quantity, o.currency, "ro")}
@@ -181,14 +183,14 @@ export default async function AdminShopOrdersPage({
 
       {pagini > 1 && (
         <div className="mt-4 flex items-center justify-between text-sm" data-testid="shop-pages">
-          <span className="text-ink/60">
+          <span className="text-ink-soft">
             Pagina {page} din {pagini} · {total} comenzi
           </span>
           <span className="flex gap-2">
             {page > 1 && (
               <a
                 href={`?status=${status}${q ? `&q=${encodeURIComponent(q)}` : ""}&page=${page - 1}`}
-                className="rounded-xl border border-ink/20 px-4 py-2 font-semibold hover:border-wing-blue"
+                className="rounded-xl border border-line-blue px-4 py-2 font-semibold hover:border-wing-blue"
               >
                 ← mai noi
               </a>
@@ -197,7 +199,7 @@ export default async function AdminShopOrdersPage({
               <a
                 href={`?status=${status}${q ? `&q=${encodeURIComponent(q)}` : ""}&page=${page + 1}`}
                 data-testid="shop-next"
-                className="rounded-xl border border-ink/20 px-4 py-2 font-semibold hover:border-wing-blue"
+                className="rounded-xl border border-line-blue px-4 py-2 font-semibold hover:border-wing-blue"
               >
                 mai vechi →
               </a>

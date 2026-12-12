@@ -108,7 +108,7 @@ export default function BreederAccountForm({
         placeholder="email@exemplu.ro"
         data-testid="breeder-account-input"
         className={`w-56 rounded-lg border bg-ivory-soft px-3 py-1.5 outline-none focus:border-wing-blue ${
-          eroare ? "border-wing-red" : "border-ink/20"
+          eroare ? "border-wing-red" : "border-line-blue"
         }`}
       />
       <div className="mt-1 flex gap-2 text-xs">
@@ -116,7 +116,7 @@ export default function BreederAccountForm({
           type="button"
           onClick={trimite}
           disabled={busy || adresa.trim().length < 5}
-          className="rounded-lg bg-ink px-3 py-1.5 font-bold text-ivory hover:bg-wing-orange disabled:opacity-50"
+          className="rounded-lg bg-wing-orange px-3 py-1.5 font-bold text-white shadow-sm hover:bg-gold-deep disabled:opacity-50"
           data-testid="breeder-account-send"
         >
           {busy ? "…" : "Trimite linkul"}
@@ -127,7 +127,7 @@ export default function BreederAccountForm({
             setOpen(false);
             setEroare(null);
           }}
-          className="px-2 py-1.5 font-semibold text-ink/60 hover:underline"
+          className="px-2 py-1.5 font-semibold text-ink-soft hover:underline"
         >
           Renunț
         </button>

@@ -1,6 +1,8 @@
 import { setRequestLocale } from "next-intl/server";
 import { prisma } from "@/lib/db";
 import RecordEditor, { type FieldDef } from "@/components/admin/RecordEditor";
+
+import AdminHeader from "@/components/admin/AdminHeader";
 
 export const dynamic = "force-dynamic";
 
@@ -64,29 +66,28 @@ export default async function AdminLinksPage({
 
   return (
     <div>
-      <div className="mb-2 flex items-center justify-between">
-        <h1 className="font-display text-3xl font-bold">Linkuri „Concursuri”</h1>
+      <AdminHeader title="Linkuri „Concursuri”">
         <a
           href="?new=1#editor"
           data-testid="link-new"
-          className="rounded-xl bg-ink px-5 py-2 text-sm font-bold text-ivory hover:bg-wing-orange"
+          className="rounded-xl bg-wing-orange px-5 py-2 text-sm font-bold text-white shadow-sm hover:bg-gold-deep"
         >
           + Link nou
         </a>
-      </div>
-      <p className="mb-6 text-sm text-ink/60">
+      </AdminHeader>
+      <p className="mb-6 text-sm text-ink-soft">
         Intrările din submeniul „Concursuri Campionat”. Se deschid în filă nouă. Când apar
         clasamentele pe anul următor, schimbi doar adresa aici.
       </p>
 
-      <div className="mb-8 overflow-x-auto rounded-2xl border border-ink/10 bg-white">
+      <div className="mb-8 overflow-x-auto rounded-2xl border border-line-blue bg-white">
         <table className="w-full min-w-[36rem] text-sm" data-testid="admin-links-table">
           <tbody>
             {links.map((l) => (
-              <tr key={l.id} className="border-b border-ink/5 last:border-0">
+              <tr key={l.id} className="border-b border-line-blue/60 odd:bg-sky-soft/40 last:border-0">
                 <td className="w-10 px-4 py-2.5 text-ink/40">{l.sortIdx}</td>
                 <td className="px-4 py-2.5 font-semibold">{l.labelRo}</td>
-                <td className="max-w-xs truncate px-4 py-2.5 text-ink/60">
+                <td className="max-w-xs truncate px-4 py-2.5 text-ink-soft">
                   {l.url ?? <span className="italic">fără adresă („în curând”)</span>}
                 </td>
                 <td className="px-4 py-2.5">

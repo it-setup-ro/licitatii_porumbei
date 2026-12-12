@@ -35,8 +35,8 @@ export default function RequestHandledButton({
       data-testid={handled ? "request-unhandle" : "request-handle"}
       className={`rounded-xl px-4 py-2 text-sm font-bold disabled:opacity-50 ${
         handled
-          ? "border border-ink/20 hover:border-wing-blue"
-          : "bg-ink text-ivory hover:bg-wing-orange"
+          ? "border border-line-blue hover:border-wing-blue"
+          : "bg-wing-orange text-white shadow-sm hover:bg-gold-deep"
       }`}
     >
       {busy ? "…" : handled ? "Redeschide" : "Rezolvată"}

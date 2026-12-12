@@ -54,11 +54,11 @@ export default function OrderAdminActions({
   };
 
   const input =
-    "rounded-xl border border-ink/20 bg-ivory-soft px-3 py-2 text-sm outline-none focus:border-wing-blue";
+    "rounded-xl border border-line-blue bg-ivory-soft px-3 py-2 text-sm outline-none focus:border-wing-blue";
   const primary =
-    "rounded-xl bg-ink px-4 py-2 text-sm font-bold text-ivory hover:bg-wing-orange disabled:opacity-50";
+    "rounded-xl bg-wing-orange px-4 py-2 text-sm font-bold text-white shadow-sm hover:bg-gold-deep disabled:opacity-50";
   const secondary =
-    "rounded-xl border border-ink/20 px-3 py-2 text-sm font-semibold hover:border-wing-blue disabled:opacity-50";
+    "rounded-xl border border-line-blue px-3 py-2 text-sm font-semibold hover:border-wing-blue disabled:opacity-50";
 
   if (settled) {
     return (
@@ -69,7 +69,7 @@ export default function OrderAdminActions({
   }
 
   return (
-    <div className="mt-3 border-t border-ink/10 pt-3">
+    <div className="mt-3 border-t border-line-blue pt-3">
       <div className="flex flex-wrap items-end gap-2">
         {status === "PENDING_PAYMENT" && (
           <>

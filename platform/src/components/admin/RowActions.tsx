@@ -26,7 +26,7 @@ export default function RowActions({
   const [eroare, setEroare] = useState<string | null>(null);
 
   const buton =
-    "rounded-lg border border-ink/20 px-3 py-1.5 text-xs font-semibold hover:border-wing-blue disabled:opacity-50";
+    "rounded-lg border border-line-blue px-3 py-1.5 text-xs font-semibold hover:border-wing-blue disabled:opacity-50";
 
   const comuta = async () => {
     if (!toggle) return;

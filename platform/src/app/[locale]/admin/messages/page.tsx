@@ -4,6 +4,8 @@ import Pager from "@/components/admin/Pager";
 import RowActions from "@/components/admin/RowActions";
 import { platformFormat } from "@/lib/platform-time";
 
+import AdminHeader from "@/components/admin/AdminHeader";
+
 export const dynamic = "force-dynamic";
 
 export default async function AdminMessagesPage({
@@ -30,10 +32,10 @@ export default async function AdminMessagesPage({
 
   return (
     <div>
-      <h1 className="font-display mb-6 text-3xl font-bold">Mesaje din formularul de contact</h1>
+      <AdminHeader title="Mesaje din formularul de contact" />
 
       {messages.length === 0 ? (
-        <p className="text-ink/50" data-testid="no-messages">
+        <p className="text-ink-soft" data-testid="no-messages">
           Niciun mesaj primit.
         </p>
       ) : (
@@ -41,7 +43,7 @@ export default async function AdminMessagesPage({
           {messages.map((m) => (
             <div
               key={m.id}
-              className="rounded-2xl border border-ink/10 bg-white p-5"
+              className="rounded-2xl border border-line-blue bg-white p-5"
               data-testid="message-row"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
@@ -60,14 +62,14 @@ export default async function AdminMessagesPage({
                     confirm: `Ștergi mesajul de la ${m.email}? Nu se poate da înapoi.`,
                   }}
                 />
-                <span className="text-xs text-ink/50">
+                <span className="text-xs text-ink-soft">
                   {platformFormat(currentLocale === "ro" ? "ro-RO" : "en-GB", {
                     dateStyle: "medium",
                     timeStyle: "short",
                   }).format(m.createdAt)}
                 </span>
               </div>
-              <p className="mt-1 text-sm text-ink/60">
+              <p className="mt-1 text-sm text-ink-soft">
                 {m.name} ·{" "}
                 <a href={`mailto:${m.email}`} className="text-wing-blue hover:underline">
                   {m.email}

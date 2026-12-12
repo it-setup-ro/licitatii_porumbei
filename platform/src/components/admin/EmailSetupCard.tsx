@@ -182,15 +182,15 @@ export default function EmailSetupCard({
     }
   };
 
-  const camp = "w-full rounded-xl border border-ink/20 px-3 py-2 text-sm";
+  const camp = "w-full rounded-xl border border-line-blue px-3 py-2 text-sm";
   const buton =
-    "rounded-xl border border-ink/20 px-4 py-2 text-sm font-semibold hover:border-wing-blue disabled:opacity-50";
+    "rounded-xl border border-line-blue px-4 py-2 text-sm font-semibold hover:border-wing-blue disabled:opacity-50";
   const butonPlin =
-    "rounded-xl bg-ink px-5 py-2.5 text-sm font-bold text-ivory hover:bg-wing-orange disabled:opacity-50";
+    "rounded-xl bg-wing-orange px-5 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-gold-deep disabled:opacity-50";
 
   return (
     <section
-      className={`rounded-2xl border p-5 ${configurat ? "border-ink/10 bg-white" : "border-wing-red/40 bg-wing-red/5"}`}
+      className={`rounded-2xl border p-5 ${configurat ? "border-line-blue bg-white" : "border-wing-red/40 bg-wing-red/5"}`}
       data-testid="email-setup"
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
@@ -214,21 +214,21 @@ export default function EmailSetupCard({
         </div>
         <dl className="flex gap-4 text-sm">
           <div>
-            <dt className="text-xs uppercase tracking-wide text-ink/50">Trimise</dt>
+            <dt className="text-xs uppercase tracking-wide text-ink-soft">Trimise</dt>
             <dd className="font-display text-xl font-bold">{trimise}</dd>
           </div>
           <div>
-            <dt className="text-xs uppercase tracking-wide text-ink/50">Eșuate</dt>
+            <dt className="text-xs uppercase tracking-wide text-ink-soft">Eșuate</dt>
             <dd className={`font-display text-xl font-bold ${esuate > 0 ? "text-wing-red" : ""}`}>{esuate}</dd>
           </div>
           <div>
-            <dt className="text-xs uppercase tracking-wide text-ink/50">Neplecate</dt>
+            <dt className="text-xs uppercase tracking-wide text-ink-soft">Neplecate</dt>
             <dd className="font-display text-xl font-bold">{neplecate}</dd>
           </div>
         </dl>
       </div>
 
-      {limita && <p className="mt-3 text-sm text-ink/60">{limita}</p>}
+      {limita && <p className="mt-3 text-sm text-ink-soft">{limita}</p>}
 
       {/* ── proba ── */}
       {configurat && (
@@ -266,7 +266,7 @@ export default function EmailSetupCard({
 
       {/* ── formularul ── */}
       {deschis && sursa !== "server" && (
-        <div className="mt-5 border-t border-ink/10 pt-5" data-testid="email-config-form">
+        <div className="mt-5 border-t border-line-blue pt-5" data-testid="email-config-form">
           <div className="flex flex-wrap gap-2">
             {Object.entries(PRESETURI).map(([k, v]) => (
               <button
@@ -274,7 +274,7 @@ export default function EmailSetupCard({
                 type="button"
                 onClick={() => alegeFurnizor(k)}
                 className={`rounded-full border px-4 py-1.5 text-sm font-semibold ${
-                  form.provider === k ? "border-wing-blue bg-wing-blue/10 text-wing-blue" : "border-ink/20"
+                  form.provider === k ? "border-wing-blue bg-wing-blue/10 text-wing-blue" : "border-line-blue"
                 }`}
                 data-testid={`smtp-preset-${k}`}
               >
@@ -282,7 +282,7 @@ export default function EmailSetupCard({
               </button>
             ))}
           </div>
-          <p className="mt-2 text-sm text-ink/60">{PRESETURI[form.provider]?.ajutor}</p>
+          <p className="mt-2 text-sm text-ink-soft">{PRESETURI[form.provider]?.ajutor}</p>
 
           <div className="mt-4 grid gap-3 sm:grid-cols-2">
             <CampSmtp form={form} erori={erori} set={set} cheie="user" eticheta="Utilizator" placeholder="adresa@gmail.com" />
@@ -317,7 +317,7 @@ export default function EmailSetupCard({
                 Șterge datele
               </button>
             )}
-            <span className="text-xs text-ink/50">
+            <span className="text-xs text-ink-soft">
               Parola se păstrează criptată și nu se mai arată niciodată în pagină.
             </span>
           </div>
@@ -325,7 +325,7 @@ export default function EmailSetupCard({
       )}
 
       {sursa === "server" && (
-        <p className="mt-4 text-sm text-ink/60">
+        <p className="mt-4 text-sm text-ink-soft">
           Datele sunt scrise în fișierul de configurare de pe server, deci nu se pot schimba de aici.
           Ca să le muți în administrare, scoate liniile <code className="rounded bg-ink/5 px-1">SMTP_URL</code> și{" "}
           <code className="rounded bg-ink/5 px-1">SMTP_FROM</code> din fișierul <code className="rounded bg-ink/5 px-1">.env</code>.
@@ -358,10 +358,10 @@ function CampSmtp({
 }) {
   return (
     <label className="block">
-      <span className="text-xs font-bold uppercase tracking-wide text-ink/50">{eticheta}</span>
+      <span className="text-xs font-bold uppercase tracking-wide text-ink-soft">{eticheta}</span>
       <input
         className={`w-full rounded-xl border px-3 py-2 text-sm ${
-          erori[cheie] ? "border-wing-red" : "border-ink/20"
+          erori[cheie] ? "border-wing-red" : "border-line-blue"
         }`}
         type={tip}
         value={form[cheie] ?? ""}
@@ -370,7 +370,7 @@ function CampSmtp({
         data-testid={`smtp-${cheie}`}
       />
       {erori[cheie] && <span className="mt-1 block text-sm text-wing-red">{erori[cheie]}</span>}
-      {ajutor && !erori[cheie] && <span className="mt-1 block text-xs text-ink/50">{ajutor}</span>}
+      {ajutor && !erori[cheie] && <span className="mt-1 block text-xs text-ink-soft">{ajutor}</span>}
     </label>
   );
 }

@@ -4,6 +4,8 @@ import { requireAdmin } from "@/lib/auth";
 import RecordEditor from "@/components/admin/RecordEditor";
 import { FAQ_CATEGORIES, FAQ_CATEGORY_LABELS_RO, type FaqCategory } from "@/lib/faq";
 
+import AdminHeader from "@/components/admin/AdminHeader";
+
 export const dynamic = "force-dynamic";
 
 /**
@@ -29,20 +31,17 @@ export default async function AdminFaqPage({
 
   return (
     <div>
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-        <h1 className="font-display text-3xl font-bold">
-          {editing ? "Editează întrebarea" : "Întrebare nouă la Ajutor"}
-        </h1>
+      <AdminHeader title={editing ? "Editează întrebarea" : "Întrebare nouă la Ajutor"}>
         {editing && (
           <a
             href="?new=1#editor"
             data-testid="faq-new"
-            className="rounded-xl bg-ink px-5 py-2.5 text-sm font-bold text-ivory hover:bg-wing-orange"
+            className="rounded-xl bg-wing-orange px-5 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-gold-deep"
           >
             + Întrebare nouă
           </a>
         )}
-      </div>
+      </AdminHeader>
 
       <RecordEditor
         key={editing?.id ?? "new"}
@@ -77,17 +76,17 @@ export default async function AdminFaqPage({
 
       <h2 className="font-display mb-3 mt-10 text-xl font-bold">Întrebările de acum</h2>
       {items.length === 0 ? (
-        <p className="text-ink/60" data-testid="faq-empty">
+        <p className="text-ink-soft" data-testid="faq-empty">
           Nicio întrebare încă. Pagina de Ajutor arată doar legăturile generale.
         </p>
       ) : (
         <div className="space-y-6">
           {FAQ_CATEGORIES.filter((c) => items.some((i) => i.category === c)).map((c) => (
             <div key={c}>
-              <h3 className="text-xs font-bold uppercase tracking-wide text-ink/50">
+              <h3 className="text-xs font-bold uppercase tracking-wide text-ink-soft">
                 {FAQ_CATEGORY_LABELS_RO[c as FaqCategory]}
               </h3>
-              <ul className="mt-2 divide-y divide-ink/5 rounded-2xl border border-ink/10 bg-white">
+              <ul className="mt-2 divide-y divide-ink/5 rounded-2xl border border-line-blue bg-white">
                 {items
                   .filter((i) => i.category === c)
                   .map((i) => (

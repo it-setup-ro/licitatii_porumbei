@@ -3,6 +3,8 @@ import { prisma } from "@/lib/db";
 import { getSettings } from "@/lib/settings";
 import SettlementSection from "@/components/admin/SettlementSection";
 
+import AdminHeader from "@/components/admin/AdminHeader";
+
 export const dynamic = "force-dynamic";
 
 /**
@@ -33,15 +35,15 @@ export default async function AdminSettlementsPage({
 
   return (
     <div>
-      <h1 className="font-display text-3xl font-bold">Deconturi</h1>
-      <p className="mt-1 max-w-3xl text-sm text-ink/60">
+      <AdminHeader title="Deconturi" />
+      <p className="mt-1 max-w-3xl text-sm text-ink-soft">
         În decont intră doar porumbeii plătiți; cei încă neplătiți apar separat. „Marchează decontat”
         închide suma de plătit crescătorului, iar porumbeii plătiți mai târziu intră în decontul
         următor.
       </p>
 
       {sales.length === 0 && offeredBy.length === 0 && (
-        <p className="mt-10 text-ink/50" data-testid="settlements-empty">
+        <p className="mt-10 text-ink-soft" data-testid="settlements-empty">
           Încă nu există vânzări.
         </p>
       )}

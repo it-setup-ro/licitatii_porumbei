@@ -3,6 +3,8 @@ import { prisma } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth";
 import AdminRoleControls, { RevokeAdminButton } from "@/components/admin/AdminRoleControls";
 
+import AdminHeader from "@/components/admin/AdminHeader";
+
 export const dynamic = "force-dynamic";
 
 /**
@@ -27,8 +29,8 @@ export default async function AdminAdminsPage({
 
   return (
     <div>
-      <h1 className="font-display mb-2 text-3xl font-bold">Administratori</h1>
-      <p className="mb-6 text-sm text-ink/60">
+      <AdminHeader title="Administratori" />
+      <p className="mb-6 text-sm text-ink-soft">
         Toți administratorii au aceleași drepturi. Fiecare acțiune rămâne în <em>Jurnal</em>, cu
         numele celui care a făcut-o.
       </p>
@@ -38,7 +40,7 @@ export default async function AdminAdminsPage({
           <div
             key={a.id}
             data-testid="admin-row"
-            className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-ink/10 bg-white p-5"
+            className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-line-blue bg-white p-5"
           >
             <div className="text-sm">
               <p className="font-display text-base font-bold">
@@ -49,7 +51,7 @@ export default async function AdminAdminsPage({
                   </span>
                 )}
               </p>
-              <p className="text-ink/60">{a.email}</p>
+              <p className="text-ink-soft">{a.email}</p>
             </div>
             {a.id !== me?.id && admins.length > 1 && (
               <RevokeAdminButton userId={a.id} name={a.name} />

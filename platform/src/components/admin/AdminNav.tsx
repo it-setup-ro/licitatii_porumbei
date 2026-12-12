@@ -134,7 +134,7 @@ export default function AdminNav({ counts }: { counts: AdminCounts }) {
               href="/admin"
               aria-label="Înapoi la panou"
               data-testid="admin-back"
-              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-ink/60 hover:bg-sky-soft hover:text-ink"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-ink-soft hover:bg-sky-soft hover:text-ink"
             >
               <IconBack />
             </Link>
@@ -162,7 +162,7 @@ export default function AdminNav({ counts }: { counts: AdminCounts }) {
             role="menu"
             data-testid="admin-sections-panel"
             onClick={() => setOpen(false)}
-            className="absolute inset-x-0 z-50 mt-2 overflow-hidden rounded-2xl border border-ink/10 bg-white p-2 shadow-xl"
+            className="absolute inset-x-0 z-50 mt-2 overflow-hidden rounded-2xl border border-line-blue bg-white p-2 shadow-xl"
           >
             <Row item={HOME} counts={counts} active={pathname === HOME.href} />
             {groups().map((g) => (

@@ -2,6 +2,8 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { prisma } from "@/lib/db";
 import { Link } from "@/i18n/navigation";
 
+import AdminHeader from "@/components/admin/AdminHeader";
+
 export const dynamic = "force-dynamic";
 
 /**
@@ -46,7 +48,7 @@ export default async function AdminDashboard({
 
   return (
     <div>
-      <h1 className="font-display mb-6 text-2xl font-bold sm:text-3xl">{t("title")}</h1>
+      <AdminHeader title={t("title")} />
 
       <h2 className="mb-3 text-xs font-bold uppercase tracking-wide text-ink/40">De făcut</h2>
       {todo.length === 0 ? (
@@ -82,10 +84,10 @@ export default async function AdminDashboard({
           <div
             key={s.testid}
             data-testid={s.testid}
-            className="rounded-2xl border border-ink/10 bg-white p-4 sm:p-5"
+            className="rounded-2xl border border-line-blue bg-white p-4 sm:p-5"
           >
             <p className="font-display text-2xl font-bold sm:text-3xl">{s.value}</p>
-            <p className="mt-1 text-xs leading-snug text-ink/60 sm:text-sm">{s.label}</p>
+            <p className="mt-1 text-xs leading-snug text-ink-soft sm:text-sm">{s.label}</p>
           </div>
         ))}
       </div>

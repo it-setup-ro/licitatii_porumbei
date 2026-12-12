@@ -5,6 +5,8 @@ import { formatMoney } from "@/lib/money";
 import { lotLabel } from "@/lib/lots";
 import { platformFormat } from "@/lib/platform-time";
 
+import AdminHeader from "@/components/admin/AdminHeader";
+
 export const dynamic = "force-dynamic";
 
 /**
@@ -126,19 +128,19 @@ export default async function AdminTransactionsPage({
   };
 
   const input =
-    "mt-1 w-full rounded-xl border border-ink/20 bg-ivory-soft px-3 py-2 text-sm outline-none focus:border-wing-blue";
+    "mt-1 w-full rounded-xl border border-line-blue bg-ivory-soft px-3 py-2 text-sm outline-none focus:border-wing-blue";
 
   return (
     <div>
-      <h1 className="font-display text-3xl font-bold">Istoric tranzacții</h1>
-      <p className="mt-1 max-w-3xl text-sm text-ink/60">
+      <AdminHeader title="Istoric tranzacții" />
+      <p className="mt-1 max-w-3xl text-sm text-ink-soft">
         Toate vânzările, inclusiv cele anulate. Filtrează pe perioadă, licitație sau stare, iar
         totalurile de mai jos se calculează pe ce ai filtrat. Pentru contabilitate, apasă „Descarcă
         Excel”.
       </p>
 
       {/* ── Filtre ── */}
-      <form method="get" className="mt-6 grid gap-3 rounded-2xl border border-ink/10 bg-white p-4 sm:grid-cols-2 lg:grid-cols-5">
+      <form method="get" className="mt-6 grid gap-3 rounded-2xl border border-line-blue bg-white p-4 sm:grid-cols-2 lg:grid-cols-5">
         <label className="text-sm font-medium">
           De la
           <input type="date" name="from" defaultValue={from} data-testid="tx-from" className={input} />
@@ -182,20 +184,20 @@ export default async function AdminTransactionsPage({
           <button
             type="submit"
             data-testid="tx-filter"
-            className="rounded-xl bg-ink px-5 py-2.5 text-sm font-bold text-ivory hover:bg-wing-orange"
+            className="rounded-xl bg-wing-orange px-5 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-gold-deep"
           >
             Filtrează
           </button>
           <a
             href={`/${locale}/admin/transactions`}
-            className="rounded-xl border border-ink/20 px-5 py-2.5 text-sm font-semibold hover:border-ink/40"
+            className="rounded-xl border border-line-blue px-5 py-2.5 text-sm font-semibold hover:border-ink/40"
           >
             Șterge filtrele
           </a>
           <a
             href={`/api/admin/transactions/export?${qs({})}`}
             data-testid="tx-export"
-            className="ms-auto rounded-xl border border-ink/20 px-5 py-2.5 text-sm font-semibold hover:border-wing-blue"
+            className="ms-auto rounded-xl border border-line-blue px-5 py-2.5 text-sm font-semibold hover:border-wing-blue"
           >
             Descarcă Excel
           </a>
@@ -210,8 +212,8 @@ export default async function AdminTransactionsPage({
           ["Comision platformă", formatMoney(comision, moneda, "ro")],
           ["Rămas crescătorilor", formatMoney(suma - comision, moneda, "ro")],
         ].map(([eticheta, valoare]) => (
-          <div key={eticheta} className="rounded-2xl border border-ink/10 bg-white p-4">
-            <dt className="text-xs font-bold uppercase tracking-wide text-ink/50">{eticheta}</dt>
+          <div key={eticheta} className="rounded-2xl border border-line-blue bg-white p-4">
+            <dt className="text-xs font-bold uppercase tracking-wide text-ink-soft">{eticheta}</dt>
             <dd className="font-display mt-1 text-2xl font-bold">{valoare}</dd>
           </div>
         ))}
@@ -219,13 +221,13 @@ export default async function AdminTransactionsPage({
 
       {/* ── Lista ── */}
       {orders.length === 0 ? (
-        <p className="mt-6 text-ink/50" data-testid="tx-empty">
+        <p className="mt-6 text-ink-soft" data-testid="tx-empty">
           Nicio tranzacție pentru filtrele alese.
         </p>
       ) : (
-        <div className="mt-6 overflow-x-auto rounded-2xl border border-ink/10 bg-white">
+        <div className="mt-6 overflow-x-auto rounded-2xl border border-line-blue bg-white">
           <table className="w-full min-w-[60rem] text-sm" data-testid="tx-table">
-            <thead className="border-b border-ink/10 text-start text-xs uppercase tracking-wide text-ink/50">
+            <thead className="border-b border-line-blue text-start text-xs uppercase tracking-wide text-ink-soft">
               <tr>
                 <th className="px-4 py-3 text-start">Data</th>
                 <th className="px-4 py-3 text-start">Porumbel</th>
@@ -243,7 +245,7 @@ export default async function AdminTransactionsPage({
                 const eticheta =
                   lot && o.auction.lotPosition ? lotLabel(lot.number, o.auction.lotPosition) : null;
                 return (
-                  <tr key={o.id} className="border-b border-ink/5 last:border-0" data-testid="tx-row">
+                  <tr key={o.id} className="border-b border-line-blue/60 odd:bg-sky-soft/40 last:border-0" data-testid="tx-row">
                     <td className="whitespace-nowrap px-4 py-3 text-ink/70">
                       {dateFmt.format(o.createdAt)}
                     </td>
@@ -255,14 +257,14 @@ export default async function AdminTransactionsPage({
                         {eticheta ? `${eticheta} ` : ""}
                         {o.auction.pigeon.name}
                       </a>
-                      <div className="text-xs text-ink/50">{o.auction.pigeon.ringNumber}</div>
+                      <div className="text-xs text-ink-soft">{o.auction.pigeon.ringNumber}</div>
                     </td>
                     <td className="px-4 py-3 text-ink/70">
                       {lot ? `${lot.sale.breeder.name} — ${lot.sale.titleRo}` : (o.auction.pigeon.offeredBy ?? "—")}
                     </td>
                     <td className="px-4 py-3">
                       {o.buyer.nickname ?? o.buyer.name}
-                      <div className="text-xs text-ink/50">{o.buyer.email}</div>
+                      <div className="text-xs text-ink-soft">{o.buyer.email}</div>
                     </td>
                     <td className="whitespace-nowrap px-4 py-3 text-end font-semibold">
                       {formatMoney(o.amountCents, o.currency, "ro")}
@@ -271,14 +273,14 @@ export default async function AdminTransactionsPage({
                       {formatMoney(o.commissionCents, o.currency, "ro")}
                     </td>
                     <td className="px-4 py-3">
-                      <span className="text-xs font-bold uppercase tracking-wide text-ink/60">
+                      <span className="text-xs font-bold uppercase tracking-wide text-ink-soft">
                         {STATUS_LABEL[o.status] ?? o.status}
                       </span>
-                      {o.settlementId && <div className="text-xs text-ink/50">decontat</div>}
+                      {o.settlementId && <div className="text-xs text-ink-soft">decontat</div>}
                     </td>
                     <td className="px-4 py-3 text-ink/70">
                       {o.paymentMethod ? METODA[o.paymentMethod] : "—"}
-                      {o.paidAt && <div className="text-xs text-ink/50">{dateFmt.format(o.paidAt)}</div>}
+                      {o.paidAt && <div className="text-xs text-ink-soft">{dateFmt.format(o.paidAt)}</div>}
                     </td>
                   </tr>
                 );
@@ -291,14 +293,14 @@ export default async function AdminTransactionsPage({
       {/* ── Paginare: la câteva sute de vânzări, restul nu mai încape ── */}
       {pagini > 1 && (
         <div className="mt-4 flex items-center justify-between text-sm" data-testid="tx-pages">
-          <span className="text-ink/60">
+          <span className="text-ink-soft">
             Pagina {page} din {pagini} · {total} tranzacții
           </span>
           <span className="flex gap-2">
             {page > 1 && (
               <a
                 href={`?${qs({ page: String(page - 1) })}`}
-                className="rounded-xl border border-ink/20 px-4 py-2 font-semibold hover:border-wing-blue"
+                className="rounded-xl border border-line-blue px-4 py-2 font-semibold hover:border-wing-blue"
               >
                 ← mai noi
               </a>
@@ -307,7 +309,7 @@ export default async function AdminTransactionsPage({
               <a
                 href={`?${qs({ page: String(page + 1) })}`}
                 data-testid="tx-next"
-                className="rounded-xl border border-ink/20 px-4 py-2 font-semibold hover:border-wing-blue"
+                className="rounded-xl border border-line-blue px-4 py-2 font-semibold hover:border-wing-blue"
               >
                 mai vechi →
               </a>

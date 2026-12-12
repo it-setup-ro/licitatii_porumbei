@@ -52,7 +52,7 @@ function CampBani({
       inputMode="decimal"
       value={text}
       onChange={(e) => scrie(e.target.value)}
-      className="mt-1 w-full rounded-xl border border-ink/20 bg-ivory-soft px-3 py-2 outline-none focus:border-wing-blue"
+      className="mt-1 w-full rounded-xl border border-line-blue bg-ivory-soft px-3 py-2 outline-none focus:border-wing-blue"
     />
   );
 }
@@ -271,7 +271,7 @@ export default function SettingsForm({ initial }: { initial: PlatformSettings })
             onClick={() => setTab(i)}
             data-testid={`settings-tab-${i}`}
             className={`rounded-full px-4 py-1.5 text-sm font-semibold ${
-              tab === i ? "bg-ink text-ivory" : "border border-ink/15 bg-white hover:border-ink/40"
+              tab === i ? "bg-ink text-ivory" : "border border-line-blue bg-white hover:border-ink/40"
             }`}
           >
             {g.title}
@@ -279,7 +279,7 @@ export default function SettingsForm({ initial }: { initial: PlatformSettings })
         ))}
       </div>
 
-      <div className="grid gap-4 rounded-2xl border border-ink/10 bg-white p-6 sm:grid-cols-2">
+      <div className="grid gap-4 rounded-2xl border border-line-blue bg-white p-6 sm:grid-cols-2">
         {groups[tab].fields.map((f) => (
           <div key={f.key} className="text-sm">
             <label className="font-medium" htmlFor={`set-${f.key}`}>
@@ -340,7 +340,7 @@ export default function SettingsForm({ initial }: { initial: PlatformSettings })
                 data-testid={`setting-${f.key}`}
                 value={String(values[f.key])}
                 onChange={(e) => setValue(f.key, e.target.value)}
-                className="mt-1 w-full rounded-xl border border-ink/20 bg-ivory-soft px-3 py-2 outline-none focus:border-wing-blue"
+                className="mt-1 w-full rounded-xl border border-line-blue bg-ivory-soft px-3 py-2 outline-none focus:border-wing-blue"
               >
                 {f.options!.map((o) => (
                   <option key={o} value={o}>
@@ -357,7 +357,7 @@ export default function SettingsForm({ initial }: { initial: PlatformSettings })
                 onChange={(e) =>
                   setValue(f.key, f.type === "number" ? Number(e.target.value) : e.target.value)
                 }
-                className="mt-1 w-full rounded-xl border border-ink/20 bg-ivory-soft px-3 py-2 outline-none focus:border-wing-blue"
+                className="mt-1 w-full rounded-xl border border-line-blue bg-ivory-soft px-3 py-2 outline-none focus:border-wing-blue"
               />
             )}
           </div>
@@ -369,7 +369,7 @@ export default function SettingsForm({ initial }: { initial: PlatformSettings })
           onClick={save}
           disabled={busy || dirty.size === 0}
           data-testid="settings-save"
-          className="rounded-xl bg-ink px-8 py-2.5 font-bold text-ivory hover:bg-wing-orange disabled:opacity-40"
+          className="rounded-xl bg-wing-orange px-8 py-2.5 font-bold text-white shadow-sm hover:bg-gold-deep disabled:opacity-40"
         >
           {busy ? "…" : "Save"}
         </button>

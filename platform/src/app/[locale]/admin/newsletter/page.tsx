@@ -4,6 +4,8 @@ import Pager from "@/components/admin/Pager";
 import RowActions from "@/components/admin/RowActions";
 import NewsletterComposer from "@/components/admin/NewsletterComposer";
 import { platformFormat } from "@/lib/platform-time";
+
+import AdminHeader from "@/components/admin/AdminHeader";
 
 export const dynamic = "force-dynamic";
 
@@ -50,18 +52,17 @@ export default async function AdminNewsletterPage({
 
   return (
     <div>
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-        <h1 className="font-display text-3xl font-bold">Abonați la newsletter</h1>
+      <AdminHeader title="Abonați la newsletter">
         {/* descarcare de fisier, nu navigare: <Link> ar incerca sa randeze o pagina */}
         {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
         <a
           href="/api/admin/newsletter/export"
           data-testid="newsletter-export"
-          className="rounded-xl border border-ink/20 px-4 py-2 text-sm font-semibold text-wing-blue hover:border-wing-blue"
+          className="rounded-xl border border-line-blue px-4 py-2 text-sm font-semibold text-wing-blue hover:border-wing-blue"
         >
           ↓ Descarcă CSV
         </a>
-      </div>
+      </AdminHeader>
 
       <p className="mb-5 text-ink/70" data-testid="newsletter-counts">
         <strong>{active}</strong> abonați activi · {gone} dezabonați
@@ -74,14 +75,14 @@ export default async function AdminNewsletterPage({
       {campanii.length > 0 && (
         <section className="mb-8" data-testid="newsletter-campaigns">
           <h2 className="font-display mb-3 text-xl font-bold">Ce s-a trimis</h2>
-          <div className="overflow-hidden rounded-2xl border border-ink/10 bg-white">
+          <div className="overflow-hidden rounded-2xl border border-line-blue bg-white">
             <table className="w-full text-sm">
               <tbody>
                 {campanii.map((c) => (
-                  <tr key={c.id} className="border-b border-ink/5 last:border-0" data-testid="campaign-row">
+                  <tr key={c.id} className="border-b border-line-blue/60 odd:bg-sky-soft/40 last:border-0" data-testid="campaign-row">
                     <td className="px-4 py-3">
                       <span className="font-semibold">{c.subjectRo}</span>
-                      <div className="text-xs text-ink/50">{fmt.format(c.createdAt)}</div>
+                      <div className="text-xs text-ink-soft">{fmt.format(c.createdAt)}</div>
                     </td>
                     <td className="px-4 py-3 text-ink/70">
                       {c.status === "SENDING" ? "se trimite…" : c.status === "SENT" ? "trimis" : "oprit"}
@@ -99,13 +100,13 @@ export default async function AdminNewsletterPage({
       )}
 
       {rows.length === 0 ? (
-        <p className="text-ink/50" data-testid="no-subscribers">
+        <p className="text-ink-soft" data-testid="no-subscribers">
           Nimeni abonat deocamdată.
         </p>
       ) : (
-        <div className="overflow-x-auto rounded-2xl border border-ink/10 bg-white">
+        <div className="overflow-x-auto rounded-2xl border border-line-blue bg-white">
           <table className="w-full text-sm" data-testid="subscribers-table">
-            <thead className="border-b border-ink/10 text-start text-ink/60">
+            <thead className="border-b border-line-blue text-start text-ink-soft">
               <tr>
                 <th className="px-4 py-3">E-mail</th>
                 <th className="px-4 py-3">Limbă</th>
@@ -115,15 +116,15 @@ export default async function AdminNewsletterPage({
             </thead>
             <tbody>
               {rows.map((r) => (
-                <tr key={r.id} className="border-b border-ink/5" data-testid="subscriber-row">
+                <tr key={r.id} className="border-b border-line-blue/60" data-testid="subscriber-row">
                   <td className="px-4 py-3 font-medium">{r.email}</td>
-                  <td className="px-4 py-3 uppercase text-ink/60">{r.locale}</td>
-                  <td className="px-4 py-3 text-ink/60" title={r.consentText}>
+                  <td className="px-4 py-3 uppercase text-ink-soft">{r.locale}</td>
+                  <td className="px-4 py-3 text-ink-soft" title={r.consentText}>
                     {fmt.format(r.consentAt)}
                   </td>
                   <td className="px-4 py-3">
                     {r.unsubscribedAt ? (
-                      <span className="text-ink/50">dezabonat {fmt.format(r.unsubscribedAt)}</span>
+                      <span className="text-ink-soft">dezabonat {fmt.format(r.unsubscribedAt)}</span>
                     ) : (
                       <span className="font-semibold text-green-700">activ</span>
                     )}

@@ -5,6 +5,8 @@ import RowActions from "@/components/admin/RowActions";
 import BidLimitField from "@/components/admin/BidLimitField";
 import { getSettings } from "@/lib/settings";
 
+import AdminHeader from "@/components/admin/AdminHeader";
+
 export const dynamic = "force-dynamic";
 
 /**
@@ -54,8 +56,8 @@ export default async function AdminUsersPage({
 
   return (
     <div>
-      <h1 className="font-display mb-2 text-2xl font-bold sm:text-3xl">Utilizatori</h1>
-      <p className="mb-6 text-sm text-ink/60">
+      <AdminHeader title="Utilizatori" />
+      <p className="mb-6 text-sm text-ink-soft">
         Cel mult 50 de rezultate, cele mai noi întâi. Butonul „Link de resetare” e pentru cazul în
         care cineva nu primește e-mailul — îi dai linkul direct.
       </p>
@@ -66,18 +68,18 @@ export default async function AdminUsersPage({
           defaultValue={q}
           placeholder="Caută după nume sau e-mail"
           data-testid="users-search"
-          className="min-w-0 flex-1 rounded-xl border border-ink/20 bg-ivory-soft px-4 py-2.5 text-sm outline-none focus:border-wing-blue"
+          className="min-w-0 flex-1 rounded-xl border border-line-blue bg-ivory-soft px-4 py-2.5 text-sm outline-none focus:border-wing-blue"
         />
         <button
           type="submit"
-          className="rounded-xl bg-ink px-5 py-2.5 text-sm font-bold text-ivory hover:bg-wing-orange"
+          className="rounded-xl bg-wing-orange px-5 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-gold-deep"
         >
           Caută
         </button>
       </form>
 
       {users.length === 0 ? (
-        <p className="text-ink/50" data-testid="users-empty">
+        <p className="text-ink-soft" data-testid="users-empty">
           Niciun utilizator găsit.
         </p>
       ) : (
@@ -87,7 +89,7 @@ export default async function AdminUsersPage({
               key={u.id}
               data-testid="user-row"
               data-user-id={u.id}
-              className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-ink/10 bg-white p-5"
+              className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-line-blue bg-white p-5"
             >
               <div className="min-w-0 text-sm">
                 <p className="font-display text-base font-bold">
@@ -103,7 +105,7 @@ export default async function AdminUsersPage({
                     </span>
                   )}
                 </p>
-                <p className="truncate text-ink/60">
+                <p className="truncate text-ink-soft">
                   {u.email}
                   {u.sellerStatus ? ` · vânzător: ${u.sellerStatus}` : ""}
                 </p>

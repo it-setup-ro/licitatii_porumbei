@@ -8,6 +8,7 @@ import { lotIsLocked, lotLabel, saleStatus } from "@/lib/lots";
 import AddLotForm from "@/components/admin/AddLotForm";
 import SaleAdminActions from "@/components/admin/SaleAdminActions";
 import LotAdminPanel, { type LotAdminData } from "@/components/admin/LotAdminPanel";
+import AdminHeader from "@/components/admin/AdminHeader";
 
 export const dynamic = "force-dynamic";
 
@@ -87,20 +88,20 @@ export default async function AdminSalePage({
         ← Toate licitațiile
       </a>
 
-      <div className="mb-6 flex flex-wrap items-start justify-between gap-4">
-        <div className="min-w-0">
-          <h1 className="font-display text-3xl font-bold" data-testid="sale-title">
-            {sale.titleRo}
-          </h1>
-          <p className="mt-1 text-ink/60">
+      <AdminHeader
+        title={sale.titleRo}
+        titleTestid="sale-title"
+        intro={
+          <>
             {sale.breeder.name} · comision {sale.commissionPercent}% ·{" "}
             {sale.lots.length} din {settings.saleMaxLots} loturi
-          </p>
-        </div>
+          </>
+        }
+      >
         <div className="flex flex-wrap gap-2">
           <a
             href={`/${locale}/admin/sales?id=${sale.id}#editor`}
-            className="rounded-xl border border-ink/20 px-4 py-2 text-sm font-semibold hover:border-wing-blue"
+            className="rounded-xl border border-line-blue px-4 py-2 text-sm font-semibold hover:border-wing-blue"
           >
             Editează datele
           </a>
@@ -110,13 +111,13 @@ export default async function AdminSalePage({
               target="_blank"
               rel="noopener noreferrer"
               data-testid="sale-view"
-              className="rounded-xl border border-ink/20 px-4 py-2 text-sm font-semibold hover:border-wing-blue"
+              className="rounded-xl border border-line-blue px-4 py-2 text-sm font-semibold hover:border-wing-blue"
             >
               Vezi pe site ↗
             </a>
           )}
         </div>
-      </div>
+      </AdminHeader>
 
       {/*
         S-a întâmplat deja: licitația e făcută, lotul are porumbei, dar nimeni
@@ -134,7 +135,7 @@ export default async function AdminSalePage({
       )}
 
       {/* Arhivare sau ștergere: o licitație care a vândut nu se șterge, se arhivează. */}
-      <div className="mb-6 flex flex-wrap items-center gap-3 rounded-2xl border border-ink/10 bg-white p-4">
+      <div className="mb-6 flex flex-wrap items-center gap-3 rounded-2xl border border-line-blue bg-white p-4">
         <SaleAdminActions saleId={sale.id} archived={sale.archivedAt !== null} title={sale.titleRo} />
       </div>
       <div className="space-y-6">
@@ -158,7 +159,7 @@ export default async function AdminSalePage({
           suggestedStart={lastLot ? lastLot.endsAt.toISOString() : null}
         />
       ) : (
-        <p className="mt-6 text-sm text-ink/60" data-testid="sale-lots-full">
+        <p className="mt-6 text-sm text-ink-soft" data-testid="sale-lots-full">
           Licitația are deja {settings.saleMaxLots} loturi, cât permit Setările.
         </p>
       )}

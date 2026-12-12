@@ -32,11 +32,11 @@ export default function Pager({
     return qs ? `?${qs}` : "?";
   };
 
-  const buton = "rounded-xl border border-ink/20 px-4 py-2 font-semibold hover:border-wing-blue";
+  const buton = "rounded-xl border border-line-blue px-4 py-2 font-semibold hover:border-wing-blue";
 
   return (
     <div className="mt-4 flex flex-wrap items-center justify-between gap-3 text-sm" data-testid={testid}>
-      <span className="text-ink/60">
+      <span className="text-ink-soft">
         Pagina {page} din {pagini} · {total} {label}
       </span>
       <span className="flex gap-2">

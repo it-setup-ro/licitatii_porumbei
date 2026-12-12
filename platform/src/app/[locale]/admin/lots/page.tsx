@@ -6,6 +6,8 @@ import { getSettings } from "@/lib/settings";
 import ModerationButtons from "@/components/admin/ModerationButtons";
 import ShortenButton from "@/components/admin/ShortenButton";
 import { platformFormat } from "@/lib/platform-time";
+
+import AdminHeader from "@/components/admin/AdminHeader";
 
 export const dynamic = "force-dynamic";
 
@@ -45,9 +47,9 @@ export default async function AdminLotsPage({
 
   return (
     <div>
-      <h1 className="font-display mb-8 text-3xl font-bold">{t("pendingLots")}</h1>
+      <AdminHeader title={t("pendingLots")} />
       {pending.length === 0 ? (
-        <p className="text-ink/50" data-testid="no-pending-lots">
+        <p className="text-ink-soft" data-testid="no-pending-lots">
           {t("noPending")}
         </p>
       ) : (
@@ -55,14 +57,14 @@ export default async function AdminLotsPage({
           {pending.map((a) => (
             <div
               key={a.id}
-              className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-ink/10 bg-white p-5"
+              className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-line-blue bg-white p-5"
               data-testid="pending-lot-row"
             >
               <div className="text-sm">
                 <p className="font-display text-base font-bold">
                   {a.pigeon.name}
                 </p>
-                <p className="text-ink/60">
+                <p className="text-ink-soft">
                   {a.pigeon.ringNumber} · {a.pigeon.seller.name} ·{" "}
                   {formatMoney(a.startPriceCents, a.currency, currentLocale)} · {a.listingType}
                 </p>
@@ -71,7 +73,7 @@ export default async function AdminLotsPage({
               <Link
                 href={`/account/lots/${a.id}/edit`}
                 data-testid="admin-lot-edit"
-                className="rounded-lg border border-ink/20 px-4 py-2.5 text-center text-sm font-semibold hover:border-wing-blue hover:text-wing-blue"
+                className="rounded-lg border border-line-blue px-4 py-2.5 text-center text-sm font-semibold hover:border-wing-blue hover:text-wing-blue"
               >
                 Editează
               </Link>
@@ -105,18 +107,18 @@ export default async function AdminLotsPage({
           </div>
 
           {running.length === 0 ? (
-            <p className="text-ink/50">Nicio licitație activă sau programată.</p>
+            <p className="text-ink-soft">Nicio licitație activă sau programată.</p>
           ) : (
             <div className="space-y-3">
               {running.map((a) => (
                 <div
                   key={a.id}
-                  className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-ink/10 bg-white p-5"
+                  className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-line-blue bg-white p-5"
                   data-testid="running-lot-row"
                 >
                   <div className="text-sm">
                     <p className="font-display text-base font-bold">{a.pigeon.name}</p>
-                    <p className="text-ink/60">
+                    <p className="text-ink-soft">
                       {a.pigeon.ringNumber} · {a.status} · se închide {when.format(a.endsAt)}
                     </p>
                   </div>

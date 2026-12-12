@@ -61,9 +61,9 @@ export default function NewsletterComposer({ abonati }: { abonati: number }) {
   };
 
   return (
-    <section className="rounded-2xl border border-ink/10 bg-white p-5" data-testid="newsletter-composer">
+    <section className="rounded-2xl border border-line-blue bg-white p-5" data-testid="newsletter-composer">
       <h2 className="font-display text-xl font-bold">Trimite un newsletter</h2>
-      <p className="mt-1 text-sm text-ink/60">
+      <p className="mt-1 text-sm text-ink-soft">
         Ajunge la <b>{abonati}</b> {abonati === 1 ? "abonat" : "de abonați"}, fiecare în limba lui
         (română sau engleză), cu link de dezabonare la final.
       </p>
@@ -78,7 +78,7 @@ export default function NewsletterComposer({ abonati }: { abonati: number }) {
       <div className="mt-4 flex flex-wrap items-center gap-3">
         <button
           type="button"
-          className="rounded-xl bg-ink px-5 py-2.5 text-sm font-bold text-ivory hover:bg-wing-orange disabled:opacity-50"
+          className="rounded-xl bg-wing-orange px-5 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-gold-deep disabled:opacity-50"
           disabled={busy || abonati === 0}
           onClick={trimite}
           data-testid="nl-send"
@@ -116,11 +116,11 @@ function CampNewsletter({
   set: (k: string, v: string) => void;
 }) {
   const clase = `w-full rounded-xl border px-3 py-2 text-sm ${
-    erori[cheie] ? "border-wing-red" : "border-ink/20"
+    erori[cheie] ? "border-wing-red" : "border-line-blue"
   }`;
   return (
     <label className="block">
-      <span className="text-xs font-bold uppercase tracking-wide text-ink/50">{eticheta}</span>
+      <span className="text-xs font-bold uppercase tracking-wide text-ink-soft">{eticheta}</span>
       {randuri ? (
         <textarea
           className={clase}

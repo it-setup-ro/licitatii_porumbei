@@ -5,6 +5,8 @@ import RequestHandledButton from "@/components/admin/RequestHandledButton";
 import RowActions from "@/components/admin/RowActions";
 import { platformFormat } from "@/lib/platform-time";
 
+import AdminHeader from "@/components/admin/AdminHeader";
+
 export const dynamic = "force-dynamic";
 
 /**
@@ -41,14 +43,14 @@ export default async function AdminAuctionRequestsPage({
 
   return (
     <div>
-      <h1 className="font-display mb-2 text-3xl font-bold">Cereri licitație</h1>
-      <p className="mb-6 text-sm text-ink/60">
+      <AdminHeader title="Cereri licitație" />
+      <p className="mb-6 text-sm text-ink-soft">
         Crescătorii care au completat „Vreau să organizez o licitație” pe prima pagină. Sună-i, apoi
         apasă <em>Rezolvată</em>.
       </p>
 
       {requests.length === 0 ? (
-        <p className="text-ink/50" data-testid="no-auction-requests">
+        <p className="text-ink-soft" data-testid="no-auction-requests">
           Nicio cerere deocamdată.
         </p>
       ) : (
@@ -58,7 +60,7 @@ export default async function AdminAuctionRequestsPage({
               key={r.id}
               data-testid="auction-request-row"
               className={`flex flex-wrap items-start justify-between gap-4 rounded-2xl border bg-white p-5 ${
-                r.handledAt ? "border-ink/10 opacity-60" : "border-wing-orange/40"
+                r.handledAt ? "border-line-blue opacity-60" : "border-wing-orange/40"
               }`}
             >
               <div className="min-w-0 text-sm">
@@ -73,7 +75,7 @@ export default async function AdminAuctionRequestsPage({
                   </a>
                 </p>
                 <p className="mt-1 text-ink/70">⌂ {r.place}</p>
-                <p className="mt-1 text-xs text-ink/50">
+                <p className="mt-1 text-xs text-ink-soft">
                   {when.format(r.createdAt)} · limba site-ului: {r.locale}
                   {r.handledAt && ` · rezolvată ${when.format(r.handledAt)}`}
                 </p>

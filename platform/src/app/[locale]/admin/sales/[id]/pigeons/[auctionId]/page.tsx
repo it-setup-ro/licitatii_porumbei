@@ -6,6 +6,8 @@ import { getSettings } from "@/lib/settings";
 import { parseTraits } from "@/lib/pigeon-traits";
 import { lotIsLocked, lotLabel } from "@/lib/lots";
 import LotEditForm, { type LotEditData } from "@/components/LotEditForm";
+
+import AdminHeader from "@/components/admin/AdminHeader";
 
 export const dynamic = "force-dynamic";
 
@@ -78,10 +80,8 @@ export default async function AdminLotPigeonPage({
       >
         ← {lot.sale.titleRo} · Lotul {lot.number}
       </a>
-      <h1 className="font-display mb-1 text-3xl font-bold">
-        Lotul {lotLabel(lot.number, auction.lotPosition ?? 0)} · {p.name}
-      </h1>
-      <p className="mb-6 text-ink/60">{p.ringNumber}</p>
+      <AdminHeader title={<>Lotul {lotLabel(lot.number, auction.lotPosition ?? 0)} · {p.name}</>} />
+      <p className="mb-6 text-ink-soft">{p.ringNumber}</p>
 
       {locked && (
         <p

@@ -48,7 +48,7 @@ export default function AddLotForm({
   };
 
   const input =
-    "mt-1 w-full rounded-xl border border-ink/20 bg-ivory-soft px-3 py-2 text-sm outline-none focus:border-wing-blue";
+    "mt-1 w-full rounded-xl border border-line-blue bg-ivory-soft px-3 py-2 text-sm outline-none focus:border-wing-blue";
 
   return (
     <form
@@ -57,7 +57,7 @@ export default function AddLotForm({
       data-testid="add-lot-form"
     >
       <h2 className="font-display text-xl font-bold">Adaugă Lotul {nextNumber}</h2>
-      <p className="mt-1 text-sm text-ink/60">
+      <p className="mt-1 text-sm text-ink-soft">
         Orele se pot schimba până la pornire. Porumbeii se adaugă după ce lotul există.
       </p>
       <div className="mt-4 grid gap-4 sm:grid-cols-2">
@@ -95,7 +95,7 @@ export default function AddLotForm({
         type="submit"
         disabled={busy}
         data-testid="add-lot-submit"
-        className="mt-4 rounded-xl bg-ink px-6 py-2.5 font-bold text-ivory hover:bg-wing-orange disabled:opacity-50"
+        className="mt-4 rounded-xl bg-wing-orange px-6 py-2.5 font-bold text-white shadow-sm hover:bg-gold-deep disabled:opacity-50"
       >
         {busy ? "…" : `+ Adaugă Lotul ${nextNumber}`}
       </button>

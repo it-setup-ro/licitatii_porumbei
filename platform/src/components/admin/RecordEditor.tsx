@@ -148,7 +148,7 @@ export default function RecordEditor({
     "mt-1 w-full rounded-xl border bg-ivory-soft px-3 py-2 text-sm outline-none focus:border-wing-blue";
   /** campul gresit se vede si fara sa citesti: chenar rosu */
   const inputFor = (key: string) =>
-    `${inputBase} ${fieldErrors[key] ? "border-wing-red" : "border-ink/20"}`;
+    `${inputBase} ${fieldErrors[key] ? "border-wing-red" : "border-line-blue"}`;
 
   /** Ștergerea definitivă a înregistrării editate. Serverul refuză dacă are istoric. */
   const sterge = async () => {
@@ -197,13 +197,13 @@ export default function RecordEditor({
       )}
 
       {fields.some((f) => f.required) && (
-        <p className="text-sm text-ink/60" data-testid="editor-required-note">
+        <p className="text-sm text-ink-soft" data-testid="editor-required-note">
           Câmpurile cu <span className="font-bold text-wing-red">*</span> sunt obligatorii.
           Restul se pot completa mai târziu.
         </p>
       )}
 
-      <div className="grid gap-4 rounded-2xl border border-ink/10 bg-white p-5 sm:grid-cols-2">
+      <div className="grid gap-4 rounded-2xl border border-line-blue bg-white p-5 sm:grid-cols-2">
         {fields.map((f) => (
           <div
             key={f.key}
@@ -312,7 +312,7 @@ export default function RecordEditor({
                 {fieldErrors[f.key]}
               </p>
             )}
-            {f.hint && <p className="mt-1 text-xs text-ink/50">{f.hint}</p>}
+            {f.hint && <p className="mt-1 text-xs text-ink-soft">{f.hint}</p>}
           </div>
         ))}
       </div>
@@ -328,7 +328,7 @@ export default function RecordEditor({
           type="submit"
           disabled={busy}
           data-testid="editor-save"
-          className="rounded-xl bg-ink px-8 py-2.5 font-bold text-ivory hover:bg-wing-orange disabled:opacity-40"
+          className="rounded-xl bg-wing-orange px-8 py-2.5 font-bold text-white shadow-sm hover:bg-gold-deep disabled:opacity-40"
         >
           {busy ? "…" : "Salvează"}
         </button>
@@ -343,7 +343,7 @@ export default function RecordEditor({
             onClick={sterge}
             disabled={busy}
             data-testid="editor-delete"
-            className="ms-auto rounded-xl border border-ink/20 px-5 py-2.5 text-sm font-semibold text-wing-red hover:border-wing-red disabled:opacity-40"
+            className="ms-auto rounded-xl border border-line-blue px-5 py-2.5 text-sm font-semibold text-wing-red hover:border-wing-red disabled:opacity-40"
           >
             Șterge
           </button>

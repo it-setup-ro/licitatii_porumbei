@@ -7,6 +7,8 @@ import { smtpStatusFull } from "@/lib/smtp-status";
 import { smtpConfigPublic } from "@/lib/smtp-config";
 import { platformFormat } from "@/lib/platform-time";
 
+import AdminHeader from "@/components/admin/AdminHeader";
+
 export const dynamic = "force-dynamic";
 
 /**
@@ -87,7 +89,7 @@ export default async function AdminEmailsPage({
 
   return (
     <div>
-      <h1 className="font-display mb-2 text-2xl font-bold sm:text-3xl">E-mailuri</h1>
+      <AdminHeader title="E-mailuri" />
 
       <div className="mb-6">
         <EmailSetupCard
@@ -120,7 +122,7 @@ export default async function AdminEmailsPage({
       )}
 
       <div className="mb-5 flex flex-wrap items-center gap-3">
-        <div className="flex flex-wrap gap-1 rounded-full border border-ink/15 p-1">
+        <div className="flex flex-wrap gap-1 rounded-full border border-line-blue p-1">
           {STARI.map((s) => (
             <a
               key={s.key || "all"}
@@ -141,11 +143,11 @@ export default async function AdminEmailsPage({
             defaultValue={q}
             placeholder="adresă sau subiect"
             data-testid="emails-search"
-            className="rounded-xl border border-ink/20 bg-ivory-soft px-3 py-2 text-sm outline-none focus:border-wing-blue"
+            className="rounded-xl border border-line-blue bg-ivory-soft px-3 py-2 text-sm outline-none focus:border-wing-blue"
           />
           <button
             type="submit"
-            className="rounded-xl border border-ink/20 px-4 py-2 text-sm font-semibold hover:border-wing-blue"
+            className="rounded-xl border border-line-blue px-4 py-2 text-sm font-semibold hover:border-wing-blue"
           >
             Caută
           </button>
@@ -153,7 +155,7 @@ export default async function AdminEmailsPage({
       </div>
 
       {emails.length === 0 ? (
-        <p className="text-ink/50" data-testid="emails-empty">
+        <p className="text-ink-soft" data-testid="emails-empty">
           Niciun mesaj aici.
         </p>
       ) : (
@@ -163,12 +165,12 @@ export default async function AdminEmailsPage({
               key={e.id}
               data-testid="email-row"
               className={`overflow-hidden rounded-2xl border bg-white ${
-                e.error ? "border-wing-red/40" : "border-ink/10"
+                e.error ? "border-wing-red/40" : "border-line-blue"
               }`}
             >
               <summary className="cursor-pointer px-5 py-4">
                 <span className="font-semibold">{e.subject}</span>
-                <span className="ms-2 text-sm text-ink/60">{e.toEmail}</span>
+                <span className="ms-2 text-sm text-ink-soft">{e.toEmail}</span>
                 <span className="ms-2 text-xs text-ink/40">{when.format(e.createdAt)}</span>
                 {e.error ? (
                   <span
@@ -185,7 +187,7 @@ export default async function AdminEmailsPage({
                     trimis
                   </span>
                 ) : (
-                  <span className="ms-2 rounded bg-ink/5 px-2 py-0.5 text-xs font-bold text-ink/50">
+                  <span className="ms-2 rounded bg-ink/5 px-2 py-0.5 text-xs font-bold text-ink-soft">
                     neplecat
                   </span>
                 )}
@@ -193,7 +195,7 @@ export default async function AdminEmailsPage({
                   <span className="ms-2 text-xs text-ink/40">{e.attempts} încercări</span>
                 )}
               </summary>
-              <div className="border-t border-ink/10 bg-ivory-soft px-5 py-4">
+              <div className="border-t border-line-blue bg-ivory-soft px-5 py-4">
                 {e.error && (
                   <p className="mb-3 text-sm text-wing-red" data-testid="email-error">
                     Serverul de e-mail a răspuns: {e.error}
@@ -216,14 +218,14 @@ export default async function AdminEmailsPage({
 
       {pagini > 1 && (
         <div className="mt-4 flex items-center justify-between text-sm" data-testid="emails-pages">
-          <span className="text-ink/60">
+          <span className="text-ink-soft">
             Pagina {page} din {pagini} · {total} mesaje
           </span>
           <span className="flex gap-2">
             {page > 1 && (
               <a
                 href={`?${qs({ page: String(page - 1) })}`}
-                className="rounded-xl border border-ink/20 px-4 py-2 font-semibold hover:border-wing-blue"
+                className="rounded-xl border border-line-blue px-4 py-2 font-semibold hover:border-wing-blue"
               >
                 ← mai noi
               </a>
@@ -232,7 +234,7 @@ export default async function AdminEmailsPage({
               <a
                 href={`?${qs({ page: String(page + 1) })}`}
                 data-testid="emails-next"
-                className="rounded-xl border border-ink/20 px-4 py-2 font-semibold hover:border-wing-blue"
+                className="rounded-xl border border-line-blue px-4 py-2 font-semibold hover:border-wing-blue"
               >
                 mai vechi →
               </a>

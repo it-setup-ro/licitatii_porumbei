@@ -4,13 +4,15 @@ import { getSettings } from "@/lib/settings";
 import { saleStatus } from "@/lib/lots";
 import RecordEditor, { type FieldDef } from "@/components/admin/RecordEditor";
 
+import AdminHeader from "@/components/admin/AdminHeader";
+
 export const dynamic = "force-dynamic";
 
 const STATUS_LABEL: Record<string, { label: string; cls: string }> = {
   DRAFT: { label: "ciornă", cls: "bg-ink/10 text-ink/70" },
   UPCOMING: { label: "programată", cls: "bg-wing-blue/10 text-wing-blue" },
   LIVE: { label: "activă", cls: "bg-wing-red/10 text-wing-red" },
-  CLOSED: { label: "încheiată", cls: "bg-ink/10 text-ink/60" },
+  CLOSED: { label: "încheiată", cls: "bg-ink/10 text-ink-soft" },
 };
 
 export default async function AdminSalesPage({
@@ -114,17 +116,16 @@ export default async function AdminSalesPage({
 
   return (
     <div>
-      <div className="mb-2 flex items-center justify-between">
-        <h1 className="font-display text-3xl font-bold">Licitații pe loturi</h1>
+      <AdminHeader title="Licitații pe loturi">
         <a
           href="?new=1#editor"
           data-testid="sale-new"
-          className="rounded-xl bg-ink px-5 py-2 text-sm font-bold text-ivory hover:bg-wing-orange"
+          className="rounded-xl bg-wing-orange px-5 py-2 text-sm font-bold text-white shadow-sm hover:bg-gold-deep"
         >
           + Licitație nouă
         </a>
-      </div>
-      <p className="mb-6 text-sm text-ink/60">
+      </AdminHeader>
+      <p className="mb-6 text-sm text-ink-soft">
         Fiecare licitație e a unui crescător și are până la {settings.saleMaxLots} loturi, câte
         cel mult {settings.lotMaxPigeons} de porumbei. Loturile și porumbeii se adaugă din pagina
         licitației — butonul <em>Deschide</em>.
@@ -144,14 +145,14 @@ export default async function AdminSalesPage({
       )}
 
       {sales.length > 0 && (
-        <div className="mb-8 overflow-x-auto rounded-2xl border border-ink/10 bg-white">
+        <div className="mb-8 overflow-x-auto rounded-2xl border border-line-blue bg-white">
           <table className="w-full min-w-[40rem] text-sm" data-testid="admin-sales-table">
             <tbody>
               {sales.map((s) => {
                 const st = STATUS_LABEL[saleStatus(s.lots)];
                 const porumbei = s.lots.reduce((n, l) => n + l._count.auctions, 0);
                 return (
-                  <tr key={s.id} className="border-b border-ink/5 last:border-0" data-testid="sale-row">
+                  <tr key={s.id} className="border-b border-line-blue/60 odd:bg-sky-soft/40 last:border-0" data-testid="sale-row">
                     <td className="px-4 py-2.5">
                       <p className="font-semibold">{s.titleRo}
                       {s.archivedAt && (
@@ -159,28 +160,28 @@ export default async function AdminSalesPage({
                           arhivată
                         </span>
                       )}</p>
-                      <p className="text-xs text-ink/50">{s.breeder.name}</p>
+                      <p className="text-xs text-ink-soft">{s.breeder.name}</p>
                     </td>
                     <td className="px-4 py-2.5">
                       <span className={`rounded px-2 py-0.5 text-xs font-bold ${st.cls}`}>
                         {st.label}
                       </span>
                     </td>
-                    <td className="px-4 py-2.5 text-ink/60">
+                    <td className="px-4 py-2.5 text-ink-soft">
                       {s.lots.length} loturi · {porumbei} porumbei
                     </td>
-                    <td className="px-4 py-2.5 text-ink/60">{s.commissionPercent}%</td>
+                    <td className="px-4 py-2.5 text-ink-soft">{s.commissionPercent}%</td>
                     <td className="whitespace-nowrap px-4 py-2.5 text-end">
                       <a
                         href={`?id=${s.id}#editor`}
-                        className="-my-1 me-1 inline-block rounded-lg px-3 py-2 font-semibold text-ink/60 hover:bg-ink/5"
+                        className="-my-1 me-1 inline-block rounded-lg px-3 py-2 font-semibold text-ink-soft hover:bg-ink/5"
                         data-testid="sale-edit"
                       >
                         Editează
                       </a>
                       <a
                         href={`/${locale}/admin/sales/${s.id}`}
-                        className="-my-1 inline-block rounded-lg bg-ink px-3 py-2 font-semibold text-ivory hover:bg-wing-orange"
+                        className="-my-1 inline-block rounded-lg bg-wing-orange px-3 py-2 font-semibold text-white shadow-sm hover:bg-gold-deep"
                         data-testid="sale-open"
                       >
                         Deschide

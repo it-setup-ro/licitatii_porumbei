@@ -5,6 +5,8 @@ import RowActions from "@/components/admin/RowActions";
 import ProposalActions from "@/components/admin/ProposalActions";
 import { platformFormat } from "@/lib/platform-time";
 
+import AdminHeader from "@/components/admin/AdminHeader";
+
 export const dynamic = "force-dynamic";
 
 export default async function AdminArticlesPage({
@@ -32,20 +34,17 @@ export default async function AdminArticlesPage({
 
   return (
     <div>
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-        <h1 className="font-display text-3xl font-bold">
-          {editing ? "Editează articolul" : "Scrie un articol"}
-        </h1>
+      <AdminHeader title={editing ? "Editează articolul" : "Scrie un articol"}>
         {editing && (
           <a
             href="?new=1#editor"
             data-testid="article-new"
-            className="rounded-xl bg-ink px-5 py-2.5 text-sm font-bold text-ivory hover:bg-wing-orange"
+            className="rounded-xl bg-wing-orange px-5 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-gold-deep"
           >
             + Articol nou
           </a>
         )}
-      </div>
+      </AdminHeader>
 
       <ArticleComposer
         key={editing?.id ?? "new"}
@@ -68,7 +67,7 @@ export default async function AdminArticlesPage({
           <h2 className="font-display mb-1 text-xl font-bold">
             Propuneri de la crescători ({propuneri.length})
           </h2>
-          <p className="mb-3 text-sm text-ink/60">
+          <p className="mb-3 text-sm text-ink-soft">
             Le-a scris altcineva. Deschide-le, corectează ce trebuie (titlu, traducere, crescător),
             apoi publică — sau respinge cu un motiv, care ajunge la autor.
           </p>
@@ -81,7 +80,7 @@ export default async function AdminArticlesPage({
               >
                 <a href={`?id=${a.id}#editor`} className="min-w-0 flex-1">
                   <span className="block truncate font-semibold">{a.titleRo}</span>
-                  <span className="text-xs text-ink/50">
+                  <span className="text-xs text-ink-soft">
                     {a.proposedBy?.sellerCompany || a.proposedBy?.name || a.proposedBy?.email} ·{" "}
                     {a.proposedAt
                       ? platformFormat("ro-RO", { dateStyle: "medium" }).format(a.proposedAt)
@@ -97,7 +96,7 @@ export default async function AdminArticlesPage({
 
       <h2 className="font-display mb-3 mt-10 text-xl font-bold">Articolele tale</h2>
       {articles.length === 0 ? (
-        <p className="text-ink/50">Niciun articol încă.</p>
+        <p className="text-ink-soft">Niciun articol încă.</p>
       ) : (
         <div className="space-y-2" data-testid="admin-articles-list">
           {articles.map((a) => (
@@ -106,7 +105,7 @@ export default async function AdminArticlesPage({
               href={`?id=${a.id}#editor`}
               data-testid="article-edit"
               className={`flex min-w-0 flex-1 items-center gap-3 rounded-2xl border bg-white p-3 transition-colors hover:border-wing-blue ${
-                editing?.id === a.id ? "border-wing-blue" : "border-ink/10"
+                editing?.id === a.id ? "border-wing-blue" : "border-line-blue"
               }`}
             >
               {a.coverUrl ? (
@@ -119,7 +118,7 @@ export default async function AdminArticlesPage({
               )}
               <span className="min-w-0 flex-1">
                 <span className="block truncate font-semibold">{a.titleRo}</span>
-                <span className="text-xs text-ink/50">
+                <span className="text-xs text-ink-soft">
                   {a.publishedAt
                     ? platformFormat("ro-RO", { dateStyle: "medium" }).format(a.publishedAt)
                     : "ciornă"}

@@ -67,8 +67,8 @@ export default function ShopOrderActions({ orderId, status }: { orderId: string;
           data-testid={`shop-order-${o.key.toLowerCase()}`}
           className={`rounded-xl px-4 py-2 text-sm font-bold disabled:opacity-50 ${
             o.key === "CANCELLED"
-              ? "border border-ink/20 text-wing-red hover:border-wing-red"
-              : "bg-ink text-ivory hover:bg-wing-orange"
+              ? "border border-line-blue text-wing-red hover:border-wing-red"
+              : "bg-wing-orange text-white shadow-sm hover:bg-gold-deep"
           }`}
         >
           {busy === o.key ? "…" : o.label}

@@ -8,6 +8,8 @@ import { lotLabel } from "@/lib/lots";
 import OrderAdminActions from "@/components/admin/OrderAdminActions";
 import { platformFormat } from "@/lib/platform-time";
 
+import AdminHeader from "@/components/admin/AdminHeader";
+
 export const dynamic = "force-dynamic";
 
 /**
@@ -86,8 +88,8 @@ export default async function AdminOrdersPage({
 
   return (
     <div>
-      <h1 className="font-display text-3xl font-bold">Vânzări și plăți</h1>
-      <p className="mt-1 max-w-3xl text-sm text-ink/60">
+      <AdminHeader title="Vânzări și plăți" />
+      <p className="mt-1 max-w-3xl text-sm text-ink-soft">
         Porumbeii vânduți la licitație sau la preț fix. Plata se face în contul firmei sau numerar,
         nu pe site: aici marchezi plata, predarea sau anularea unui câștigător care nu plătește.
         Decontul cu crescătorii e în „Deconturi” și pe pagina fiecărei licitații.
@@ -107,7 +109,7 @@ export default async function AdminOrdersPage({
       )}
 
       <div className="mt-6 flex flex-wrap items-center gap-3">
-        <div className="flex flex-wrap gap-1 rounded-full border border-ink/15 p-1">
+        <div className="flex flex-wrap gap-1 rounded-full border border-line-blue p-1">
           {TABS.map((t) => (
             <a
               key={t.key}
@@ -128,13 +130,13 @@ export default async function AdminOrdersPage({
             defaultValue={q}
             placeholder="Caută porumbel, serie, cumpărător…"
             data-testid="orders-search"
-            className="w-64 rounded-full border border-ink/15 bg-white px-4 py-2 text-sm outline-none focus:border-wing-blue"
+            className="w-64 rounded-full border border-line-blue bg-white px-4 py-2 text-sm outline-none focus:border-wing-blue"
           />
         </form>
       </div>
 
       {orders.length === 0 ? (
-        <p className="mt-10 text-ink/50" data-testid="orders-empty">
+        <p className="mt-10 text-ink-soft" data-testid="orders-empty">
           Nicio vânzare aici.
         </p>
       ) : (
@@ -146,7 +148,7 @@ export default async function AdminOrdersPage({
             return (
               <div
                 key={o.id}
-                className="rounded-2xl border border-ink/10 bg-white p-4"
+                className="rounded-2xl border border-line-blue bg-white p-4"
                 data-testid="order-row"
                 data-order-id={o.id}
               >
@@ -156,7 +158,7 @@ export default async function AdminOrdersPage({
                       {label ? `Lotul ${label} · ` : ""}
                       {a.pigeon.name}
                     </p>
-                    <p className="text-xs text-ink/60">
+                    <p className="text-xs text-ink-soft">
                       {a.pigeon.ringNumber} ·{" "}
                       {a.lot?.sale ? (
                         <a href={`/${locale}/admin/sales/${a.lot.sale.id}`} className="text-wing-blue hover:underline">
@@ -174,7 +176,7 @@ export default async function AdminOrdersPage({
                         {o.buyer.email}
                       </a>
                     </p>
-                    <p className="mt-1 text-xs text-ink/50">
+                    <p className="mt-1 text-xs text-ink-soft">
                       vândut {dateFmt.format(o.createdAt)}
                       {o.paidAt ? ` · plătit ${dateFmt.format(o.paidAt)}${o.paymentMethod ? ` (${METHOD[o.paymentMethod]})` : ""}` : ""}
                       {o.deliveredAt ? ` · predat ${dateFmt.format(o.deliveredAt)}${o.carrier ? ` (${o.carrier})` : ""}` : ""}
@@ -185,8 +187,8 @@ export default async function AdminOrdersPage({
                     <p className="text-lg font-bold text-wing-orange">
                       {formatMoney(o.amountCents, o.currency, "ro")}
                     </p>
-                    {equiv && <p className="text-xs text-ink/50">{equiv}</p>}
-                    <p className="mt-1 text-xs font-bold uppercase tracking-wide text-ink/60" data-testid="order-row-status">
+                    {equiv && <p className="text-xs text-ink-soft">{equiv}</p>}
+                    <p className="mt-1 text-xs font-bold uppercase tracking-wide text-ink-soft" data-testid="order-row-status">
                       {STATUS_LABEL[o.status] ?? o.status}
                     </p>
                   </div>

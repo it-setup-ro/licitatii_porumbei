@@ -2,6 +2,8 @@ import { getTranslations, getLocale, setRequestLocale } from "next-intl/server";
 import { prisma } from "@/lib/db";
 import Pager from "@/components/admin/Pager";
 import { platformFormat } from "@/lib/platform-time";
+
+import AdminHeader from "@/components/admin/AdminHeader";
 
 export const dynamic = "force-dynamic";
 
@@ -31,13 +33,13 @@ export default async function AdminAuditPage({
 
   return (
     <div>
-      <h1 className="font-display mb-8 text-3xl font-bold">{t("audit")}</h1>
-      <div className="overflow-x-auto rounded-2xl border border-ink/10 bg-white">
+      <AdminHeader title={t("audit")} />
+      <div className="overflow-x-auto rounded-2xl border border-line-blue bg-white">
         <table className="w-full min-w-[36rem] text-sm" data-testid="audit-table">
           <tbody>
             {logs.map((l) => (
-              <tr key={l.id} className="border-b border-ink/5 last:border-0">
-                <td className="px-4 py-2.5 text-ink/50">
+              <tr key={l.id} className="border-b border-line-blue/60 odd:bg-sky-soft/40 last:border-0">
+                <td className="px-4 py-2.5 text-ink-soft">
                   {platformFormat(currentLocale === "ro" ? "ro-RO" : "en-GB", {
                     dateStyle: "short",
                     timeStyle: "medium",
@@ -45,7 +47,7 @@ export default async function AdminAuditPage({
                 </td>
                 <td className="px-4 py-2.5 font-semibold">{l.action}</td>
                 <td className="px-4 py-2.5">{l.actor?.name ?? "system"}</td>
-                <td className="px-4 py-2.5 text-ink/60">
+                <td className="px-4 py-2.5 text-ink-soft">
                   {l.entity} {l.entityId ? `#${l.entityId.slice(0, 8)}` : ""}
                 </td>
               </tr>

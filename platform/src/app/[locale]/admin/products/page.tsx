@@ -2,6 +2,8 @@ import { setRequestLocale } from "next-intl/server";
 import { prisma } from "@/lib/db";
 import { formatMoney } from "@/lib/money";
 import RecordEditor, { type FieldDef } from "@/components/admin/RecordEditor";
+
+import AdminHeader from "@/components/admin/AdminHeader";
 
 export const dynamic = "force-dynamic";
 
@@ -84,26 +86,25 @@ export default async function AdminProductsPage({
 
   return (
     <div>
-      <div className="mb-6 flex items-center justify-between">
-        <h1 className="font-display text-3xl font-bold">Produse</h1>
+      <AdminHeader title="Produse">
         <a
           href="?new=1#editor"
           data-testid="product-new"
-          className="rounded-xl bg-ink px-5 py-2 text-sm font-bold text-ivory hover:bg-wing-orange"
+          className="rounded-xl bg-wing-orange px-5 py-2 text-sm font-bold text-white shadow-sm hover:bg-gold-deep"
         >
           + Produs nou
         </a>
-      </div>
+      </AdminHeader>
 
-      <div className="mb-8 overflow-x-auto rounded-2xl border border-ink/10 bg-white">
+      <div className="mb-8 overflow-x-auto rounded-2xl border border-line-blue bg-white">
         <table className="w-full min-w-[36rem] text-sm" data-testid="admin-products-table">
           <tbody>
             {products.map((p) => (
-              <tr key={p.id} className="border-b border-ink/5 last:border-0">
+              <tr key={p.id} className="border-b border-line-blue/60 odd:bg-sky-soft/40 last:border-0">
                 <td className="px-4 py-2.5 font-semibold">{p.nameRo}</td>
-                <td className="px-4 py-2.5 text-ink/60">{p.category}</td>
+                <td className="px-4 py-2.5 text-ink-soft">{p.category}</td>
                 <td className="px-4 py-2.5">{formatMoney(p.priceCents, p.currency, "ro")}</td>
-                <td className="px-4 py-2.5 text-ink/60">stoc: {p.stock}</td>
+                <td className="px-4 py-2.5 text-ink-soft">stoc: {p.stock}</td>
                 <td className="px-4 py-2.5">
                   {!p.active && (
                     <span className="rounded bg-ink/10 px-2 py-0.5 text-xs font-bold">inactiv</span>

@@ -2,6 +2,8 @@ import { setRequestLocale } from "next-intl/server";
 import { prisma } from "@/lib/db";
 import RecordEditor, { type FieldDef } from "@/components/admin/RecordEditor";
 
+import AdminHeader from "@/components/admin/AdminHeader";
+
 export const dynamic = "force-dynamic";
 
 const KIND_LABEL: Record<string, string> = { TRANSPORT: "Transportator", AGENT: "Agent" };
@@ -130,31 +132,30 @@ export default async function AdminAgentsPage({
 
   return (
     <div>
-      <div className="mb-2 flex items-center justify-between">
-        <h1 className="font-display text-3xl font-bold">Transport &amp; agenți</h1>
+      <AdminHeader title="Transport & agenți">
         <a
           href="?new=1#editor"
           data-testid="agent-new"
-          className="rounded-xl bg-ink px-5 py-2 text-sm font-bold text-ivory hover:bg-wing-orange"
+          className="rounded-xl bg-wing-orange px-5 py-2 text-sm font-bold text-white shadow-sm hover:bg-gold-deep"
         >
           + Adaugă
         </a>
-      </div>
-      <p className="mb-6 text-sm text-ink/60">
+      </AdminHeader>
+      <p className="mb-6 text-sm text-ink-soft">
         Fiecare transportator și agent are cardul lui în pagina „Transport și Agenți”. Se pot
         adăuga oricâți.
       </p>
 
       {agents.length > 0 && (
-        <div className="mb-8 overflow-x-auto rounded-2xl border border-ink/10 bg-white">
+        <div className="mb-8 overflow-x-auto rounded-2xl border border-line-blue bg-white">
           <table className="w-full min-w-[36rem] text-sm" data-testid="admin-agents-table">
             <tbody>
               {agents.map((a) => (
-                <tr key={a.id} className="border-b border-ink/5 last:border-0">
+                <tr key={a.id} className="border-b border-line-blue/60 odd:bg-sky-soft/40 last:border-0">
                   <td className="w-10 px-4 py-2.5 text-ink/40">{a.sortIdx}</td>
                   <td className="px-4 py-2.5 font-semibold">{a.name}</td>
-                  <td className="px-4 py-2.5 text-ink/60">{KIND_LABEL[a.kind] ?? a.kind}</td>
-                  <td className="max-w-xs truncate px-4 py-2.5 text-ink/60">{a.zone}</td>
+                  <td className="px-4 py-2.5 text-ink-soft">{KIND_LABEL[a.kind] ?? a.kind}</td>
+                  <td className="max-w-xs truncate px-4 py-2.5 text-ink-soft">{a.zone}</td>
                   <td className="px-4 py-2.5">
                     {!a.active && (
                       <span className="rounded bg-ink/10 px-2 py-0.5 text-xs font-bold">ascuns</span>

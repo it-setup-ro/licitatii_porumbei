@@ -5,6 +5,8 @@ import { ALERT_EVENTS, parseEvents, siteUrl } from "@/lib/alerts";
 import { telegramBotName, telegramConfigured } from "@/lib/telegram";
 import AlertsPanel from "@/components/admin/AlertsPanel";
 
+import AdminHeader from "@/components/admin/AdminHeader";
+
 /**
  * Anunțuri pentru administrator: cine află, pe ce cale, despre ce.
  *
@@ -31,7 +33,7 @@ export default async function AdminAlertsPage({ params }: { params: Promise<{ lo
 
   return (
     <div>
-      <h1 className="font-display text-3xl font-bold">Anunțuri</h1>
+      <AdminHeader title="Anunțuri" />
       <p className="mt-2 max-w-3xl text-ink/70">
         Ce se întâmplă pe site și cere atenția cuiva — cerere de cont, mesaj de contact, porumbel
         trimis spre aprobare, comandă nouă — ajunge pe e-mail și pe Telegram, la cine e trecut mai

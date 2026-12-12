@@ -2,6 +2,8 @@ import FxRateCard from "@/components/admin/FxRateCard";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { getSettings } from "@/lib/settings";
 import SettingsForm from "@/components/admin/SettingsForm";
+
+import AdminHeader from "@/components/admin/AdminHeader";
 
 export const dynamic = "force-dynamic";
 
@@ -17,7 +19,7 @@ export default async function AdminSettingsPage({
 
   return (
     <div>
-      <h1 className="font-display mb-8 text-3xl font-bold">{t("settings")}</h1>
+      <AdminHeader title={t("settings")} />
       <FxRateCard
         mode={settings.fxMode}
         manualRate={settings.fxManualRate}

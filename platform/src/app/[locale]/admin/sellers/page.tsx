@@ -2,6 +2,8 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { prisma } from "@/lib/db";
 import ModerationButtons from "@/components/admin/ModerationButtons";
 
+import AdminHeader from "@/components/admin/AdminHeader";
+
 export const dynamic = "force-dynamic";
 
 export default async function AdminSellersPage({
@@ -20,9 +22,9 @@ export default async function AdminSellersPage({
 
   return (
     <div>
-      <h1 className="font-display mb-8 text-3xl font-bold">{t("pendingSellers")}</h1>
+      <AdminHeader title={t("pendingSellers")} />
       {pending.length === 0 ? (
-        <p className="text-ink/50" data-testid="no-pending-sellers">
+        <p className="text-ink-soft" data-testid="no-pending-sellers">
           {t("noPending")}
         </p>
       ) : (
@@ -30,12 +32,12 @@ export default async function AdminSellersPage({
           {pending.map((u) => (
             <div
               key={u.id}
-              className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-ink/10 bg-white p-5"
+              className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-line-blue bg-white p-5"
               data-testid="pending-seller-row"
             >
               <div className="text-sm">
                 <p className="font-display text-base font-bold">{u.name}</p>
-                <p className="text-ink/60">{u.email}</p>
+                <p className="text-ink-soft">{u.email}</p>
                 <p className="mt-1 text-ink/80">
                   {u.sellerCompany} · {u.sellerCui ?? "—"} · {u.sellerIban}
                 </p>

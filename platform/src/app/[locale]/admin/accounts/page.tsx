@@ -4,6 +4,8 @@ import Pager from "@/components/admin/Pager";
 import { getSettings } from "@/lib/settings";
 import AccountReview from "@/components/admin/AccountReview";
 import { platformFormat } from "@/lib/platform-time";
+
+import AdminHeader from "@/components/admin/AdminHeader";
 
 export const dynamic = "force-dynamic";
 
@@ -57,8 +59,8 @@ export default async function AdminAccountsPage({
 
   return (
     <div>
-      <h1 className="font-display mb-2 text-3xl font-bold">Conturi</h1>
-      <p className="mb-6 text-sm text-ink/60">
+      <AdminHeader title="Conturi" />
+      <p className="mb-6 text-sm text-ink-soft">
         Oricine își poate face cont și vedea licitațiile, dar licitează abia după ce îl aprobi.
         {!settings.accountApprovalRequired && (
           <strong className="ms-1 text-wing-orange">
@@ -74,7 +76,7 @@ export default async function AdminAccountsPage({
             href={`?tab=${t.key}`}
             data-testid={`accounts-tab-${t.key.toLowerCase()}`}
             className={`rounded-full px-4 py-1.5 text-sm font-semibold ${
-              tab === t.key ? "bg-ink text-ivory" : "border border-ink/15 bg-white hover:border-ink/40"
+              tab === t.key ? "bg-ink text-ivory" : "border border-line-blue bg-white hover:border-ink/40"
             }`}
           >
             {t.label}
@@ -84,7 +86,7 @@ export default async function AdminAccountsPage({
       </nav>
 
       {users.length === 0 ? (
-        <p className="text-ink/50" data-testid="accounts-empty">
+        <p className="text-ink-soft" data-testid="accounts-empty">
           {tab === "PENDING" ? "Niciun cont nu așteaptă aprobarea." : "Niciun cont aici."}
         </p>
       ) : (
@@ -97,13 +99,13 @@ export default async function AdminAccountsPage({
               <div
                 key={u.id}
                 data-testid="account-row"
-                className="flex flex-wrap items-start justify-between gap-4 rounded-2xl border border-ink/10 bg-white p-5"
+                className="flex flex-wrap items-start justify-between gap-4 rounded-2xl border border-line-blue bg-white p-5"
               >
                 <div className="min-w-0 text-sm">
                   <p className="font-display text-base font-bold">
                     {u.name}
                     {u.nickname && (
-                      <span className="ms-2 font-body text-sm font-normal text-ink/60">
+                      <span className="ms-2 font-body text-sm font-normal text-ink-soft">
                         utilizator: <strong>{u.nickname}</strong>
                       </span>
                     )}

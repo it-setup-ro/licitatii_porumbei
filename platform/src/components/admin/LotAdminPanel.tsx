@@ -62,7 +62,7 @@ const STATUS: Record<string, { label: string; cls: string }> = {
   DRAFT: { label: "ciornă", cls: "bg-ink/10 text-ink/70" },
   SCHEDULED: { label: "programat", cls: "bg-wing-blue/10 text-wing-blue" },
   LIVE: { label: "activ", cls: "bg-wing-red/10 text-wing-red" },
-  CLOSED: { label: "închis", cls: "bg-ink/10 text-ink/60" },
+  CLOSED: { label: "închis", cls: "bg-ink/10 text-ink-soft" },
 };
 
 const SEX_LABEL: Record<string, string> = { M: "♂ Mascul", F: "♀ Femelă", U: "Pui / nedeterminat" };
@@ -289,18 +289,18 @@ export default function LotAdminPanel({
   const st = STATUS[lot.status] ?? STATUS.DRAFT;
   const input =
     "mt-1 w-full rounded-xl border bg-ivory-soft px-3 py-2 text-sm outline-none focus:border-wing-blue";
-  const inputFor = (k: string) => `${input} ${addErrors[k] ? "border-wing-red" : "border-ink/20"}`;
+  const inputFor = (k: string) => `${input} ${addErrors[k] ? "border-wing-red" : "border-line-blue"}`;
   const showLive = lot.status === "LIVE" || lot.status === "CLOSED";
 
   return (
-    <section className="rounded-2xl border border-ink/10 bg-white p-5" data-testid="lot-panel">
+    <section className="rounded-2xl border border-line-blue bg-white p-5" data-testid="lot-panel">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
           <h2 className="font-display text-2xl font-bold">Lotul {lot.number}</h2>
           <span className={`rounded px-2 py-0.5 text-xs font-bold ${st.cls}`} data-testid="lot-status">
             {st.label}
           </span>
-          <span className="text-sm text-ink/50">
+          <span className="text-sm text-ink-soft">
             {lot.pigeons.length} / {maxPigeons} porumbei
           </span>
           {lot.status !== "CLOSED" && (
@@ -315,7 +315,7 @@ export default function LotAdminPanel({
             </button>
           )}
         </div>
-        <p className="text-sm text-ink/60">
+        <p className="text-sm text-ink-soft">
           {dateFmt.format(new Date(lot.startsAt))} → {dateFmt.format(new Date(lot.endsAt))}
         </p>
       </div>
@@ -330,7 +330,7 @@ export default function LotAdminPanel({
               value={start}
               onChange={(e) => setStart(e.target.value)}
               data-testid="lot-times-start"
-              className={`${input} border-ink/20 bg-white`}
+              className={`${input} border-line-blue bg-white`}
             />
           </label>
           <label className="text-sm font-medium">
@@ -340,7 +340,7 @@ export default function LotAdminPanel({
               value={end}
               onChange={(e) => setEnd(e.target.value)}
               data-testid="lot-times-end"
-              className={`${input} border-ink/20 bg-white`}
+              className={`${input} border-line-blue bg-white`}
             />
           </label>
           <button
@@ -348,7 +348,7 @@ export default function LotAdminPanel({
             onClick={saveTimes}
             disabled={busy !== null}
             data-testid="lot-times-save"
-            className="rounded-xl border border-ink/20 bg-white px-4 py-2 text-sm font-semibold hover:border-wing-blue disabled:opacity-50"
+            className="rounded-xl border border-line-blue bg-white px-4 py-2 text-sm font-semibold hover:border-wing-blue disabled:opacity-50"
           >
             Salvează orele
           </button>
@@ -377,7 +377,7 @@ export default function LotAdminPanel({
                 value={end}
                 onChange={(e) => setEnd(e.target.value)}
                 data-testid="lot-fix-end"
-                className={`${input} border-ink/20 bg-white`}
+                className={`${input} border-line-blue bg-white`}
               />
             </label>
             <button
@@ -385,7 +385,7 @@ export default function LotAdminPanel({
               onClick={reschedule}
               disabled={busy !== null}
               data-testid="lot-fix-save"
-              className="rounded-xl bg-ink px-4 py-2 text-sm font-bold text-ivory hover:bg-wing-orange disabled:opacity-50"
+              className="rounded-xl bg-wing-orange px-4 py-2 text-sm font-bold text-white shadow-sm hover:bg-gold-deep disabled:opacity-50"
             >
               Mută finalul
             </button>
@@ -400,7 +400,7 @@ export default function LotAdminPanel({
 
       {/* ── porumbeii ── */}
       {lot.pigeons.length === 0 ? (
-        <p className="mt-4 text-sm text-ink/50" data-testid="lot-empty">
+        <p className="mt-4 text-sm text-ink-soft" data-testid="lot-empty">
           Niciun porumbel încă.
         </p>
       ) : (
@@ -408,13 +408,13 @@ export default function LotAdminPanel({
           <table className="w-full min-w-[40rem] text-sm">
             <tbody>
               {lot.pigeons.map((p, i) => (
-                <tr key={p.auctionId} className="border-b border-ink/5 last:border-0" data-testid="lot-pigeon-row">
+                <tr key={p.auctionId} className="border-b border-line-blue/60 odd:bg-sky-soft/40 last:border-0" data-testid="lot-pigeon-row">
                   <td className="w-16 px-2 py-2 font-display font-bold" data-testid="lot-pigeon-label">
                     {p.label}
                   </td>
                   <td className="px-2 py-2">
                     <p className="font-semibold">{p.name}</p>
-                    <p className="text-xs text-ink/50">
+                    <p className="text-xs text-ink-soft">
                       {p.ringNumber} · {SEX_LABEL[p.sex] ?? p.sex}
                     </p>
                   </td>
@@ -424,14 +424,14 @@ export default function LotAdminPanel({
                         fără poză
                       </span>
                     ) : (
-                      <span className="text-xs text-ink/50">{p.imageCount} poze</span>
+                      <span className="text-xs text-ink-soft">{p.imageCount} poze</span>
                     )}
                   </td>
                   <td className="px-2 py-2 text-end">
                     {showLive ? (
                       <>
                         <p className="font-semibold">{fmt(p.bidCount > 0 ? p.currentPriceCents : p.startPriceCents)}</p>
-                        <p className="text-xs text-ink/50">
+                        <p className="text-xs text-ink-soft">
                           {p.bidCount === 1 ? "1 ofertă" : `${p.bidCount} oferte`}
                         </p>
                       </>
@@ -448,7 +448,7 @@ export default function LotAdminPanel({
                           disabled={i === 0 || busy !== null}
                           aria-label="Mută mai sus"
                           data-testid="lot-pigeon-up"
-                          className="rounded-lg px-2 py-1.5 text-ink/60 hover:bg-ink/5 disabled:opacity-30"
+                          className="rounded-lg px-2 py-1.5 text-ink-soft hover:bg-ink/5 disabled:opacity-30"
                         >
                           ↑
                         </button>
@@ -458,7 +458,7 @@ export default function LotAdminPanel({
                           disabled={i === lot.pigeons.length - 1 || busy !== null}
                           aria-label="Mută mai jos"
                           data-testid="lot-pigeon-down"
-                          className="rounded-lg px-2 py-1.5 text-ink/60 hover:bg-ink/5 disabled:opacity-30"
+                          className="rounded-lg px-2 py-1.5 text-ink-soft hover:bg-ink/5 disabled:opacity-30"
                         >
                           ↓
                         </button>
@@ -476,7 +476,7 @@ export default function LotAdminPanel({
                         href={`/${locale}/auctions/${p.auctionId}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="rounded-lg px-3 py-1.5 font-semibold text-ink/60 hover:bg-ink/5"
+                        className="rounded-lg px-3 py-1.5 font-semibold text-ink-soft hover:bg-ink/5"
                       >
                         Pe site ↗
                       </a>
@@ -512,9 +512,9 @@ export default function LotAdminPanel({
 
       {/* ── porumbel nou ── */}
       {draft && lot.pigeons.length < maxPigeons && (
-        <form onSubmit={addPigeon} className="mt-4 rounded-xl border border-dashed border-ink/20 p-4" data-testid="lot-add-form">
+        <form onSubmit={addPigeon} className="mt-4 rounded-xl border border-dashed border-line-blue p-4" data-testid="lot-add-form">
           <p className="font-semibold">Adaugă porumbel — Lotul {lot.number}.{String(lot.pigeons.length + 1).padStart(2, "0")}</p>
-          <p className="text-xs text-ink/50">
+          <p className="text-xs text-ink-soft">
             Datele de bază și prețul. Pozele, pedigree-ul și restul le completezi în fișă.
           </p>
           <div className="mt-3 grid gap-3 sm:grid-cols-3">
@@ -546,10 +546,10 @@ export default function LotAdminPanel({
             <div className="text-sm font-medium">
               Preț de rezervă
               <PriceInput currency={currency} fx={fx} showRate={false} value={add.reserve} onChange={(v) => setAdd({ ...add, reserve: v })} testid="lot-add-reserve" inputClassName={inputFor("reservePriceCents")} />
-              <span className="mt-1 block text-xs text-ink/50">Opțional. Suma rămâne ascunsă.</span>
+              <span className="mt-1 block text-xs text-ink-soft">Opțional. Suma rămâne ascunsă.</span>
             </div>
             <div className="flex items-end">
-              <button type="submit" disabled={busy !== null} data-testid="lot-add-submit" className="w-full rounded-xl bg-ink px-4 py-2.5 font-bold text-ivory hover:bg-wing-orange disabled:opacity-50">
+              <button type="submit" disabled={busy !== null} data-testid="lot-add-submit" className="w-full rounded-xl bg-wing-orange px-4 py-2.5 font-bold text-white shadow-sm hover:bg-gold-deep disabled:opacity-50">
                 {busy === "add" ? "…" : "+ Adaugă"}
               </button>
             </div>
@@ -585,13 +585,13 @@ export default function LotAdminPanel({
             onClick={unschedule}
             disabled={busy !== null}
             data-testid="lot-unschedule"
-            className="rounded-xl border border-ink/20 px-4 py-2.5 text-sm font-semibold hover:border-wing-blue disabled:opacity-50"
+            className="rounded-xl border border-line-blue px-4 py-2.5 text-sm font-semibold hover:border-wing-blue disabled:opacity-50"
           >
             Scoate din program
           </button>
         )}
         {lot.locked && lot.status !== "CLOSED" && (
-          <p className="text-sm text-ink/60">
+          <p className="text-sm text-ink-soft">
             Lotul a pornit: orele, porumbeii și prețurile nu se mai schimbă.
           </p>
         )}
