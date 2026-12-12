@@ -18,7 +18,8 @@
     "shareCopied": "Lien copié",
     "shareWhatsapp": "WhatsApp",
     "shareFacebook": "Facebook",
-    "shareCopy": "Copier le lien"
+    "shareCopy": "Copier le lien",
+    "comeBack": "Revenez bientôt découvrir les nouveautés !"
   },
   "nav": {
     "auctions": "Enchères",
@@ -218,7 +219,8 @@
     "boxHours": "heures",
     "boxMinutes": "minutes",
     "boxSeconds": "secondes",
-    "bidRaisedCeiling": "Vous avez relevé votre plafond à {max}. Le prix reste {price} — il ne monte que ce qu’il faut pour dépasser les autres."
+    "bidRaisedCeiling": "Vous avez relevé votre plafond à {max}. Le prix reste {price} — il ne monte que ce qu’il faut pour dépasser les autres.",
+    "emptyCategory": "Aucune enchère dans cette catégorie pour le moment."
   },
   "pigeon": {
     "ring": "Numéro de bague",

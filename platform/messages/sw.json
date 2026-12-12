@@ -18,7 +18,8 @@
     "shareCopied": "Kiungo kimenakiliwa",
     "shareWhatsapp": "WhatsApp",
     "shareFacebook": "Facebook",
-    "shareCopy": "Nakili kiungo"
+    "shareCopy": "Nakili kiungo",
+    "comeBack": "Rudi hivi karibuni kuona habari mpya!"
   },
   "nav": {
     "auctions": "Minada",
@@ -218,7 +219,8 @@
     "boxHours": "saa",
     "boxMinutes": "dakika",
     "boxSeconds": "sekunde",
-    "bidRaisedCeiling": "Umepandisha kikomo chako hadi {max}. Bei inasalia {price} — inapanda tu kiasi kinachohitajika kuwashinda wengine."
+    "bidRaisedCeiling": "Umepandisha kikomo chako hadi {max}. Bei inasalia {price} — inapanda tu kiasi kinachohitajika kuwashinda wengine.",
+    "emptyCategory": "Hakuna minada katika kategoria hii kwa sasa."
   },
   "pigeon": {
     "ring": "Nambari ya pete",

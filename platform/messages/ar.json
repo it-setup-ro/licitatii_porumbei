@@ -18,7 +18,8 @@
     "shareCopied": "تم نسخ الرابط",
     "shareWhatsapp": "WhatsApp",
     "shareFacebook": "Facebook",
-    "shareCopy": "نسخ الرابط"
+    "shareCopy": "نسخ الرابط",
+    "comeBack": "عُد قريبًا للاطلاع على كل جديد!"
   },
   "nav": {
     "auctions": "المزادات",
@@ -218,7 +219,8 @@
     "boxHours": "ساعات",
     "boxMinutes": "دقائق",
     "boxSeconds": "ثوانٍ",
-    "bidRaisedCeiling": "لقد رفعت حدّك الأقصى إلى {max}. يبقى السعر {price} — فهو لا يرتفع إلا بالقدر اللازم للتغلب على الآخرين."
+    "bidRaisedCeiling": "لقد رفعت حدّك الأقصى إلى {max}. يبقى السعر {price} — فهو لا يرتفع إلا بالقدر اللازم للتغلب على الآخرين.",
+    "emptyCategory": "لا توجد مزادات في هذه الفئة حاليًا."
   },
   "pigeon": {
     "ring": "رقم الحلقة",

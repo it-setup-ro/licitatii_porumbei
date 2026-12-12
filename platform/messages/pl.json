@@ -18,7 +18,8 @@
     "shareCopied": "Link skopiowany",
     "shareWhatsapp": "WhatsApp",
     "shareFacebook": "Facebook",
-    "shareCopy": "Kopiuj link"
+    "shareCopy": "Kopiuj link",
+    "comeBack": "Zajrzyj do nas wkrótce po nowości!"
   },
   "nav": {
     "auctions": "Aukcje",
@@ -218,7 +219,8 @@
     "boxHours": "godz.",
     "boxMinutes": "min",
     "boxSeconds": "sek.",
-    "bidRaisedCeiling": "Podniosłeś swój limit do {max}. Cena pozostaje {price} — rośnie tylko tyle, ile potrzeba, aby przebić innych."
+    "bidRaisedCeiling": "Podniosłeś swój limit do {max}. Cena pozostaje {price} — rośnie tylko tyle, ile potrzeba, aby przebić innych.",
+    "emptyCategory": "Obecnie brak aukcji w tej kategorii."
   },
   "pigeon": {
     "ring": "Numer obrączki",

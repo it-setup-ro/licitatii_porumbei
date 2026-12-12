@@ -18,7 +18,8 @@
     "shareCopied": "Enlace copiado",
     "shareWhatsapp": "WhatsApp",
     "shareFacebook": "Facebook",
-    "shareCopy": "Copiar el enlace"
+    "shareCopy": "Copiar el enlace",
+    "comeBack": "¡Vuelve pronto para ver las novedades!"
   },
   "nav": {
     "auctions": "Subastas",
@@ -218,7 +219,8 @@
     "boxHours": "horas",
     "boxMinutes": "minutos",
     "boxSeconds": "segundos",
-    "bidRaisedCeiling": "Has subido tu máximo a {max}. El precio se mantiene en {price} — solo sube lo necesario para superar a los demás."
+    "bidRaisedCeiling": "Has subido tu máximo a {max}. El precio se mantiene en {price} — solo sube lo necesario para superar a los demás.",
+    "emptyCategory": "Ahora mismo no hay subastas en esta categoría."
   },
   "pigeon": {
     "ring": "Número de anilla",

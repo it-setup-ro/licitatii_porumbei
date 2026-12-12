@@ -18,7 +18,8 @@
     "shareCopied": "Link copied",
     "shareWhatsapp": "WhatsApp",
     "shareFacebook": "Facebook",
-    "shareCopy": "Copy link"
+    "shareCopy": "Copy link",
+    "comeBack": "Come back soon for what is new!"
   },
   "nav": {
     "auctions": "Auctions",
@@ -218,7 +219,8 @@
     "boxHours": "hours",
     "boxMinutes": "minutes",
     "boxSeconds": "seconds",
-    "bidRaisedCeiling": "You raised your maximum to {max}. The price stays {price} — it only rises as much as needed to beat the others."
+    "bidRaisedCeiling": "You raised your maximum to {max}. The price stays {price} — it only rises as much as needed to beat the others.",
+    "emptyCategory": "There are no auctions in this category right now."
   },
   "pigeon": {
     "ring": "Ring number",

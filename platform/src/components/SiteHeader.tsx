@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import LogoMark from "./LogoMark";
 import AccountMenu from "./AccountMenu";
+import { Semn, type NumeSemn } from "./Semne";
 import { pick } from "@/lib/locales";
 
 /**
@@ -31,64 +32,14 @@ type NavItem = {
   href: string;
   label: string;
   testid: string;
-  /** semnul desenat în fața etichetei (vezi `SEMNE_MENIU`) */
-  icon?: keyof typeof SEMNE_MENIU;
+  /** semnul desenat în fața etichetei (vezi `Semne.tsx`) */
+  icon?: NumeSemn;
   /** prezenta lor face intrarea sa se comporte ca dropdown */
   children?: SubItem[];
   submenuTestid?: string;
   /** latime dropdown pe calculator */
   wide?: boolean;
 };
-
-/**
- * Semnele din meniu, cerute de client („Pictograme recomandate: Acasă —
- * house, Articole — newspaper…"). Desenate aici, cu linii simple, ca să nu
- * aducem o bibliotecă întreagă de pictograme pentru șapte semne.
- */
-const SEMNE_MENIU = {
-  acasa: ["M3 10.5 12 3l9 7.5", "M5 9.5V21h14V9.5", "M10 21v-6h4v6"],
-  articole: [
-    "M3 5h12v15H4a1 1 0 0 1-1-1z",
-    "M15 9h5v9a2 2 0 0 1-2 2h-3",
-    "M6 9h6M6 13h6M6 17h4",
-  ],
-  cupa: [
-    "M7 4h10v4a5 5 0 0 1-10 0z",
-    "M7 5H4v1.5A3.5 3.5 0 0 0 7.5 10",
-    "M17 5h3v1.5A3.5 3.5 0 0 1 16.5 10",
-    "M12 13v4M8.5 20h7",
-  ],
-  oameni: [
-    "M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7",
-    "M2.5 20c0-3.3 2.9-5.5 6.5-5.5s6.5 2.2 6.5 5.5",
-    "M17 5.2a3.2 3.2 0 0 1 0 6.1",
-    "M18.5 14.4c2 .7 3 2.3 3 5.6",
-  ],
-  ciocanel: ["M12.5 3.5 8 8l4.5 4.5L17 8z", "m10.2 10.2-6 6", "M3 21h9"],
-  eticheta: ["M3 3h8l10 10-8 8L3 11z", "M7.5 7.5h.01"],
-  sacosa: ["M6 7h12l1 13H5z", "M9 10V6a3 3 0 0 1 6 0v4"],
-} as const;
-
-function SemnMeniu({ name }: { name: keyof typeof SEMNE_MENIU }) {
-  return (
-    <svg
-      width="17"
-      height="17"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.9"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      className="shrink-0"
-    >
-      {SEMNE_MENIU[name].map((d) => (
-        <path key={d} d={d} />
-      ))}
-    </svg>
-  );
-}
 
 /** Linkuri catre site-uri externe (submeniul Concursuri), venite din DB. */
 export type ExternalNavLink = {
@@ -366,7 +317,7 @@ export default function SiteHeader({
                   aria-expanded={openMenu === item.testid}
                   className={clasaMeniu(item)}
                 >
-                  {item.icon && <SemnMeniu name={item.icon} />}
+                  {item.icon && <Semn name={item.icon} />}
                   {item.label}
                   <Chevron open={openMenu === item.testid} />
                 </button>
@@ -447,7 +398,7 @@ export default function SiteHeader({
                   data-testid={item.testid}
                   className={clasaMeniu(item)}
                 >
-                  {item.icon && <SemnMeniu name={item.icon} />}
+                  {item.icon && <Semn name={item.icon} />}
                   {item.label}
                 </Link>
               </li>

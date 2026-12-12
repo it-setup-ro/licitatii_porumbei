@@ -18,7 +18,8 @@
     "shareCopied": "Link kopiert",
     "shareWhatsapp": "WhatsApp",
     "shareFacebook": "Facebook",
-    "shareCopy": "Link kopieren"
+    "shareCopy": "Link kopieren",
+    "comeBack": "Schauen Sie bald wieder vorbei, es gibt immer Neues!"
   },
   "nav": {
     "auctions": "Auktionen",
@@ -218,7 +219,8 @@
     "boxHours": "Stunden",
     "boxMinutes": "Minuten",
     "boxSeconds": "Sekunden",
-    "bidRaisedCeiling": "Sie haben Ihr Höchstgebot auf {max} erhöht. Der Preis bleibt {price} — er steigt nur so weit, wie nötig ist, um die anderen zu überbieten."
+    "bidRaisedCeiling": "Sie haben Ihr Höchstgebot auf {max} erhöht. Der Preis bleibt {price} — er steigt nur so weit, wie nötig ist, um die anderen zu überbieten.",
+    "emptyCategory": "Derzeit gibt es keine Auktionen in dieser Kategorie."
   },
   "pigeon": {
     "ring": "Ringnummer",

@@ -18,7 +18,8 @@
     "shareCopied": "લિંક કૉપિ થઈ ગઈ",
     "shareWhatsapp": "WhatsApp",
     "shareFacebook": "Facebook",
-    "shareCopy": "લિંક કૉપિ કરો"
+    "shareCopy": "લિંક કૉપિ કરો",
+    "comeBack": "નવા સમાચાર માટે ટૂંક સમયમાં ફરી આવો!"
   },
   "nav": {
     "auctions": "હરાજીઓ",
@@ -218,7 +219,8 @@
     "boxHours": "કલાક",
     "boxMinutes": "મિનિટ",
     "boxSeconds": "સેકન્ડ",
-    "bidRaisedCeiling": "આપે આપની મહત્તમ મર્યાદા {max} કરી છે. કિંમત {price} જ રહે છે — તે ફક્ત બીજાઓથી આગળ નીકળવા માટે જરૂરી હોય તેટલી જ વધે છે."
+    "bidRaisedCeiling": "આપે આપની મહત્તમ મર્યાદા {max} કરી છે. કિંમત {price} જ રહે છે — તે ફક્ત બીજાઓથી આગળ નીકળવા માટે જરૂરી હોય તેટલી જ વધે છે.",
+    "emptyCategory": "આ શ્રેણીમાં હાલ કોઈ હરાજી નથી."
   },
   "pigeon": {
     "ring": "રિંગ નંબર",

@@ -4,6 +4,8 @@ import { getTranslations, getLocale, setRequestLocale } from "next-intl/server";
 import { prisma } from "@/lib/db";
 import { formatMoney } from "@/lib/money";
 import { Link } from "@/i18n/navigation";
+import PageHeader from "@/components/PageHeader";
+import { Porumbel } from "@/components/Semne";
 
 export const dynamic = "force-dynamic";
 
@@ -15,6 +17,7 @@ export default async function FixedPricePage({
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("fixed");
+  const tc = await getTranslations("common");
   const currentLocale = await getLocale();
 
   // Întâi cei de vânzare, apoi cei vânduți — fiecare grup cu cei mai noi primii.
@@ -40,13 +43,17 @@ export default async function FixedPricePage({
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10">
-      <h1 className="font-display text-3xl font-bold">{t("title")}</h1>
-      <p className="mt-2 text-ink/70">{t("subtitle")}</p>
+      <PageHeader title={t("title")} intro={t("subtitle")} icon="eticheta" />
 
       {lots.length === 0 ? (
-        <p className="mt-10 text-ink/50" data-testid="fixed-empty">
-          {t("empty")}
-        </p>
+        <div
+          className="rounded-3xl border border-line-blue bg-ivory-soft py-20 text-center"
+          data-testid="fixed-empty"
+        >
+          <Porumbel className="mx-auto mb-4 text-wing-blue/35" />
+          <p className="text-lg font-semibold text-ink">{t("empty")}</p>
+          <p className="mt-1 text-ink-soft">{tc("comeBack")}</p>
+        </div>
       ) : (
         <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {lots.map((lot) => {
@@ -57,7 +64,7 @@ export default async function FixedPricePage({
                 key={lot.id}
                 href={`/auctions/${lot.id}`}
                 data-testid="fixed-card"
-                className="card-hover block overflow-hidden rounded-2xl border border-ink/10 bg-white"
+                className="card-hover block overflow-hidden rounded-2xl border border-line-blue bg-white"
               >
                 <div className="relative aspect-[4/3] bg-white">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -68,7 +75,7 @@ export default async function FixedPricePage({
                   />
                   <span
                     className={`absolute start-3 top-3 rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wide ${
-                      sold ? "bg-ink/70 text-ivory" : "bg-wing-orange text-white"
+                      sold ? "bg-ink/75 text-ivory" : "bg-wing-orange text-white"
                     }`}
                   >
                     {sold ? t("sold") : t("title")}
@@ -76,7 +83,7 @@ export default async function FixedPricePage({
                 </div>
                 <div className="space-y-2 p-4">
                   <h2 className="font-display text-lg font-bold leading-snug">{title}</h2>
-                  <p className="text-xs text-ink/60">
+                  <p className="text-xs text-ink-soft">
                     {lot.pigeon.ringNumber}
                     {lot.pigeon.strain ? ` · ${lot.pigeon.strain}` : ""}
                   </p>

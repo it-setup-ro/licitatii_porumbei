@@ -5,6 +5,8 @@ import SaleCard from "@/components/SaleCard";
 import AuctionCard from "@/components/AuctionCard";
 import { cardInclude, toCardData, LOTURI_PORNITE, type AuctionWithCard } from "@/lib/queries";
 import { getSaleCards } from "@/lib/sale-cards";
+import PageHeader from "@/components/PageHeader";
+import { Semn, Porumbel } from "@/components/Semne";
 
 export const dynamic = "force-dynamic";
 
@@ -94,47 +96,74 @@ export default async function AuctionsPage({
     });
   }
 
+  /* Clientul: „transformă filtrele existente în trei butoane vizibile… adaugă
+     iconițe specifice fiecărei categorii". Aceleași trei file, doar mai mari
+     și cu un semn în față. */
   const tabs = [
-    { key: "LIVE", label: t("statusLive") },
-    { key: "SCHEDULED", label: t("statusScheduled") },
-    { key: "CLOSED", label: t("statusClosed") },
-  ];
+    { key: "LIVE", label: t("statusLive"), icon: "unde" },
+    { key: "SCHEDULED", label: t("statusScheduled"), icon: "ceas" },
+    { key: "CLOSED", label: t("statusClosed"), icon: "bifa" },
+  ] as const;
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10">
-      <h1 className="font-display text-3xl font-bold">{ts("sectionTitle")}</h1>
-      <p className="mb-6 mt-1 text-sm text-ink/60">{ts("sectionIntro")}</p>
-
-      <div className="mb-6 flex flex-wrap items-center gap-3">
-        <div className="flex gap-1 rounded-full border border-ink/15 p-1">
+      <PageHeader title={ts("sectionTitle")} intro={ts("sectionIntro")} icon="ciocanel">
+        <div className="flex flex-wrap items-center gap-2">
           {tabs.map((tab) => (
             <a
               key={tab.key}
               href={`?status=${tab.key}${q ? `&q=${encodeURIComponent(q)}` : ""}`}
               data-testid={`tab-${tab.key.toLowerCase()}`}
-              className={`rounded-full px-4 py-1.5 text-sm font-semibold ${
-                status === tab.key ? "bg-ink text-ivory" : "hover:bg-ink/5"
+              className={`flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold shadow-sm transition-colors ${
+                status === tab.key
+                  ? "bg-ink text-ivory ring-2 ring-wing-orange"
+                  : "border border-line-blue bg-white text-ink hover:border-wing-blue hover:bg-sky-soft"
               }`}
             >
+              <Semn name={tab.icon} size={16} />
               {tab.label}
             </a>
           ))}
+          <form className="relative ms-auto" method="get">
+            <input type="hidden" name="status" value={status} />
+            <input
+              name="q"
+              defaultValue={q}
+              placeholder={tc("search")}
+              data-testid="search-input"
+              className="w-full min-w-56 rounded-full border border-line-blue bg-white py-2.5 ps-4 pe-10 text-sm outline-none transition-colors focus:border-wing-blue sm:w-64"
+            />
+            <span className="pointer-events-none absolute end-3.5 top-1/2 -translate-y-1/2 text-wing-blue/70">
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                aria-hidden="true"
+              >
+                <circle cx="11" cy="11" r="7" />
+                <path d="m20 20-3.5-3.5" />
+              </svg>
+            </span>
+          </form>
         </div>
-        <form className="ms-auto" method="get">
-          <input type="hidden" name="status" value={status} />
-          <input
-            name="q"
-            defaultValue={q}
-            placeholder={tc("search")}
-            data-testid="search-input"
-            className="w-56 rounded-full border border-ink/15 bg-white px-4 py-2 text-sm outline-none focus:border-wing-blue"
-          />
-        </form>
-      </div>
+      </PageHeader>
 
       {carduri.length === 0 && porumbei.length === 0 ? (
-        <div className="py-16 text-center" data-testid="no-results">
-          <p className="text-ink/60">{q ? t("noSearchResults", { q }) : tc("none")}</p>
+        <div
+          className="rounded-3xl border border-line-blue bg-ivory-soft py-20 text-center"
+          data-testid="no-results"
+        >
+          {/* clientul: „înlocuiți liniuța existentă cu o ilustrație elegantă" */}
+          <Porumbel className="mx-auto mb-4 text-wing-blue/35" />
+          {/* Clientul: „înlocuiți liniuța existentă" — era `common.none`, adică „—". */}
+          <p className="text-lg font-semibold text-ink">
+            {q ? t("noSearchResults", { q }) : t("emptyCategory")}
+          </p>
+          <p className="mt-1 text-ink-soft">{tc("comeBack")}</p>
           {/* Porumbelul căutat poate fi într-o altă filă. În loc să-l lăsăm pe om
               să încerce filele pe rând, îi spunem unde e și îl ducem acolo. */}
           {q &&

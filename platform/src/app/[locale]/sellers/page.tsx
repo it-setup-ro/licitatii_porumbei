@@ -3,6 +3,8 @@ import { Link } from "@/i18n/navigation";
 import { prisma } from "@/lib/db";
 import StarRating from "@/components/StarRating";
 import { pick } from "@/lib/locales";
+import PageHeader from "@/components/PageHeader";
+import { Porumbel } from "@/components/Semne";
 
 export const dynamic = "force-dynamic";
 
@@ -26,6 +28,7 @@ export default async function SellersPage({
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("sellers");
+  const tc = await getTranslations("common");
   const th = await getTranslations("home");
   const currentLocale = await getLocale();
 
@@ -168,15 +171,19 @@ export default async function SellersPage({
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10">
-      <h1 className="font-display text-3xl font-bold sm:text-4xl" data-testid="sellers-title">
-        {t("title")}
-      </h1>
-      <p className="mt-2 max-w-2xl text-ink/70">{t("intro")}</p>
+      <PageHeader
+        title={t("title")}
+        intro={t("intro")}
+        icon="oameni"
+        testid="sellers-title"
+      />
 
       {cards.length === 0 ? (
-        <p className="mt-10 rounded-2xl border border-ink/10 bg-white p-8 text-center text-ink/60">
-          {t("empty")}
-        </p>
+        <div className="rounded-3xl border border-line-blue bg-ivory-soft py-20 text-center">
+          <Porumbel className="mx-auto mb-4 text-wing-blue/35" />
+          <p className="text-lg font-semibold text-ink">{t("empty")}</p>
+          <p className="mt-1 text-ink-soft">{tc("comeBack")}</p>
+        </div>
       ) : (
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {cards.map((b) => (
@@ -184,7 +191,7 @@ export default async function SellersPage({
               key={b.key}
               href={b.href}
               data-testid="seller-card"
-              className="card-hover overflow-hidden rounded-2xl border border-ink/10 bg-white"
+              className="card-hover overflow-hidden rounded-2xl border border-line-blue bg-white"
             >
               {b.photo ? (
                 // eslint-disable-next-line @next/next/no-img-element
@@ -205,7 +212,7 @@ export default async function SellersPage({
                   {b.name}
                 </p>
                 {b.place && (
-                  <p className="mt-1 text-sm text-ink/60" data-testid="seller-card-city">
+                  <p className="mt-1 text-sm text-ink-soft" data-testid="seller-card-city">
                     ⌂ {b.place}
                   </p>
                 )}
@@ -217,7 +224,7 @@ export default async function SellersPage({
                     </span>
                   </span>
                 )}
-                {b.bio && <p className="mt-2 line-clamp-2 text-sm text-ink/70">{b.bio}</p>}
+                {b.bio && <p className="mt-2 line-clamp-2 text-sm text-ink-soft">{b.bio}</p>}
                 <p className="mt-3 text-sm font-semibold text-wing-blue">
                   {b.live > 0 ? th("lotsAtAuction", { count: b.live }) : t("noLive")}
                 </p>

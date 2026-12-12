@@ -4,6 +4,8 @@ import { formatMoney } from "@/lib/money";
 import { Link } from "@/i18n/navigation";
 import AddToCartButton from "@/components/AddToCartButton";
 import { pick } from "@/lib/locales";
+import PageHeader from "@/components/PageHeader";
+import { Semn } from "@/components/Semne";
 
 export const dynamic = "force-dynamic";
 
@@ -19,6 +21,7 @@ export default async function ProductsPage({
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("products");
+  const tc = await getTranslations("common");
   const currentLocale = await getLocale();
   const sp = await searchParams;
 
@@ -31,15 +34,16 @@ export default async function ProductsPage({
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10">
-      <h1 className="font-display text-3xl font-bold">{t("title")}</h1>
-      <p className="mt-2 text-ink/70">{t("subtitle")}</p>
+      <PageHeader title={t("title")} intro={t("subtitle")} icon="sacosa" />
 
-      <div className="mt-6 flex flex-wrap gap-2">
+      <div className="-mt-2 mb-8 flex flex-wrap gap-2">
         <Link
           href="/products"
           data-testid="cat-all"
-          className={`rounded-full px-4 py-1.5 text-sm font-semibold ${
-            !cat ? "bg-ink text-ivory" : "border border-ink/15 bg-white hover:border-ink/40"
+          className={`rounded-full px-5 py-2 text-sm font-semibold shadow-sm transition-colors ${
+            !cat
+              ? "bg-ink text-ivory ring-2 ring-wing-orange"
+              : "border border-line-blue bg-white hover:border-wing-blue hover:bg-sky-soft"
           }`}
         >
           {t("all")}
@@ -49,8 +53,10 @@ export default async function ProductsPage({
             key={c}
             href={`/products?cat=${c}`}
             data-testid={`cat-${c.toLowerCase()}`}
-            className={`rounded-full px-4 py-1.5 text-sm font-semibold ${
-              cat === c ? "bg-ink text-ivory" : "border border-ink/15 bg-white hover:border-ink/40"
+            className={`rounded-full px-5 py-2 text-sm font-semibold shadow-sm transition-colors ${
+              cat === c
+                ? "bg-ink text-ivory ring-2 ring-wing-orange"
+                : "border border-line-blue bg-white hover:border-wing-blue hover:bg-sky-soft"
             }`}
           >
             {t(`category${c}` as "categoryFEED")}
@@ -59,9 +65,19 @@ export default async function ProductsPage({
       </div>
 
       {products.length === 0 ? (
-        <p className="mt-10 text-ink/50" data-testid="products-empty">
-          {t("empty")}
-        </p>
+        <div
+          className="rounded-3xl border border-line-blue bg-ivory-soft py-20 text-center"
+          data-testid="products-empty"
+        >
+          <Semn
+            name="sacosa"
+            size={72}
+            strokeWidth={1.2}
+            className="mx-auto mb-4 text-wing-blue/30"
+          />
+          <p className="text-lg font-semibold text-ink">{t("empty")}</p>
+          <p className="mt-1 text-ink-soft">{tc("comeBack")}</p>
+        </div>
       ) : (
         <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {products.map((p) => {
@@ -70,7 +86,7 @@ export default async function ProductsPage({
             return (
               <div
                 key={p.id}
-                className="flex flex-col overflow-hidden rounded-2xl border border-ink/10 bg-white"
+                className="flex flex-col overflow-hidden rounded-2xl border border-line-blue bg-white"
                 data-testid="product-card"
               >
                 <Link href={`/products/${p.slug}`} className="block">
@@ -92,7 +108,7 @@ export default async function ProductsPage({
                       {name}
                     </h2>
                   </Link>
-                  {desc && <p className="line-clamp-2 text-sm text-ink/60">{desc}</p>}
+                  {desc && <p className="line-clamp-2 text-sm text-ink-soft">{desc}</p>}
                   <div className="mt-auto pt-2">
                     <p className="text-xl font-bold text-wing-orange">
                       {formatMoney(p.priceCents, p.currency, currentLocale)}
