@@ -144,6 +144,12 @@ node scripts/check-locale.cjs --all      # aceleași chei în toate limbile
   `aspect-square` de 234 px devenea 520. Rama primește `relative`, poza `absolute inset-0
   h-full w-full`. Se vede cu: caută elementele cu `aspect-ratio` calculat și compară
   înălțimea reală cu lățime × raport.
+- **Legătura care acoperă un card** (`absolute inset-0`) nu e deasupra doar pentru că
+  e scrisă prima: o ramă `relative` din card (rama pozei) e element poziționat și
+  se desenează peste ea, iar clicul pe mijlocul cardului nu mai duce nicăieri — a
+  picat `butoane-admin`, care intră pe produs cu `product-card.first().click()`.
+  Legătura primește `z-10`, butoanele dinăuntru `z-20`. Se vede cu
+  `document.elementFromPoint` în centrul cardului: trebuie să iasă `A`.
 - Baza e2e e comună: testele nu se bazează pe ce apare „primul" într-o listă.
 - Screenshot-urile din Browser pane ies des goale → `get_page_text` sau JS.
 - **Cronometrul și ora**: SSR și browserul nu pot afișa aceeași secundă →

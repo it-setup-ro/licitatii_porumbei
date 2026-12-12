@@ -64,12 +64,15 @@ export default function ProductCard({
   );
 
   // Legătura care acoperă cardul: clientul vrea să se intre pe produs atât de
-  // pe poză, cât și de pe denumire. Butonul de coș stă deasupra ei (z-10).
+  // pe poză, cât și de pe denumire. Trebuie să fie `z-10`, nu doar așezată
+  // ultima: rama pozei e `relative`, deci pozitionată, și altfel desenează
+  // poza peste legătură — clicul pe mijlocul cardului nu mai mergea nicăieri.
+  // Butonul de coș stă deasupra legăturii (z-20).
   const legatura = (
     <Link
       href={`/products/${p.slug}`}
       aria-label={p.name}
-      className="absolute inset-0 z-0 rounded-2xl focus-visible:ring-2 focus-visible:ring-wing-blue"
+      className="absolute inset-0 z-10 rounded-2xl focus-visible:ring-2 focus-visible:ring-wing-blue"
     />
   );
 
@@ -93,7 +96,7 @@ export default function ProductCard({
           <h2 className="font-display mt-2 text-lg font-bold leading-snug text-ink">{p.name}</h2>
           {p.desc && <p className="mt-1 line-clamp-2 text-sm text-ink-soft">{p.desc}</p>}
         </div>
-        <div className="relative z-10 flex shrink-0 flex-col justify-center gap-2 sm:w-72 sm:items-end">
+        <div className="relative z-20 flex shrink-0 flex-col justify-center gap-2 sm:w-72 sm:items-end">
           <Pret priceLabel={p.priceLabel} equivLabel={p.equivLabel} />
           <Stoc stock={p.stock} label={p.stockLabel} />
           <div className="mt-1 w-full">
@@ -127,7 +130,7 @@ export default function ProductCard({
         <div className="mt-auto space-y-2 pt-2">
           <Pret priceLabel={p.priceLabel} equivLabel={p.equivLabel} />
           <Stoc stock={p.stock} label={p.stockLabel} />
-          <div className="relative z-10">
+          <div className="relative z-20">
             <AddToCartButton productId={p.id} stock={p.stock} compact />
           </div>
         </div>
