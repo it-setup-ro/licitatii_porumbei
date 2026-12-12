@@ -55,8 +55,8 @@ export default async function SaleCard({
     sale.status === "LIVE"
       ? { label: t("statusLIVE"), cls: "bg-wing-red text-white" }
       : sale.status === "SCHEDULED"
-        ? { label: t("statusUPCOMING"), cls: "bg-wing-blue text-white" }
-        : { label: t("statusCLOSED"), cls: "bg-ink/70 text-ivory" };
+        ? { label: t("statusUPCOMING"), cls: "bg-wing-orange text-white" }
+        : { label: t("statusCLOSED"), cls: "bg-ink/75 text-ivory" };
 
   // licitație care n-a început: perioada întreagă, fără numărul de porumbei
   const viitoare = sale.status === "SCHEDULED";
@@ -74,7 +74,7 @@ export default async function SaleCard({
     <Link
       href={`/sales/${sale.slug}`}
       data-testid="sale-card"
-      className={`card-hover overflow-hidden rounded-2xl border border-ink/10 bg-white ${
+      className={`card-hover overflow-hidden rounded-2xl border border-line-blue bg-white ${
         // pe calculator cardul nu mai creste in inaltime: ramane la forma lui,
         // altfel poza pluteste intr-o rama goala (vezi AuctionCard)
         mare ? "flex flex-col sm:min-h-[72vh] lg:min-h-0" : "block"

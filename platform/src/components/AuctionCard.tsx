@@ -60,12 +60,12 @@ export default async function AuctionCard({
       ? { label: t("statusLive"), cls: "bg-wing-red text-white" }
       : auction.status === "SCHEDULED"
         ? { label: t("statusScheduled"), cls: "bg-wing-blue text-white" }
-        : { label: t("statusClosed"), cls: "bg-ink/70 text-ivory" };
+        : { label: t("statusClosed"), cls: "bg-ink/75 text-ivory" };
 
   return (
     <Link
       href={`/auctions/${auction.id}`}
-      className={`card-hover overflow-hidden rounded-2xl border border-ink/10 bg-white ${
+      className={`card-hover overflow-hidden rounded-2xl border border-line-blue bg-white ${
         // pe tableta cardul umple ecranul, cum a cerut clientul; pe calculator
         // un card de 550 px lat si 780 inalt devenea un turn cu poza plutind
         // intr-o rama goala, de unde „pe calculator pare intins"
