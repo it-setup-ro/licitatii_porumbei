@@ -8,7 +8,7 @@ import { intlLocale } from "@/lib/locales";
 import { platformFormat } from "@/lib/platform-time";
 
 /**
- * Istoricul ofertelor, ca pe pipa.be: se vad ultimele cateva, iar restul se
+ * Istoricul ofertelor: se vad ultimele cinci, iar restul se
  * desfasoara in pagina la apasarea butonului. Pe o licitatie cu 60 de oferte,
  * lista completa ar impinge tot restul paginii in jos.
  *
@@ -16,7 +16,9 @@ import { platformFormat } from "@/lib/platform-time";
  * intreg al unui ofertant.
  */
 
-const VISIBLE = 3;
+/* Clientul: „se vor afisa initial ultimele cinci oferte, iar dedesubt butonul
+   «Vezi toate ofertele»". */
+const VISIBLE = 5;
 
 export type BidRow = {
   id: string;
@@ -88,7 +90,7 @@ export default function BidHistory({
 
   if (rows.length === 0) {
     return (
-      <p className="text-sm text-ink/50" data-testid="bid-history-empty">
+      <p className="text-sm text-ink-soft" data-testid="bid-history-empty">
         {t("noBidsYet")}
       </p>
     );
@@ -98,12 +100,16 @@ export default function BidHistory({
 
   return (
     <div data-testid="bid-history">
-      <div className="overflow-hidden rounded-2xl border border-ink/10 bg-white">
+      <div className="overflow-hidden rounded-xl border border-line-blue bg-white">
         <table className="w-full text-sm">
           <tbody>
             {shown.map((b) => (
-              <tr key={b.id} className="border-b border-ink/5 last:border-0" data-testid="bid-row">
-                <td className="px-4 py-2.5 font-medium">
+              <tr
+                key={b.id}
+                className="border-b border-line-blue/60 last:border-0 odd:bg-sky-soft/50"
+                data-testid="bid-row"
+              >
+                <td className="px-4 py-2.5 font-medium text-ink">
                   {b.name}
                   {b.leading && live && (
                     <span className="ms-2 rounded bg-wing-blue/10 px-1.5 py-0.5 text-xs font-bold text-wing-blue">
@@ -111,15 +117,15 @@ export default function BidHistory({
                     </span>
                   )}
                 </td>
-                <td className="px-4 py-2.5 font-semibold">
+                <td className="px-4 py-2.5 font-semibold text-ink">
                   {b.amount}
                   {b.auto && (
-                    <span className="ms-2 text-xs font-normal text-ink/50" data-testid="bid-auto">
+                    <span className="ms-2 text-xs font-normal text-ink-soft" data-testid="bid-auto">
                       {t("bidAuto")}
                     </span>
                   )}
                 </td>
-                <td className="px-4 py-2.5 text-end text-ink/50">{b.when}</td>
+                <td className="px-4 py-2.5 text-end text-ink-soft">{b.when}</td>
               </tr>
             ))}
           </tbody>
@@ -132,7 +138,7 @@ export default function BidHistory({
           onClick={() => setExpanded((v) => !v)}
           aria-expanded={expanded}
           data-testid="bid-history-toggle"
-          className="mt-2 rounded-lg px-3 py-2 text-sm font-semibold text-wing-blue hover:bg-wing-blue/10"
+          className="mt-3 w-full rounded-lg px-3 py-2 text-sm font-semibold text-wing-blue hover:bg-sky-soft"
         >
           {expanded ? t("hideAllBids") : t("showAllBids", { count: rows.length })}
         </button>

@@ -170,21 +170,23 @@ test.describe("Pedigree incarcat ca PDF", () => {
 });
 
 test.describe("Pagina lotului", () => {
-  test("ofertele: se vad ultimele trei, restul la buton", async ({ page }) => {
+  // Clientul, in macheta paginii porumbelului: „se vor afisa initial ultimele
+  // cinci oferte, iar dedesubt butonul «Vezi toate ofertele»". Erau trei.
+  test("ofertele: se vad ultimele cinci, restul la buton", async ({ page }) => {
     await deschidePorumbel(page, "Fulger Albastru");
     await page.waitForURL(/\/auctions\/[a-z0-9]+$/);
 
-    await expect(page.getByTestId("bid-row")).toHaveCount(3);
+    await expect(page.getByTestId("bid-row")).toHaveCount(5);
     const toggle = page.getByTestId("bid-history-toggle");
     await expect(toggle).toContainText("Vezi toate ofertele");
 
     // cate oferte are lotul depinde de testele rulate inainte — luam numarul din eticheta
     const total = Number((await toggle.innerText()).match(/\((\d+)\)/)![1]);
-    expect(total).toBeGreaterThan(3);
+    expect(total).toBeGreaterThan(5);
     await toggle.click();
     await expect(page.getByTestId("bid-row")).toHaveCount(total);
     await toggle.click();
-    await expect(page.getByTestId("bid-row")).toHaveCount(3);
+    await expect(page.getByTestId("bid-row")).toHaveCount(5);
   });
 
   test("pedigree-ul e o filă în galerie, iar pretul e inaintea descrierii", async ({ page }) => {

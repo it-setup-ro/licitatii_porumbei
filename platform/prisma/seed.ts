@@ -249,6 +249,32 @@ async function main() {
         isLeading: false,
         createdAt: new Date(now - 2 * D - 3_600_000),
       },
+      // Inca trei, ca istoricul sa aiba ce ascunde sub „Vezi toate ofertele":
+      // pagina arata ultimele cinci.
+      {
+        auctionId: a1.id,
+        bidderId: buyer2.id,
+        amountCents: 29_000,
+        maxAmountCents: 29_000,
+        isLeading: false,
+        createdAt: new Date(now - 2 * D - 3_000_000),
+      },
+      {
+        auctionId: a1.id,
+        bidderId: buyer1.id,
+        amountCents: 30_000,
+        maxAmountCents: 30_000,
+        isLeading: false,
+        createdAt: new Date(now - 2 * D - 2_400_000),
+      },
+      {
+        auctionId: a1.id,
+        bidderId: buyer2.id,
+        amountCents: 31_000,
+        maxAmountCents: 31_000,
+        isLeading: false,
+        createdAt: new Date(now - 2 * D - 1_800_000),
+      },
       {
         auctionId: a1.id,
         bidderId: buyer1.id,
