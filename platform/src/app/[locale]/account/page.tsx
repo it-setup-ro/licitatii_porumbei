@@ -1,4 +1,5 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import PageHeader from "@/components/PageHeader";
 import { redirect } from "@/i18n/navigation";
 import { getCurrentUser } from "@/lib/auth";
 import { getSettings } from "@/lib/settings";
@@ -31,32 +32,33 @@ export default async function AccountPage({
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-10">
-      <h1 className="font-display mb-6 text-3xl font-bold">{t("title")}</h1>
-      <AccountNav active="profile" />
+      <PageHeader title={t("title")} icon="oameni">
+        <AccountNav active="profile" />
+      </PageHeader>
 
       <div className="mt-6 space-y-6">
-        <div className="rounded-2xl border border-ink/10 bg-white p-6">
+        <div className="rounded-2xl border border-line-blue bg-white p-6">
           <h2 className="font-display text-xl font-bold">{t("profile")}</h2>
           <dl className="mt-4 grid gap-3 text-sm sm:grid-cols-2">
             <div>
-              <dt className="text-ink/50">Nume / Name</dt>
+              <dt className="text-ink-soft">Nume / Name</dt>
               <dd className="font-semibold" data-testid="profile-name">
                 {user!.name}
               </dd>
             </div>
             <div>
-              <dt className="text-ink/50">E-mail</dt>
+              <dt className="text-ink-soft">E-mail</dt>
               <dd className="font-semibold">{user!.email}</dd>
             </div>
             {user!.nickname && (
               <div>
-                <dt className="text-ink/50">{t("nicknameLabel")}</dt>
+                <dt className="text-ink-soft">{t("nicknameLabel")}</dt>
                 <dd className="font-semibold">{user!.nickname}</dd>
               </div>
             )}
             {settings.accountApprovalRequired && (
               <div>
-                <dt className="text-ink/50">{t("statusLabel")}</dt>
+                <dt className="text-ink-soft">{t("statusLabel")}</dt>
                 <dd className="font-semibold" data-testid="profile-account-status">
                   {statusLabel}
                 </dd>
@@ -81,7 +83,7 @@ export default async function AccountPage({
 
         {/* Statutul de vânzător — doar cât fluxul crescătorilor e pornit din Setări */}
         {settings.breederSelfServiceEnabled && (
-          <div className="rounded-2xl border border-ink/10 bg-white p-6" data-testid="seller-status">
+          <div className="rounded-2xl border border-line-blue bg-white p-6" data-testid="seller-status">
             {user!.role === "ADMIN" ? (
               <p className="font-semibold text-wing-blue" data-testid="seller-admin-note">
                 {t("adminCanSell")}

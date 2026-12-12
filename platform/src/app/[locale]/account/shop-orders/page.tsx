@@ -1,4 +1,6 @@
 import { getTranslations, getLocale, setRequestLocale } from "next-intl/server";
+import Gol from "@/components/Gol";
+import PageHeader from "@/components/PageHeader";
 import { redirect, Link } from "@/i18n/navigation";
 import { prisma } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth";
@@ -28,27 +30,26 @@ export default async function ShopOrdersPage({
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-10">
-      <h1 className="font-display mb-6 text-3xl font-bold">{t("myOrders")}</h1>
-      <AccountNav active="shop" />
+      <PageHeader title={t("myOrders")} icon="camion">
+        <AccountNav active="shop" />
+      </PageHeader>
 
       {orders.length === 0 ? (
-        <p className="mt-10 text-ink/50" data-testid="no-shop-orders">
-          {t("empty")}
-        </p>
+        <Gol text={t("empty")} testid="no-shop-orders" />
       ) : (
         <div className="mt-6 space-y-3" data-testid="shop-orders-list">
           {orders.map((o) => (
             <Link
               key={o.id}
               href={`/account/shop-orders/${o.id}`}
-              className="card-hover flex items-center justify-between rounded-2xl border border-ink/10 bg-white p-5"
+              className="card-hover flex items-center justify-between rounded-2xl border border-line-blue bg-white p-5"
               data-testid="shop-order-row"
             >
               <div>
                 <p className="font-display font-bold">
                   {t("orderNumber", { id: o.id.slice(0, 8).toUpperCase() })}
                 </p>
-                <p className="text-sm text-ink/60">
+                <p className="text-sm text-ink-soft">
                   {o.items.length} × {t("product").toLowerCase()} ·{" "}
                   {formatMoney(o.totalCents, o.currency, currentLocale)}
                 </p>

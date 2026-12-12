@@ -1,4 +1,6 @@
 import { getTranslations, getLocale, setRequestLocale } from "next-intl/server";
+import Gol from "@/components/Gol";
+import PageHeader from "@/components/PageHeader";
 import { redirect, Link } from "@/i18n/navigation";
 import { prisma } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth";
@@ -59,18 +61,16 @@ export default async function BreederAuctionsPage({
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-10">
-      <h1 className="font-display mb-2 text-3xl font-bold">{t("title")}</h1>
-      <p className="mb-6 text-sm text-ink/60">{t("intro")}</p>
-      <BreederNav active="auctions" />
+      <PageHeader title={t("title")} intro={t("intro")} icon="cupa">
+        <BreederNav active="auctions" />
+      </PageHeader>
 
       {sales.length === 0 ? (
-        <p className="mt-10 text-ink/50" data-testid="breeder-no-auctions">
-          {t("noAuctions")}
-        </p>
+        <Gol text={t("noAuctions")} testid="breeder-no-auctions" />
       ) : (
         <div className="mt-6 space-y-6" data-testid="breeder-sales-list">
           {sales.map((s) => (
-            <section key={s.id} className="rounded-2xl border border-ink/10 bg-white p-6">
+            <section key={s.id} className="rounded-2xl border border-line-blue bg-white p-6">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <h2 className="font-display text-xl font-bold">{pick(currentLocale, s.titleRo, s.titleEn)}</h2>
                 {s.archivedAt === null && (
@@ -83,17 +83,17 @@ export default async function BreederAuctionsPage({
                   </Link>
                 )}
               </div>
-              <p className="mt-1 text-sm text-ink/60">{t("commission", { percent: s.commissionPercent })}</p>
+              <p className="mt-1 text-sm text-ink-soft">{t("commission", { percent: s.commissionPercent })}</p>
 
               {s.lots.length === 0 ? (
-                <p className="mt-4 text-sm text-ink/50">{t("noLots")}</p>
+                <p className="mt-4 text-sm text-ink-soft">{t("noLots")}</p>
               ) : (
                 <ul className="mt-4 divide-y divide-ink/5 text-sm">
                   {s.lots.map((l) => (
                     <li key={l.id} className="flex flex-wrap items-center justify-between gap-2 py-2.5">
                       <span className="font-semibold">{ts("lotTitle", { number: l.number })}</span>
-                      <span className="text-ink/60">{ts("pigeonsCount", { count: l._count.auctions })}</span>
-                      <span className="text-ink/60">
+                      <span className="text-ink-soft">{ts("pigeonsCount", { count: l._count.auctions })}</span>
+                      <span className="text-ink-soft">
                         {l.status === "CLOSED"
                           ? `${ts("endedAt")}: ${cand(l.endsAt)}`
                           : `${ts("startsAtLabel")}: ${cand(l.startsAt)}`}

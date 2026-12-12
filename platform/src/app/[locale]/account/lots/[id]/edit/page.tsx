@@ -1,4 +1,5 @@
 import { getFxInfo } from "@/lib/fx";
+import PageHeader from "@/components/PageHeader";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { redirect, Link } from "@/i18n/navigation";
@@ -54,7 +55,7 @@ export default async function EditLotPage({
     return (
       <div className="mx-auto max-w-2xl px-4 py-10">
         <p
-          className="rounded-2xl border border-ink/15 bg-white p-6 text-sm"
+          className="rounded-2xl border border-line-blue bg-white p-6 text-sm"
           data-testid="lot-locked"
         >
           {ta("lotLocked")}
@@ -111,10 +112,7 @@ export default async function EditLotPage({
       >
         ← {ta("myLots")}
       </Link>
-      <h1 className="font-display mb-1 text-3xl font-bold">{t("editTitle")}</h1>
-      <p className="mb-6 text-ink/60">
-        {p.name} · {p.ringNumber}
-      </p>
+      <PageHeader title={t("editTitle")} intro={`${p.name} · ${p.ringNumber}`} icon="grila" />
 
       <LotEditForm
         lot={lot}

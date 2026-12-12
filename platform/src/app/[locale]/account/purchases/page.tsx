@@ -1,4 +1,6 @@
 import { getTranslations, getLocale, setRequestLocale } from "next-intl/server";
+import Gol from "@/components/Gol";
+import PageHeader from "@/components/PageHeader";
 import { redirect, Link } from "@/i18n/navigation";
 import { getCurrentUser } from "@/lib/auth";
 import { prisma } from "@/lib/db";
@@ -24,24 +26,25 @@ export default async function PurchasesPage({ params }: { params: Promise<{ loca
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-10">
-      <h1 className="font-display mb-6 text-3xl font-bold">{t("purchases")}</h1>
-      <AccountNav active="purchases" />
+      <PageHeader title={t("purchases")} icon="sacosa">
+        <AccountNav active="purchases" />
+      </PageHeader>
       {orders.length === 0 ? (
-        <p className="mt-10 text-ink/50">{t("noPurchases")}</p>
+        <Gol text={t("noPurchases")} />
       ) : (
         <div className="mt-6 space-y-4" data-testid="purchases-list">
           {orders.map((o) => (
             <Link
               key={o.id}
               href={`/orders/${o.id}`}
-              className="card-hover flex items-center justify-between rounded-2xl border border-ink/10 bg-white p-5"
+              className="card-hover flex items-center justify-between rounded-2xl border border-line-blue bg-white p-5"
               data-testid="purchase-row"
             >
               <div>
                 <p className="font-display font-bold">
                   {o.auction.pigeon.name}
                 </p>
-                <p className="text-sm text-ink/60">
+                <p className="text-sm text-ink-soft">
                   {formatMoney(o.amountCents, o.currency, currentLocale)}
                 </p>
               </div>

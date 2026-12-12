@@ -140,8 +140,8 @@ export default function SellForm({
   }
 
   const input =
-    "mt-1 w-full rounded-xl border border-ink/20 bg-ivory-soft px-4 py-2.5 outline-none focus:border-wing-blue";
-  const section = "space-y-4 rounded-2xl border border-ink/10 bg-white p-6";
+    "mt-1 w-full rounded-xl border border-line-blue bg-ivory-soft px-4 py-2.5 outline-none focus:border-wing-blue";
+  const section = "space-y-4 rounded-2xl border border-line-blue bg-white p-6";
 
   return (
     <form onSubmit={submit} className="space-y-6" data-testid="sell-form">
@@ -186,7 +186,7 @@ export default function SellForm({
             placeholder={t("namePlaceholder")}
             className={input}
           />
-          <span className="text-xs text-ink/50">{t("nameHint")}</span>
+          <span className="text-xs text-ink-soft">{t("nameHint")}</span>
         </label>
       </section>
 
@@ -203,7 +203,7 @@ export default function SellForm({
             placeholder={t("taglinePlaceholder")}
             className={input}
           />
-          <span className="text-xs text-ink/50">{t("taglineHint")}</span>
+          <span className="text-xs text-ink-soft">{t("taglineHint")}</span>
         </label>
         <label className="block text-sm">
           <span className="font-medium">{t("descRo")}</span>
@@ -222,13 +222,13 @@ export default function SellForm({
             type="button"
             onClick={() => setShowEn(true)}
             data-testid="sf-add-en"
-            className="rounded-lg border border-ink/20 px-4 py-2.5 text-xs font-semibold hover:border-wing-blue"
+            className="rounded-lg border border-line-blue px-4 py-2.5 text-xs font-semibold hover:border-wing-blue"
           >
             + {t("addEnglish")}
           </button>
         ) : (
-          <div className="space-y-3 rounded-xl border border-ink/10 bg-ivory-soft p-4">
-            <p className="text-xs text-ink/60">{t("englishHint")}</p>
+          <div className="space-y-3 rounded-xl border border-line-blue bg-ivory-soft p-4">
+            <p className="text-xs text-ink-soft">{t("englishHint")}</p>
             <label className="block text-sm">
               <span className="font-medium">{tp("tagline")} (EN)</span>
               <input
@@ -266,10 +266,10 @@ export default function SellForm({
             allowPdf
             label={tp("pedigree")}
           />
-          <p className="mt-1 text-xs text-ink/50">{t("pedigreeHint")}</p>
+          <p className="mt-1 text-xs text-ink-soft">{t("pedigreeHint")}</p>
         </div>
 
-        <div className="border-t border-ink/10 pt-4" data-testid="sf-photos-picker">
+        <div className="border-t border-line-blue pt-4" data-testid="sf-photos-picker">
           <MediaPicker
             value={photos}
             onChange={setPhotos}
@@ -279,7 +279,7 @@ export default function SellForm({
           />
         </div>
 
-        <div className="border-t border-ink/10 pt-4" data-testid="sf-videos-picker">
+        <div className="border-t border-line-blue pt-4" data-testid="sf-videos-picker">
           <MediaPicker
             value={videos}
             onChange={setVideos}
@@ -312,7 +312,7 @@ export default function SellForm({
               onChange={(e) => set("offeredBy", e.target.value)}
               className={input}
             />
-            <span className="text-xs text-ink/50">{t("offeredByHint")}</span>
+            <span className="text-xs text-ink-soft">{t("offeredByHint")}</span>
           </label>
         </div>
       </section>
@@ -325,7 +325,7 @@ export default function SellForm({
         <div
           role="radiogroup"
           aria-label={t("saleModeLabel")}
-          className="flex gap-1 rounded-full border border-ink/15 p-1 text-sm"
+          className="flex gap-1 rounded-full border border-line-blue p-1 text-sm"
         >
           {(["AUCTION", "FIXED"] as const).map((m) => (
             <button
@@ -360,7 +360,7 @@ export default function SellForm({
             required
             min={minStartCents / 100}
           />
-          <span className="text-xs text-ink/50">
+          <span className="text-xs text-ink-soft">
             {t("startPriceMin", { min: formatMoney(minStartCents, currency, locale) })}
           </span>
         </div>
@@ -376,20 +376,20 @@ export default function SellForm({
               testid="sf-reserve-price"
               inputClassName={input}
             />
-            <span className="text-xs text-ink/50">{t("reserveHint")}</span>
+            <span className="text-xs text-ink-soft">{t("reserveHint")}</span>
           </div>
         )}
-        <p className="text-xs text-ink/50" data-testid="sf-duration">
+        <p className="text-xs text-ink-soft" data-testid="sf-duration">
           {form.saleMode === "FIXED" ? t("fixedUntilSold") : t("duration", { days: durationDays })}
         </p>
       </section>
 
       {/* Restul informatiilor — pliate, ca formularul sa nu sperie */}
-      <details className="rounded-2xl border border-ink/10 bg-white" data-testid="sf-more">
+      <details className="rounded-2xl border border-line-blue bg-white" data-testid="sf-more">
         <summary className="cursor-pointer px-6 py-4 font-display text-xl font-bold">
           {t("moreSection")}
         </summary>
-        <div className="space-y-4 border-t border-ink/10 p-6">
+        <div className="space-y-4 border-t border-line-blue p-6">
           <div className="grid gap-3 sm:grid-cols-2">
             <label className="block text-sm">
               <span className="font-medium">{tp("color")}</span>
@@ -473,7 +473,7 @@ export default function SellForm({
                   { raceName: "", distanceKm: "", place: "", participants: "" },
                 ])
               }
-              className="mt-2 rounded-lg border border-ink/20 px-4 py-2.5 text-xs font-semibold hover:border-wing-blue"
+              className="mt-2 rounded-lg border border-line-blue px-4 py-2.5 text-xs font-semibold hover:border-wing-blue"
             >
               + {t("addResult")}
             </button>
@@ -534,12 +534,12 @@ export default function SellForm({
           </label>
 
           {/* Fisa detaliata, ca pe pipa — toate campurile optionale */}
-          <details className="rounded-xl border border-ink/10" data-testid="sf-traits">
+          <details className="rounded-xl border border-line-blue" data-testid="sf-traits">
             <summary className="cursor-pointer px-4 py-3 text-sm font-bold">
               {t("traitsSection")}
             </summary>
-            <div className="border-t border-ink/10 p-4">
-              <p className="mb-4 text-xs text-ink/50">{t("traitsHint")}</p>
+            <div className="border-t border-line-blue p-4">
+              <p className="mb-4 text-xs text-ink-soft">{t("traitsHint")}</p>
               <TraitsEditor value={traits} onChange={setTraits} />
             </div>
           </details>

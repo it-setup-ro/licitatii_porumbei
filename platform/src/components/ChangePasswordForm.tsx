@@ -50,7 +50,7 @@ export default function ChangePasswordForm() {
   };
 
   return (
-    <div className="rounded-2xl border border-ink/10 bg-white p-6" data-testid="change-password">
+    <div className="rounded-2xl border border-line-blue bg-white p-6" data-testid="change-password">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 className="font-display text-xl font-bold">{t("changeTitle")}</h2>
         {!open && (
@@ -60,7 +60,7 @@ export default function ChangePasswordForm() {
               setDone(false);
             }}
             data-testid="change-password-open"
-            className="rounded-xl border border-ink/20 px-4 py-2.5 text-sm font-semibold hover:border-wing-blue hover:text-wing-blue"
+            className="rounded-xl border border-line-blue px-4 py-2.5 text-sm font-semibold hover:border-wing-blue hover:text-wing-blue"
           >
             {t("changeButton")}
           </button>
@@ -119,7 +119,7 @@ export default function ChangePasswordForm() {
                 setOpen(false);
                 setError(null);
               }}
-              className="rounded-xl border border-ink/20 px-6 py-2.5 font-semibold hover:border-ink/40"
+              className="rounded-xl border border-line-blue px-6 py-2.5 font-semibold hover:border-ink/40"
             >
               {t("cancel")}
             </button>

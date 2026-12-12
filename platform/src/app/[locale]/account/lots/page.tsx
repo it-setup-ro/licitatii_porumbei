@@ -1,4 +1,5 @@
 import { getTranslations, getLocale, setRequestLocale } from "next-intl/server";
+import PageHeader from "@/components/PageHeader";
 import { redirect, Link } from "@/i18n/navigation";
 import { getCurrentUser } from "@/lib/auth";
 import { prisma } from "@/lib/db";
@@ -34,13 +35,14 @@ export default async function MyLotsPage({ params }: { params: Promise<{ locale:
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-10">
-      <h1 className="font-display mb-6 text-3xl font-bold">{t("myLots")}</h1>
-      <AccountNav active="lots" />
+      <PageHeader title={t("myLots")} icon="grila">
+        <AccountNav active="lots" />
+      </PageHeader>
       <div className="mt-6 space-y-3" data-testid="my-lots">
         {auctions.map((a) => (
           <div
             key={a.id}
-            className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-ink/10 bg-white p-4"
+            className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-line-blue bg-white p-4"
             data-testid="my-lot-row"
           >
             <div>
@@ -50,7 +52,7 @@ export default async function MyLotsPage({ params }: { params: Promise<{ locale:
               >
                 {a.pigeon.name}
               </Link>
-              <p className="text-sm text-ink/60">
+              <p className="text-sm text-ink-soft">
                 {a._count.bids > 0
                   ? formatMoney(a.currentPriceCents, a.currency, currentLocale)
                   : formatMoney(a.startPriceCents, a.currency, currentLocale)}{" "}
@@ -79,7 +81,7 @@ export default async function MyLotsPage({ params }: { params: Promise<{ locale:
               <Link
                 href={`/account/lots/${a.id}/edit`}
                 data-testid="my-lot-edit"
-                className="rounded-lg border border-ink/20 px-4 py-2.5 text-sm font-semibold hover:border-wing-blue hover:text-wing-blue"
+                className="rounded-lg border border-line-blue px-4 py-2.5 text-sm font-semibold hover:border-wing-blue hover:text-wing-blue"
               >
                 {t("editLot")}
               </Link>

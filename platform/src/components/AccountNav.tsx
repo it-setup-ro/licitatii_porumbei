@@ -27,8 +27,8 @@ export default async function AccountNav({ active }: { active: string }) {
           href={item.href}
           className={`rounded-full px-4 py-1.5 text-sm font-semibold ${
             active === item.key
-              ? "bg-ink text-ivory"
-              : "border border-ink/15 bg-white hover:border-ink/40"
+              ? "bg-wing-orange text-white shadow-sm"
+              : "border border-line-blue bg-white text-ink hover:border-wing-blue hover:bg-sky-soft/50"
           }`}
         >
           {item.label}

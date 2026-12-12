@@ -1,4 +1,5 @@
 import { getFxInfo } from "@/lib/fx";
+import PageHeader from "@/components/PageHeader";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { redirect } from "@/i18n/navigation";
 import { getCurrentUser } from "@/lib/auth";
@@ -21,7 +22,7 @@ export default async function SellPage({ params }: { params: Promise<{ locale: s
   if (!settings.breederSelfServiceEnabled && user!.role !== "ADMIN") {
     return (
       <div className="mx-auto max-w-2xl px-4 py-10">
-        <h1 className="font-display mb-6 text-3xl font-bold">{t("title")}</h1>
+        <PageHeader title={t("title")} icon="eticheta" />
         <p
           className="rounded-2xl border border-wing-blue/30 bg-wing-blue/5 p-5 text-sm"
           data-testid="sell-closed"
@@ -36,7 +37,7 @@ export default async function SellPage({ params }: { params: Promise<{ locale: s
 
   return (
     <div className="mx-auto max-w-2xl px-4 py-10">
-      <h1 className="font-display mb-6 text-3xl font-bold">{t("title")}</h1>
+      <PageHeader title={t("title")} icon="eticheta" />
       {!isApproved ? (
         <p className="rounded-2xl border border-wing-orange/40 bg-wing-orange/10 p-5 text-sm">
           {t("notApproved")}

@@ -13,7 +13,7 @@ export default function MarkAllReadButton() {
         router.refresh();
       }}
       data-testid="mark-all-read"
-      className="rounded-full border border-ink/15 px-4 py-1.5 text-sm font-semibold hover:border-ink/40"
+      className="rounded-full border border-line-blue px-4 py-1.5 text-sm font-semibold hover:border-ink/40"
     >
       {t("markAllRead")}
     </button>

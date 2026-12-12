@@ -45,7 +45,7 @@ export default function SellerProfileForm({
   };
 
   return (
-    <div className="mt-4 border-t border-ink/10 pt-4" data-testid="seller-profile">
+    <div className="mt-4 border-t border-line-blue pt-4" data-testid="seller-profile">
       {!open ? (
         <div className="flex flex-wrap items-center gap-3">
           <button
@@ -54,7 +54,7 @@ export default function SellerProfileForm({
               setDone(false);
             }}
             data-testid="sp-open"
-            className="rounded-xl border border-ink/20 px-4 py-2 text-sm font-semibold text-wing-blue hover:border-wing-blue"
+            className="rounded-xl border border-line-blue px-4 py-2 text-sm font-semibold text-wing-blue hover:border-wing-blue"
           >
             {t("editSellerProfile")}
           </button>
@@ -73,7 +73,7 @@ export default function SellerProfileForm({
               data-testid="sp-company"
               value={form.sellerCompany}
               onChange={(e) => setForm((f) => ({ ...f, sellerCompany: e.target.value }))}
-              className="mt-1 w-full rounded-xl border border-ink/20 bg-ivory-soft px-4 py-2.5 outline-none focus:border-wing-blue"
+              className="mt-1 w-full rounded-xl border border-line-blue bg-ivory-soft px-4 py-2.5 outline-none focus:border-wing-blue"
             />
           </label>
           <label className="block text-sm">
@@ -82,7 +82,7 @@ export default function SellerProfileForm({
               data-testid="sp-city"
               value={form.sellerCity}
               onChange={(e) => setForm((f) => ({ ...f, sellerCity: e.target.value }))}
-              className="mt-1 w-full rounded-xl border border-ink/20 bg-ivory-soft px-4 py-2.5 outline-none focus:border-wing-blue"
+              className="mt-1 w-full rounded-xl border border-line-blue bg-ivory-soft px-4 py-2.5 outline-none focus:border-wing-blue"
             />
           </label>
           <label className="block text-sm">
@@ -92,7 +92,7 @@ export default function SellerProfileForm({
               rows={3}
               value={form.sellerBio}
               onChange={(e) => setForm((f) => ({ ...f, sellerBio: e.target.value }))}
-              className="mt-1 w-full rounded-xl border border-ink/20 bg-ivory-soft px-4 py-2.5 outline-none focus:border-wing-blue"
+              className="mt-1 w-full rounded-xl border border-line-blue bg-ivory-soft px-4 py-2.5 outline-none focus:border-wing-blue"
             />
           </label>
           {error && <p className="text-sm text-wing-red">{t("sellerProfileError")}</p>}
@@ -108,7 +108,7 @@ export default function SellerProfileForm({
             <button
               type="button"
               onClick={() => setOpen(false)}
-              className="rounded-xl border border-ink/20 px-4 py-2.5 font-semibold"
+              className="rounded-xl border border-line-blue px-4 py-2.5 font-semibold"
             >
               {c("cancel")}
             </button>

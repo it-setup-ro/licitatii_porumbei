@@ -60,7 +60,7 @@ export default function ProfileForm({ initial }: { initial: ProfileData }) {
 
   const input = (k: string) =>
     `mt-1 w-full rounded-xl border bg-ivory-soft px-4 py-2.5 outline-none focus:border-wing-blue ${
-      errors[k] ? "border-wing-red" : "border-ink/20"
+      errors[k] ? "border-wing-red" : "border-line-blue"
     }`;
 
   const field = (k: keyof ProfileData, label: string, testid: string, required = true) => (
@@ -81,9 +81,9 @@ export default function ProfileForm({ initial }: { initial: ProfileData }) {
   );
 
   return (
-    <form onSubmit={submit} className="rounded-2xl border border-ink/10 bg-white p-6" data-testid="profile-form">
+    <form onSubmit={submit} className="rounded-2xl border border-line-blue bg-white p-6" data-testid="profile-form">
       <h2 className="font-display text-xl font-bold">{ta("contactTitle")}</h2>
-      <p className="mt-1 text-sm text-ink/60">{t("addressHint")}</p>
+      <p className="mt-1 text-sm text-ink-soft">{t("addressHint")}</p>
       <div className="mt-4 grid gap-4 sm:grid-cols-2">
         {field("phone", t("phone"), "profile-phone")}
         {field("addressStreet", t("addressStreet"), "profile-street")}
@@ -104,7 +104,7 @@ export default function ProfileForm({ initial }: { initial: ProfileData }) {
         <span>
           <span className="font-medium">{t("notifyEndingLabel")}</span>
           <br />
-          <span className="text-xs text-ink/60">{t("notifyEndingHint")}</span>
+          <span className="text-xs text-ink-soft">{t("notifyEndingHint")}</span>
         </span>
       </label>
 

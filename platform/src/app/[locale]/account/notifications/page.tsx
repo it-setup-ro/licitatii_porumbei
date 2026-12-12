@@ -1,4 +1,6 @@
 import { getSettings } from "@/lib/settings";
+import Gol from "@/components/Gol";
+import PageHeader from "@/components/PageHeader";
 import { getTranslations, getLocale, setRequestLocale } from "next-intl/server";
 import { redirect } from "@/i18n/navigation";
 import { getCurrentUser } from "@/lib/auth";
@@ -49,25 +51,26 @@ export default async function NotificationsPage({
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-10">
-      <div className="mb-6 flex items-center justify-between">
-        <h1 className="font-display text-3xl font-bold">{t("notifications")}</h1>
-        <MarkAllReadButton />
-      </div>
-      <AccountNav active="notifications" />
+      <PageHeader title={t("notifications")} icon="info">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <AccountNav active="notifications" />
+          <MarkAllReadButton />
+        </div>
+      </PageHeader>
       {notifications.length === 0 ? (
-        <p className="mt-10 text-ink/50">{t("noNotifications")}</p>
+        <Gol text={t("noNotifications")} />
       ) : (
         <div className="mt-6 space-y-2" data-testid="notifications-list">
           {notifications.map((n) => (
             <div
               key={n.id}
               className={`rounded-xl border p-4 text-sm ${
-                n.readAt ? "border-ink/10 bg-white" : "border-wing-blue/30 bg-wing-blue/5"
+                n.readAt ? "border-line-blue bg-white" : "border-wing-blue/30 bg-wing-blue/5"
               }`}
               data-testid={`notif-${n.type.toLowerCase()}`}
             >
               <p className="font-medium">{render(n.type, n.paramsJson)}</p>
-              <p className="mt-1 text-xs text-ink/50">
+              <p className="mt-1 text-xs text-ink-soft">
                 {platformFormat(intlLocale(currentLocale), {
                   dateStyle: "medium",
                   timeStyle: "short",

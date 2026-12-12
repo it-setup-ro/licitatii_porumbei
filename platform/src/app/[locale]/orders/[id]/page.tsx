@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import PageHeader from "@/components/PageHeader";
 import { getTranslations, getLocale, setRequestLocale } from "next-intl/server";
 import { redirect } from "@/i18n/navigation";
 import { prisma } from "@/lib/db";
@@ -70,12 +71,10 @@ export default async function OrderPage({
 
   return (
     <div className="mx-auto max-w-2xl px-4 py-10">
-      <h1 className="font-display mb-6 text-3xl font-bold">
-        {t("title")} · {pigeon.name}
-      </h1>
+      <PageHeader title={`${t("title")} · ${pigeon.name}`} icon="eticheta" />
 
       <div className="space-y-5">
-        <div className="rounded-2xl border border-ink/10 bg-white p-6">
+        <div className="rounded-2xl border border-line-blue bg-white p-6">
           <div className="flex items-center gap-4">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -90,7 +89,7 @@ export default async function OrderPage({
                 </p>
               )}
               <p className="font-display text-lg font-bold">{pigeon.name}</p>
-              <p className="text-sm text-ink/60">{pigeon.ringNumber}</p>
+              <p className="text-sm text-ink-soft">{pigeon.ringNumber}</p>
               <span
                 className="mt-1 inline-block rounded-full bg-ink/5 px-3 py-1 text-xs font-bold"
                 data-testid="order-status"
@@ -100,17 +99,17 @@ export default async function OrderPage({
             </div>
           </div>
 
-          <dl className="mt-5 space-y-2 border-t border-ink/10 pt-4 text-sm">
+          <dl className="mt-5 space-y-2 border-t border-line-blue pt-4 text-sm">
             <div className="flex justify-between gap-3">
-              <dt className="text-ink/60">{t("amount")}</dt>
+              <dt className="text-ink-soft">{t("amount")}</dt>
               <dd className="text-end font-bold" data-testid="order-amount">
                 {amount}
-                {equiv && <span className="block text-xs font-medium text-ink/50">{equiv}</span>}
+                {equiv && <span className="block text-xs font-medium text-ink-soft">{equiv}</span>}
               </dd>
             </div>
             {!isBuyer && (
               <div className="flex justify-between">
-                <dt className="text-ink/60">{t("commission")}</dt>
+                <dt className="text-ink-soft">{t("commission")}</dt>
                 <dd className="font-semibold text-wing-red">
                   −{formatMoney(order.commissionCents, order.currency, currentLocale)}
                 </dd>
@@ -157,21 +156,21 @@ export default async function OrderPage({
                 <dl className="mt-1 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1">
                   {settings.companyName.trim() && (
                     <>
-                      <dt className="text-ink/60">{t("payBeneficiary")}</dt>
+                      <dt className="text-ink-soft">{t("payBeneficiary")}</dt>
                       <dd className="font-semibold">{settings.companyName}</dd>
                     </>
                   )}
-                  <dt className="text-ink/60">IBAN</dt>
+                  <dt className="text-ink-soft">IBAN</dt>
                   <dd className="break-all font-mono font-semibold" data-testid="pay-iban">
                     {iban}
                   </dd>
                   {settings.companyBank.trim() && (
                     <>
-                      <dt className="text-ink/60">{t("payBank")}</dt>
+                      <dt className="text-ink-soft">{t("payBank")}</dt>
                       <dd>{settings.companyBank}</dd>
                     </>
                   )}
-                  <dt className="text-ink/60">{t("payReference")}</dt>
+                  <dt className="text-ink-soft">{t("payReference")}</dt>
                   <dd>{reference}</dd>
                 </dl>
               </div>
@@ -201,7 +200,7 @@ export default async function OrderPage({
           <ReviewForm orderId={order.id} />
         )}
         {order.review && (
-          <div className="rounded-2xl border border-ink/10 bg-white p-5 text-sm" data-testid="order-review">
+          <div className="rounded-2xl border border-line-blue bg-white p-5 text-sm" data-testid="order-review">
             <p className="font-semibold">★ {order.review.rating}/5</p>
             {order.review.comment && <p className="mt-1 text-ink/80">{order.review.comment}</p>}
           </div>

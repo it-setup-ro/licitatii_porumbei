@@ -66,7 +66,7 @@ export default function BreederProfileForm({ initial }: { initial: BreederProfil
 
   const cls = (k: string) =>
     `mt-1 w-full rounded-xl border bg-ivory-soft px-4 py-2.5 outline-none focus:border-wing-blue ${
-      errors[k] ? "border-wing-red" : "border-ink/20"
+      errors[k] ? "border-wing-red" : "border-line-blue"
     }`;
 
   const field = (k: keyof BreederProfileData, label: string, testid: string, hint?: string) => (
@@ -78,7 +78,7 @@ export default function BreederProfileForm({ initial }: { initial: BreederProfil
         data-testid={testid}
         className={cls(k)}
       />
-      {hint && !errors[k] && <span className="mt-1 block text-xs text-ink/50">{hint}</span>}
+      {hint && !errors[k] && <span className="mt-1 block text-xs text-ink-soft">{hint}</span>}
       {errors[k] && <span className="mt-1 block text-wing-red">{errors[k]}</span>}
     </label>
   );
@@ -119,7 +119,7 @@ export default function BreederProfileForm({ initial }: { initial: BreederProfil
   return (
     <form
       onSubmit={submit}
-      className="mt-6 rounded-2xl border border-ink/10 bg-white p-6"
+      className="mt-6 rounded-2xl border border-line-blue bg-white p-6"
       data-testid="breeder-profile-form"
     >
       <div className="grid gap-4 sm:grid-cols-2">
@@ -130,7 +130,7 @@ export default function BreederProfileForm({ initial }: { initial: BreederProfil
 
       <div className="mt-5">
         <p className="text-sm font-medium">{t("photo")}</p>
-        <p className="text-xs text-ink/50">{t("photoHint")}</p>
+        <p className="text-xs text-ink-soft">{t("photoHint")}</p>
         {form.photoUrl && (
           // poza de acum, ca omul să vadă ce schimbă
           // eslint-disable-next-line @next/next/no-img-element
@@ -169,7 +169,7 @@ export default function BreederProfileForm({ initial }: { initial: BreederProfil
         <span>
           <span className="font-medium">{t("notifyLabel")}</span>
           <br />
-          <span className="text-xs text-ink/60">{t("notifyHint")}</span>
+          <span className="text-xs text-ink-soft">{t("notifyHint")}</span>
         </span>
       </label>
 

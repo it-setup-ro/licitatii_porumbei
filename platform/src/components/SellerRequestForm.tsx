@@ -42,7 +42,7 @@ export default function SellerRequestForm() {
           data-testid="sr-company"
           value={form.sellerCompany}
           onChange={(e) => setForm((f) => ({ ...f, sellerCompany: e.target.value }))}
-          className="mt-1 w-full rounded-xl border border-ink/20 bg-ivory-soft px-4 py-2.5 outline-none focus:border-wing-blue"
+          className="mt-1 w-full rounded-xl border border-line-blue bg-ivory-soft px-4 py-2.5 outline-none focus:border-wing-blue"
         />
       </label>
       <label className="block text-sm">
@@ -52,7 +52,7 @@ export default function SellerRequestForm() {
           data-testid="sr-city"
           value={form.sellerCity}
           onChange={(e) => setForm((f) => ({ ...f, sellerCity: e.target.value }))}
-          className="mt-1 w-full rounded-xl border border-ink/20 bg-ivory-soft px-4 py-2.5 outline-none focus:border-wing-blue"
+          className="mt-1 w-full rounded-xl border border-line-blue bg-ivory-soft px-4 py-2.5 outline-none focus:border-wing-blue"
         />
       </label>
       <label className="block text-sm">
@@ -62,7 +62,7 @@ export default function SellerRequestForm() {
           data-testid="sr-iban"
           value={form.sellerIban}
           onChange={(e) => setForm((f) => ({ ...f, sellerIban: e.target.value }))}
-          className="mt-1 w-full rounded-xl border border-ink/20 bg-ivory-soft px-4 py-2.5 outline-none focus:border-wing-blue"
+          className="mt-1 w-full rounded-xl border border-line-blue bg-ivory-soft px-4 py-2.5 outline-none focus:border-wing-blue"
         />
       </label>
       <label className="block text-sm">
@@ -71,7 +71,7 @@ export default function SellerRequestForm() {
           data-testid="sr-cui"
           value={form.sellerCui}
           onChange={(e) => setForm((f) => ({ ...f, sellerCui: e.target.value }))}
-          className="mt-1 w-full rounded-xl border border-ink/20 bg-ivory-soft px-4 py-2.5 outline-none focus:border-wing-blue"
+          className="mt-1 w-full rounded-xl border border-line-blue bg-ivory-soft px-4 py-2.5 outline-none focus:border-wing-blue"
         />
       </label>
       <label className="block text-sm">
@@ -81,7 +81,7 @@ export default function SellerRequestForm() {
           value={form.sellerBio}
           onChange={(e) => setForm((f) => ({ ...f, sellerBio: e.target.value }))}
           rows={3}
-          className="mt-1 w-full rounded-xl border border-ink/20 bg-ivory-soft px-4 py-2.5 outline-none focus:border-wing-blue"
+          className="mt-1 w-full rounded-xl border border-line-blue bg-ivory-soft px-4 py-2.5 outline-none focus:border-wing-blue"
         />
       </label>
       {error && <p className="text-sm text-wing-red">Error</p>}

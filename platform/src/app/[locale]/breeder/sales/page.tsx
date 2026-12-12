@@ -1,4 +1,6 @@
 import { getTranslations, getLocale, setRequestLocale } from "next-intl/server";
+import Gol from "@/components/Gol";
+import PageHeader from "@/components/PageHeader";
 import { redirect } from "@/i18n/navigation";
 import { prisma } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth";
@@ -51,18 +53,16 @@ export default async function BreederSalesPage({
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-10">
-      <h1 className="font-display mb-2 text-3xl font-bold">{t("mySales")}</h1>
-      <p className="mb-6 text-sm text-ink/60">{t("buyerAfterPaid")}</p>
-      <BreederNav active="sales" />
+      <PageHeader title={t("mySales")} intro={t("buyerAfterPaid")} icon="eticheta">
+        <BreederNav active="sales" />
+      </PageHeader>
 
       {auctions.length === 0 ? (
-        <p className="mt-10 text-ink/50" data-testid="breeder-no-sales">
-          {t("noSales")}
-        </p>
+        <Gol text={t("noSales")} testid="breeder-no-sales" />
       ) : (
-        <div className="mt-6 overflow-x-auto rounded-2xl border border-ink/10 bg-white">
+        <div className="mt-6 overflow-x-auto rounded-2xl border border-line-blue bg-white">
           <table className="w-full min-w-[34rem] text-sm" data-testid="breeder-sales-table">
-            <thead className="border-b border-ink/10 text-start text-xs uppercase text-ink/50">
+            <thead className="border-b border-line-blue text-start text-xs uppercase text-ink-soft">
               <tr>
                 <th className="px-4 py-2.5 text-start">{t("colPigeon")}</th>
                 <th className="px-4 py-2.5 text-start">{t("colPrice")}</th>
@@ -74,10 +74,10 @@ export default async function BreederSalesPage({
               {auctions.map((a) => {
                 const buyer = a.order ? buyerForBreeder(a.order) : null;
                 return (
-                  <tr key={a.id} className="border-b border-ink/5 last:border-0" data-testid="breeder-sale-row">
+                  <tr key={a.id} className="border-b border-line-blue/60 last:border-0" data-testid="breeder-sale-row">
                     <td className="px-4 py-2.5">
                       <span className="font-semibold">{a.pigeon.name}</span>
-                      <span className="block text-xs text-ink/50">
+                      <span className="block text-xs text-ink-soft">
                         {a.pigeon.ringNumber}
                         {a.lot && ` · ${t("lotShort", { number: a.lot.number, position: a.lotPosition ?? 0 })}`}
                       </span>
@@ -90,7 +90,7 @@ export default async function BreederSalesPage({
                         <>
                           <span className={buyer.revealed ? "font-semibold" : "text-ink/70"}>{buyer.label}</span>
                           {buyer.locality && (
-                            <span className="block text-xs text-ink/50">{buyer.locality}</span>
+                            <span className="block text-xs text-ink-soft">{buyer.locality}</span>
                           )}
                         </>
                       ) : (
@@ -101,7 +101,7 @@ export default async function BreederSalesPage({
                       <span
                         className={`rounded-full px-3 py-1 text-xs font-bold ${
                           !a.order
-                            ? "bg-ink/5 text-ink/60"
+                            ? "bg-ink/5 text-ink-soft"
                             : a.order.status === "PENDING_PAYMENT"
                               ? "bg-wing-orange/15 text-wing-orange"
                               : a.order.status === "CANCELLED"
