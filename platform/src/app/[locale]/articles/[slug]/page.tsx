@@ -29,12 +29,12 @@ export default async function ArticlePage({
 
   return (
     <article className="mx-auto max-w-3xl px-4 py-10">
-      <Link href="/articles" className="-ms-2 inline-block rounded-lg px-2 py-2 text-sm text-ink/60 hover:text-wing-orange">
+      <Link href="/articles" className="-ms-2 inline-block rounded-lg px-2 py-2 text-sm text-ink-soft hover:text-wing-orange">
         {t("backToList")}
       </Link>
 
       {article.media.length === 0 && article.coverUrl && (
-        <div className="mt-4 overflow-hidden rounded-2xl border border-ink/10 bg-white">
+        <div className="mt-4 overflow-hidden rounded-2xl border border-line-blue bg-white">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={article.coverUrl} alt={title} className="aspect-[16/9] w-full object-cover" />
         </div>
@@ -43,7 +43,7 @@ export default async function ArticlePage({
       <h1 className="font-display mt-6 text-3xl font-bold" data-testid="article-title">
         {title}
       </h1>
-      <p className="mt-2 text-sm text-ink/50">
+      <p className="mt-2 text-sm text-ink-soft">
         {article.publishedAt
           ? t("published", {
               date: platformFormat(intlLocale(currentLocale), {
@@ -70,7 +70,7 @@ export default async function ArticlePage({
                 playsInline
                 preload="metadata"
                 data-testid="article-video"
-                className="w-full rounded-2xl border border-ink/10 bg-ink"
+                className="w-full rounded-2xl border border-line-blue bg-ink"
               />
             ) : (
               // eslint-disable-next-line @next/next/no-img-element
@@ -79,7 +79,7 @@ export default async function ArticlePage({
                 src={m.url}
                 alt=""
                 data-testid="article-image"
-                className="w-full rounded-2xl border border-ink/10 object-cover"
+                className="w-full rounded-2xl border border-line-blue object-cover"
               />
             )
           )}

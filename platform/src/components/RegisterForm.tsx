@@ -166,7 +166,7 @@ export default function RegisterForm({
           <p className="mt-3 text-ink/80">{t("pendingText")}</p>
           <Link
             href="/auctions"
-            className="mt-5 inline-block rounded-xl bg-ink px-5 py-2.5 font-bold text-ivory hover:bg-wing-orange"
+            className="mt-5 inline-block rounded-xl bg-wing-orange px-5 py-2.5 font-bold text-white shadow-sm hover:bg-gold-deep"
           >
             {t("pendingBrowse")} →
           </Link>
@@ -177,7 +177,7 @@ export default function RegisterForm({
 
   const inputCls = (k: string) =>
     `mt-1 w-full rounded-xl border bg-ivory-soft px-4 py-2.5 outline-none focus:border-wing-blue ${
-      fieldErrors[k] ? "border-wing-red" : "border-ink/20"
+      fieldErrors[k] ? "border-wing-red" : "border-line-blue"
     }`;
   const errorOf = (k: string, testid: string) =>
     fieldErrors[k] ? (
@@ -190,15 +190,16 @@ export default function RegisterForm({
 
   return (
     <div className="mx-auto max-w-2xl px-4 py-14">
-      <h1 className="font-display mb-2 text-3xl font-bold">{t("registerTitle")}</h1>
-      <p className="mb-6 text-sm text-ink/60">
+      <h1 className="font-display text-3xl font-bold text-ink">{t("registerTitle")}</h1>
+      <span className="mt-3 mb-6 block h-1 w-12 rounded-full bg-wing-orange" aria-hidden="true" />
+      <p className="mb-6 text-sm text-ink-soft">
         {t("requiredNote")} <span className="font-bold text-wing-red">*</span>
       </p>
-      <form onSubmit={submit} noValidate className="space-y-5 rounded-2xl border border-ink/10 bg-white p-6">
+      <form onSubmit={submit} noValidate className="space-y-5 rounded-2xl border border-line-blue bg-white p-6">
         {/* ── Tipul contului ── */}
         <fieldset>
           <legend className="text-sm font-semibold">{t("accountType")}</legend>
-          <div className="mt-2 flex gap-2 rounded-full border border-ink/15 p-1 text-sm">
+          <div className="mt-2 flex gap-2 rounded-full border border-line-blue p-1 text-sm">
             {(["PERSON", "COMPANY"] as const).map((type) => (
               <button
                 key={type}
@@ -355,7 +356,7 @@ export default function RegisterForm({
             <span>
               <span className="font-medium">{t("notifyEndingLabel")}</span>
               <br />
-              <span className="text-xs text-ink/60">{t("notifyEndingHint")}</span>
+              <span className="text-xs text-ink-soft">{t("notifyEndingHint")}</span>
             </span>
           </label>
         </div>
@@ -372,7 +373,7 @@ export default function RegisterForm({
             <span>
               <span className="font-medium">{t("wantToSell")}</span>
               <br />
-              <span className="text-xs text-ink/60">{t("sellerNote")}</span>
+              <span className="text-xs text-ink-soft">{t("sellerNote")}</span>
             </span>
           </label>
         )}
@@ -396,16 +397,16 @@ export default function RegisterForm({
           type="submit"
           disabled={busy}
           data-testid="reg-submit"
-          className="w-full rounded-xl bg-ink py-3 font-bold text-ivory hover:bg-wing-orange disabled:opacity-50"
+          className="w-full rounded-xl bg-wing-orange py-3 font-bold text-white shadow-sm hover:bg-gold-deep disabled:opacity-50"
         >
           {t("registerButton")}
         </button>
         {strictSignup && (
-          <p className="text-center text-sm text-ink/60" data-testid="reg-approval-note">
+          <p className="text-center text-sm text-ink-soft" data-testid="reg-approval-note">
             {t("approvalNote")}
           </p>
         )}
-        <p className="text-center text-sm text-ink/60">
+        <p className="text-center text-sm text-ink-soft">
           {t("haveAccount")}{" "}
           <Link href="/login" className="-my-1 inline-block py-2.5 font-semibold text-wing-blue hover:underline">
             {t("loginTitle")}
@@ -453,7 +454,7 @@ function Field({
         data-testid={testid}
         onChange={(e) => onChange(e.target.value)}
         className={`mt-1 w-full rounded-xl border bg-ivory-soft px-4 py-2.5 outline-none focus:border-wing-blue ${
-          error ? "border-wing-red" : "border-ink/20"
+          error ? "border-wing-red" : "border-line-blue"
         }`}
       />
       {error && (

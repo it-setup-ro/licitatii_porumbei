@@ -89,7 +89,7 @@ function ResetForm() {
           <button
             onClick={() => router.push("/login")}
             data-testid="reset-to-login"
-            className="mt-4 w-full rounded-xl bg-ink py-3 font-bold text-ivory hover:bg-wing-orange"
+            className="mt-4 w-full rounded-xl bg-wing-orange py-3 font-bold text-white shadow-sm hover:bg-gold-deep"
           >
             {t("loginTitle")}
           </button>
@@ -100,12 +100,13 @@ function ResetForm() {
 
   return (
     <div className="mx-auto max-w-md px-4 py-14">
-      <h1 className="font-display mb-2 text-3xl font-bold">{t("resetTitle")}</h1>
-      <p className="mb-6 text-sm text-ink/60">{t("resetIntro")}</p>
+      <h1 className="font-display text-3xl font-bold text-ink">{t("resetTitle")}</h1>
+      <span className="mt-3 mb-6 block h-1 w-12 rounded-full bg-wing-orange" aria-hidden="true" />
+      <p className="mb-6 text-sm text-ink-soft">{t("resetIntro")}</p>
 
       <form
         onSubmit={submit}
-        className="space-y-4 rounded-2xl border border-ink/10 bg-white p-6"
+        className="space-y-4 rounded-2xl border border-line-blue bg-white p-6"
         data-testid="reset-form"
       >
         <PasswordField
@@ -135,7 +136,7 @@ function ResetForm() {
           type="submit"
           disabled={busy}
           data-testid="reset-submit"
-          className="w-full rounded-xl bg-ink py-3 font-bold text-ivory hover:bg-wing-orange disabled:opacity-50"
+          className="w-full rounded-xl bg-wing-orange py-3 font-bold text-white shadow-sm hover:bg-gold-deep disabled:opacity-50"
         >
           {busy ? "…" : t("resetButton")}
         </button>

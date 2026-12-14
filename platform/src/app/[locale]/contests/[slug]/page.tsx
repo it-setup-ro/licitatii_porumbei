@@ -37,7 +37,7 @@ export default async function ContestPage({
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-10">
-      <Link href="/contests" className="-ms-2 inline-block rounded-lg px-2 py-2 text-sm text-ink/60 hover:text-wing-orange">
+      <Link href="/contests" className="-ms-2 inline-block rounded-lg px-2 py-2 text-sm text-ink-soft hover:text-wing-orange">
         {t("backToList")}
       </Link>
 
@@ -45,7 +45,7 @@ export default async function ContestPage({
         <span className="rounded-full bg-wing-blue px-3 py-1 text-xs font-bold uppercase tracking-wide text-white">
           {t(`status${contest.status}` as "statusUPCOMING")}
         </span>
-        <span className="text-sm text-ink/50">
+        <span className="text-sm text-ink-soft">
           {t("period")}: {fmt(contest.startsAt)} – {fmt(contest.endsAt)}
         </span>
       </div>
@@ -60,13 +60,13 @@ export default async function ContestPage({
           src={contest.coverUrl}
           alt={title}
           data-testid="contest-cover"
-          className="mt-5 aspect-[16/6] w-full rounded-2xl border border-ink/10 object-cover"
+          className="mt-5 aspect-[16/6] w-full rounded-2xl border border-line-blue object-cover"
         />
       )}
       {desc && <p className="mt-3 leading-relaxed text-ink/80">{desc}</p>}
 
       {rules && (
-        <section className="mt-8 rounded-2xl border border-ink/10 bg-white p-6" data-testid="contest-rules">
+        <section className="mt-8 rounded-2xl border border-line-blue bg-white p-6" data-testid="contest-rules">
           <h2 className="font-display mb-3 text-xl font-bold">{t("rules")}</h2>
           <RichText text={rules} />
         </section>
@@ -75,7 +75,7 @@ export default async function ContestPage({
       <section className="mt-10" data-testid="contest-lots">
         <h2 className="font-display mb-5 text-2xl font-bold">{t("lots")}</h2>
         {contest.auctions.length === 0 ? (
-          <p className="text-ink/50">{t("noLots")}</p>
+          <p className="text-ink-soft">{t("noLots")}</p>
         ) : (
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {contest.auctions.map((a) => (

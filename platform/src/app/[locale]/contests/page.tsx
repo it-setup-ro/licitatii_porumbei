@@ -1,4 +1,5 @@
 import { getTranslations, getLocale, setRequestLocale } from "next-intl/server";
+import PageHeader from "@/components/PageHeader";
 import { prisma } from "@/lib/db";
 import { Link } from "@/i18n/navigation";
 import { platformFormat } from "@/lib/platform-time";
@@ -35,11 +36,10 @@ export default async function ContestsPage({
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-10">
-      <h1 className="font-display text-3xl font-bold">{t("title")}</h1>
-      <p className="mt-2 text-ink/70">{t("subtitle")}</p>
+      <PageHeader title={t("title")} intro={t("subtitle")} icon="cupa" />
 
       {contests.length === 0 ? (
-        <p className="mt-10 text-ink/50" data-testid="contests-empty">
+        <p className="mt-10 text-ink-soft" data-testid="contests-empty">
           {t("empty")}
         </p>
       ) : (
@@ -52,7 +52,7 @@ export default async function ContestsPage({
                 key={c.id}
                 href={`/contests/${c.slug}`}
                 data-testid="contest-card"
-                className="card-hover block overflow-hidden rounded-2xl border border-ink/10 bg-white"
+                className="card-hover block overflow-hidden rounded-2xl border border-line-blue bg-white"
               >
                 {c.coverUrl && (
                   // eslint-disable-next-line @next/next/no-img-element
@@ -72,12 +72,12 @@ export default async function ContestsPage({
                   >
                     {t(`status${c.status}` as "statusUPCOMING")}
                   </span>
-                  <span className="text-sm text-ink/50">
+                  <span className="text-sm text-ink-soft">
                     {t("period")}: {fmt(c.startsAt)} – {fmt(c.endsAt)}
                   </span>
                 </div>
                 <h2 className="font-display mt-3 text-2xl font-bold">{title}</h2>
-                {desc && <p className="mt-2 line-clamp-2 text-ink/70">{desc}</p>}
+                {desc && <p className="mt-2 line-clamp-2 text-ink-soft">{desc}</p>}
                 {c._count.auctions > 0 && (
                   <p className="mt-3 text-sm font-semibold text-wing-blue">
                     {c._count.auctions} × {t("lots").toLowerCase()}

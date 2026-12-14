@@ -1,4 +1,5 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import PageHeader from "@/components/PageHeader";
 import { prisma } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth";
 import { Link } from "@/i18n/navigation";
@@ -40,12 +41,11 @@ export default async function ProposeArticlePage({
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-12">
-      <h1 className="font-display text-3xl font-bold">{t("title")}</h1>
-      <p className="mt-2 text-ink/70">{t("intro")}</p>
+      <PageHeader title={t("title")} intro={t("intro")} icon="articole" />
 
       {!user ? (
-        <div className="mt-8 rounded-2xl border border-ink/10 bg-white p-6" data-testid="propose-login">
-          <p className="text-ink/70">{t("loginNeeded")}</p>
+        <div className="mt-8 rounded-2xl border border-line-blue bg-white p-6" data-testid="propose-login">
+          <p className="text-ink-soft">{t("loginNeeded")}</p>
           <Link
             href="/login"
             className="mt-4 inline-block rounded-xl bg-ink px-5 py-2.5 text-sm font-bold text-ivory hover:bg-wing-orange"
@@ -54,11 +54,11 @@ export default async function ProposeArticlePage({
           </Link>
         </div>
       ) : !poate ? (
-        <div className="mt-8 rounded-2xl border border-ink/10 bg-white p-6" data-testid="propose-not-allowed">
-          <p className="text-ink/70">{t("sellersOnly")}</p>
+        <div className="mt-8 rounded-2xl border border-line-blue bg-white p-6" data-testid="propose-not-allowed">
+          <p className="text-ink-soft">{t("sellersOnly")}</p>
           <Link
             href="/contact"
-            className="mt-4 inline-block rounded-xl border border-ink/20 px-5 py-2.5 text-sm font-semibold hover:border-wing-blue"
+            className="mt-4 inline-block rounded-xl border border-line-blue px-5 py-2.5 text-sm font-semibold hover:border-wing-blue"
           >
             {t("writeUs")}
           </Link>
@@ -72,20 +72,20 @@ export default async function ProposeArticlePage({
       {aleMele.length > 0 && (
         <section className="mt-12" data-testid="propose-mine">
           <h2 className="font-display text-xl font-bold">{t("mine")}</h2>
-          <ul className="mt-3 divide-y divide-ink/5 rounded-2xl border border-ink/10 bg-white">
+          <ul className="mt-3 divide-y divide-ink/5 rounded-2xl border border-line-blue bg-white">
             {aleMele.map((a) => (
               <li key={a.id} className="px-5 py-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="font-semibold">{a.titleRo}</span>
-                  <span className="text-xs font-bold uppercase tracking-wide text-ink/50">
+                  <span className="text-xs font-bold uppercase tracking-wide text-ink-soft">
                     {a.publishedAt ? t("statusPublished") : t("statusWaiting")}
                   </span>
                 </div>
-                <p className="text-sm text-ink/50">
+                <p className="text-sm text-ink-soft">
                   {a.proposedAt ? dataFmt.format(a.proposedAt) : ""}
                 </p>
                 {a.reviewNote && (
-                  <p className="mt-1 text-sm text-ink/70" data-testid="propose-note">
+                  <p className="mt-1 text-sm text-ink-soft" data-testid="propose-note">
                     {t("adminNote")}: {a.reviewNote}
                   </p>
                 )}

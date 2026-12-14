@@ -1,4 +1,5 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import PageHeader from "@/components/PageHeader";
 import { prisma } from "@/lib/db";
 import { Link } from "@/i18n/navigation";
 import { pick } from "@/lib/locales";
@@ -27,11 +28,10 @@ export default async function HelpPage({ params }: { params: Promise<{ locale: s
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-12">
-      <h1 className="font-display text-3xl font-bold">{t("title")}</h1>
-      <p className="mt-2 text-ink/70">{t("intro")}</p>
+      <PageHeader title={t("title")} intro={t("intro")} icon="info" />
 
       {items.length === 0 ? (
-        <p className="mt-8 text-ink/60" data-testid="help-empty">
+        <p className="mt-8 text-ink-soft" data-testid="help-empty">
           {t("empty")}
         </p>
       ) : (
@@ -39,7 +39,7 @@ export default async function HelpPage({ params }: { params: Promise<{ locale: s
           {FAQ_CATEGORIES.filter((c) => items.some((i) => i.category === c)).map((c) => (
             <section key={c} data-testid="help-group">
               <h2 className="font-display text-xl font-bold">{t(`groups.${c}`)}</h2>
-              <div className="mt-3 divide-y divide-ink/5 overflow-hidden rounded-2xl border border-ink/10 bg-white">
+              <div className="mt-3 divide-y divide-ink/5 overflow-hidden rounded-2xl border border-line-blue bg-white">
                 {items
                   .filter((i) => i.category === c)
                   .map((i) => (
@@ -62,9 +62,9 @@ export default async function HelpPage({ params }: { params: Promise<{ locale: s
       )}
 
       {/* Ajutorul scris nu acoperă tot: omul trebuie să aibă unde întreba. */}
-      <div className="mt-10 rounded-2xl border border-ink/10 bg-white p-6" data-testid="help-contact">
+      <div className="mt-10 rounded-2xl border border-line-blue bg-white p-6" data-testid="help-contact">
         <h2 className="font-display text-xl font-bold">{t("stillStuck")}</h2>
-        <p className="mt-2 text-ink/70">{t("stillStuckText")}</p>
+        <p className="mt-2 text-ink-soft">{t("stillStuckText")}</p>
         <div className="mt-4 flex flex-wrap gap-3">
           <Link
             href="/contact"
@@ -75,13 +75,13 @@ export default async function HelpPage({ params }: { params: Promise<{ locale: s
           </Link>
           <Link
             href="/how-it-works"
-            className="rounded-xl border border-ink/20 px-5 py-2.5 text-sm font-semibold hover:border-wing-blue"
+            className="rounded-xl border border-line-blue px-5 py-2.5 text-sm font-semibold hover:border-wing-blue"
           >
             {t("howItWorks")}
           </Link>
         </div>
         {(settings.contactPhone || settings.contactSchedule) && (
-          <p className="mt-4 text-sm text-ink/60">
+          <p className="mt-4 text-sm text-ink-soft">
             {settings.contactPhone && <span className="me-3">{settings.contactPhone}</span>}
             {settings.contactSchedule}
           </p>

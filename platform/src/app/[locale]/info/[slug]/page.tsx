@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import PageHeader from "@/components/PageHeader";
 import { getLocale, setRequestLocale } from "next-intl/server";
 import { prisma } from "@/lib/db";
 import { getSettings } from "@/lib/settings";
@@ -54,17 +55,21 @@ export default async function InfoPage({
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-10">
-      <h1 className="font-display mb-2 text-3xl font-bold" data-testid="content-title">
-        {title}
-      </h1>
-      {LEGAL.includes(slug) && (
-        <p className="mb-6 text-sm text-ink/50" data-testid="content-updated">
-          {en ? "Last updated: " : "Ultima actualizare: "}
-          {platformFormat(intlLocale(currentLocale), { dateStyle: "long", timeZone: "Europe/Bucharest" }).format(
-            page.updatedAt
-          )}
-        </p>
-      )}
+      <PageHeader
+        title={title}
+        titleTestid="content-title"
+        icon="articole"
+        intro={
+          LEGAL.includes(slug)
+            ? (en ? "Last updated: " : "Ultima actualizare: ") +
+              platformFormat(intlLocale(currentLocale), {
+                dateStyle: "long",
+                timeZone: "Europe/Bucharest",
+              }).format(page.updatedAt)
+            : null
+        }
+        introTestid="content-updated"
+      />
       <div data-testid="content-body">
         <RichText text={body} />
       </div>

@@ -12,13 +12,19 @@ import { Semn, type NumeSemn } from "./Semne";
  */
 export default function PageHeader({
   title,
+  titleTestid,
   intro,
+  introTestid,
   icon,
   testid,
   children,
 }: {
   title: string;
+  /** pentru paginile al caror titlu e verificat in teste (`content-title`) */
+  titleTestid?: string;
   intro?: string | null;
+  /** la paginile legale, randul „Ultima actualizare" e verificat in teste */
+  introTestid?: string;
   icon?: NumeSemn;
   testid?: string;
   /** file, căutare — stau în bandă, pe rândul de jos */
@@ -31,10 +37,19 @@ export default function PageHeader({
     >
       <div className="flex items-center gap-6 px-6 py-7 sm:px-9 sm:py-9">
         <div className="min-w-0 flex-1">
-          <h1 className="font-display text-3xl font-bold text-ink sm:text-4xl">{title}</h1>
+          <h1
+            className="font-display text-3xl font-bold text-ink sm:text-4xl"
+            data-testid={titleTestid}
+          >
+            {title}
+          </h1>
           {/* accentul auriu cerut de client, sub titlu */}
           <span className="mt-3 block h-1 w-16 rounded-full bg-wing-orange" aria-hidden="true" />
-          {intro && <p className="mt-3 max-w-2xl text-ink-soft">{intro}</p>}
+          {intro && (
+            <p className="mt-3 max-w-2xl text-ink-soft" data-testid={introTestid}>
+              {intro}
+            </p>
+          )}
         </div>
         {icon && (
           <Semn

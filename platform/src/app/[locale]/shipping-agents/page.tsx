@@ -1,4 +1,5 @@
 import { getLocale, getTranslations, setRequestLocale } from "next-intl/server";
+import PageHeader from "@/components/PageHeader";
 import { prisma } from "@/lib/db";
 import RichText from "@/components/RichText";
 import { telHref, whatsappHref } from "@/lib/contact-links";
@@ -57,9 +58,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-10">
-      <h1 className="font-display mb-6 text-3xl font-bold" data-testid="content-title">
-        {title}
-      </h1>
+      <PageHeader title={title} titleTestid="content-title" icon="camion" />
       {body && (
         <div data-testid="content-body">
           <RichText text={body} />
@@ -67,7 +66,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
       )}
 
       {groups.length === 0 ? (
-        <p className="mt-10 text-ink/50" data-testid="agents-empty">
+        <p className="mt-10 text-ink-soft" data-testid="agents-empty">
           {t("empty")}
         </p>
       ) : (
@@ -100,17 +99,17 @@ function AgentCard({
   const tel = a.phone ? telHref(a.phone) : null;
   const wa = a.whatsapp ? whatsappHref(a.whatsapp) : null;
   const buton =
-    "rounded-full border border-ink/15 px-4 py-2 text-sm font-semibold transition-colors hover:border-wing-blue hover:text-wing-blue";
+    "rounded-full border border-line-blue px-4 py-2 text-sm font-semibold transition-colors hover:border-wing-blue hover:text-wing-blue";
 
   return (
-    <article className="rounded-2xl border border-ink/10 bg-white p-6" data-testid="agent-card">
+    <article className="rounded-2xl border border-line-blue bg-white p-6" data-testid="agent-card">
       <div className="flex items-center gap-4">
         {a.logoUrl ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
             src={a.logoUrl}
             alt={a.name}
-            className="h-16 w-16 shrink-0 rounded-xl border border-ink/10 object-cover"
+            className="h-16 w-16 shrink-0 rounded-xl border border-line-blue object-cover"
           />
         ) : (
           <span
@@ -123,7 +122,7 @@ function AgentCard({
         <div className="min-w-0">
           <h3 className="font-display text-xl font-bold leading-tight">{a.name}</h3>
           {a.zone && (
-            <p className="mt-1 text-sm text-ink/60" data-testid="agent-zone">
+            <p className="mt-1 text-sm text-ink-soft" data-testid="agent-zone">
               {a.zone}
             </p>
           )}

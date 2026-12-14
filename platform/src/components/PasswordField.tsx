@@ -45,7 +45,7 @@ export default function PasswordField({
           onBlur={() => setShown(false)}
           aria-invalid={error ? true : undefined}
           className={`w-full rounded-xl border bg-ivory-soft py-2.5 ps-4 pe-12 outline-none focus:border-wing-blue ${
-            error ? "border-wing-red" : "border-ink/20"
+            error ? "border-wing-red" : "border-line-blue"
           }`}
         />
         <button
@@ -68,7 +68,7 @@ export default function PasswordField({
           {error}
         </span>
       )}
-      {hint && <span className="mt-1 block text-xs text-ink/50">{hint}</span>}
+      {hint && <span className="mt-1 block text-xs text-ink-soft">{hint}</span>}
     </label>
   );
 }
